@@ -80,8 +80,10 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .guide{grid-column:1/-1;font-size:12px;color:var(--mute)}
 .guide summary{cursor:pointer;width:max-content;padding:2px 0}
 .side{display:flex;gap:4px;align-items:center}
-.ic{width:30px;min-height:30px;height:30px;padding:0;display:inline-grid;place-items:center;flex:none;background:none;color:var(--tint);border-radius:15px}
-.ic svg{width:17px;height:17px}
+.ic{width:36px;min-height:36px;height:36px;padding:0;display:inline-grid;place-items:center;flex:none;background:none;color:var(--tint);border-radius:15px}
+.ic svg{width:18px;height:18px}
+.ic.on{background:var(--tintbg)}
+#toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:light-dark(rgba(30,30,30,.92),rgba(235,235,240,.95));color:light-dark(#fff,#000);font-size:14px;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px)}
 .asked{display:inline-block;width:7px;height:7px;border-radius:4px;background:var(--hl)}
 .marks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:8px;padding:2px;border-radius:9px;background:var(--fill)}
 .mk{min-height:32px;font-size:13px;padding:0 4px;border-radius:7px;background:none;font-weight:500;color:var(--ink)}
@@ -168,6 +170,7 @@ nav button[aria-current=true]{color:var(--tint)}
   <button id="t-log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>记录</span></button>
 </nav>
 
+<div id="toast" role="status" hidden></div>
 <template id="spk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></template>
 
 <script>
@@ -183,11 +186,31 @@ let db = null, sample = null, tts = null, V = null, bookOf = [], asks = [], ctl 
 const keyOf = w => String(w || "").toLowerCase().trim();
 const errText = e => ({ rate_limited: "已到使用上限或请求太频繁，稍后再试。", not_granted: "没有允许这个页面使用 Claude。", sampling_disabled: "这个账号暂时不能在页面里用 Claude。", invalid_json: "回答格式不对，再试一次。", refused: "Claude 没有回答，换个问法试试。", session_expired: "需要重新登录 Claude。" }[e && e.code] || "出错了，稍后再试。");
 
-async function speak(t) {
-  try { if (tts) { await tts.speak(t, { language: "en" }); return; } } catch (e) { if (e?.code === "not_granted") tts = null; else return; }
-  try { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {}
+let toastT = 0;
+function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500); }
+function browserSpeak(t, done) {
+  const ss = window.speechSynthesis;
+  if (!ss || typeof SpeechSynthesisUtterance === "undefined") { done(); return false; }
+  try {
+    const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.95;
+    const v = ss.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || ss.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+    u.onend = done; u.onerror = e => { done(); if (e.error !== "interrupted" && e.error !== "canceled") toast("这里暂时不能朗读（" + (e.error || "未知原因") + "）"); };
+    if (ss.speaking || ss.pending) ss.cancel();
+    ss.speak(u); return true;
+  } catch { done(); return false; }
 }
-function spk(t) { const b = el("button", "ic"); b.setAttribute("aria-label", "朗读"); b.append($("spk").content.cloneNode(true)); b.addEventListener("click", e => { e.stopPropagation(); speak(t); }); return b; }
+function speak(t, btn) {
+  btn?.classList.add("on");
+  const done = () => btn?.classList.remove("on");
+  if (!tts) { if (!browserSpeak(t, done)) toast("这台设备上暂时不能朗读"); return; }
+  tts.speak(t, { language: "en" }).then(done, e => {
+    if (e?.code === "not_granted" || e?.code === "capability_disabled" || e?.code === "capability_removed") tts = null;
+    if (e?.code === "rate_limited") { done(); toast("朗读太频繁了，稍等一下"); return; }
+    if (e?.code === "busy" || e?.code === "viewer_stopped") { done(); return; }
+    if (!browserSpeak(t, done)) toast("这台设备上暂时不能朗读（" + (e?.code || "未知原因") + "）");
+  });
+}
+function spk(t) { const b = el("button", "ic"); b.setAttribute("aria-label", "朗读"); b.append($("spk").content.cloneNode(true)); b.addEventListener("click", e => { e.stopPropagation(); speak(t, b); }); return b; }
 
 /* ---------- marks: 不熟 / 记住了 / 早就会了 ---------- */
 const MARKS = [["again", "不熟"], ["ok", "记住了"], ["known", "早就会了"]];
@@ -452,6 +475,7 @@ async function loadVocab() {
 (async () => {
   const cap = Promise.all([claude.use("sample"), claude.use("tts"), claude.use("db")].map(p => p.catch(() => null)));
   try { lastRead = localStorage.getItem("vb-last"); } catch {}
+  try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}); } catch {}
   try { await loadVocab(); } catch { $("status").textContent = "词库载入失败，刷新试试"; return; }
   $("status").textContent = V.words.length.toLocaleString() + " 个词 · " + V.books.length + " 类";
   renderToc();

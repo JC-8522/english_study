@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生活词汇本</title>
-<meta name="claude:search" content="一个按自己的分类词库每天学单词的应用：每天从选定的分册里出新词，加上按间隔到期的复习，像翻单词卡片一样看读音、美式易读、中文和口语例句。遇到想深挖的词，点“问 Claude”才让 Claude 讲用法、区别或回答自己的问题，问过的都记录下来。还有“英语怎么说”和学习记录页。">
+<meta name="claude:search" content="一本可以翻着看的英语分类词汇书：首页是按大类和主题分好的目录，点开一个主题就是那一类的完整词表，每个词有读音、美式易读、中文和口语例句。读到想深挖的词时点“问 Claude”，可以问用法、近义词区别、更多例句，问过的都记在“记录”里。另有“英语怎么说”。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,122 +17,112 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
-button,input,textarea,select{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
 button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
 button.pri{background:var(--blue);color:var(--blueink);border-color:var(--blue);font-weight:600}
 button.chip{min-height:38px;padding:0 12px;border-radius:19px;font-size:14px;background:var(--panel);border-color:transparent}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.link{border:0;background:none;color:var(--blue);padding:0 4px;font-weight:600}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button:disabled{opacity:.5}
-input,textarea,select{font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-select{min-height:44px}
+input,textarea{font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 textarea{min-height:90px;resize:vertical}
 header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px max(16px,5vw) 4px;max-width:860px;margin:0 auto}
 h1{font-size:clamp(26px,6vw,36px);line-height:1.05;margin:0;font-weight:700}
 #status{color:var(--mute);font-size:13px}
-main{padding:8px max(16px,5vw) 110px;max-width:860px;margin:0 auto}
+main{padding:8px max(16px,5vw) 100px;max-width:860px;margin:0 auto}
 section[hidden],[hidden]{display:none!important}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sp{flex:1}
 .small{font-size:13px;color:var(--mute)}
 h2{font-size:19px;margin:22px 0 8px}
 .serif{font-family:"Source Serif 4",Georgia,serif}
-/* today bar */
-#today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
-#today div{background:var(--panel);border-radius:12px;padding:10px 12px}
-#today b{display:block;font-size:26px;line-height:1.1}
-#today span{font-size:13px;color:var(--mute)}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--blue)}
-/* list */
-.item{padding:18px 0 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
-.item.done{opacity:.55}
-.item .word{font:600 26px/1.15 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere}
-.item .say{font-size:16px}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
-.acts{flex-wrap:nowrap}.acts>button{padding:0 8px;white-space:nowrap}.acts>button:not(.chip){flex:1 1 0;font-weight:600}.acts .chip{flex:none;min-height:44px}
-.acts .again{color:var(--red)}
-.res{font-weight:600;margin-right:6px}
-details.guide>summary{cursor:pointer;color:var(--mute)}
-/* card */
-#card{border:1px solid var(--line);border-radius:18px;padding:22px clamp(16px,4vw,32px);min-height:46vh;display:flex;flex-direction:column;gap:10px;background:var(--bg);box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.35)}
-.tag{display:inline-block;font-size:13px;color:var(--mute);background:var(--panel);border-radius:6px;padding:1px 8px}
-.tag.new{background:var(--hl);color:var(--hlink)}
-.word{font:600 clamp(38px,10vw,56px)/1.05 "Source Serif 4",Georgia,serif;margin:6px 0 0;overflow-wrap:anywhere}
-.say{font-size:20px;font-weight:600;letter-spacing:.02em}
-.ipa{color:var(--mute)}
-.zh{font-size:18px;font-weight:600;margin:2px 0}
-.guide{font-size:14px;color:var(--mute);background:var(--panel);border-radius:10px;padding:6px 12px}
-.ex{font:16px/1.5 "Source Serif 4",Georgia,serif;display:flex;gap:6px;align-items:flex-start}
-.ex span{padding-top:9px}
-.ic{width:44px;padding:0;display:inline-grid;place-items:center;flex:none}
-.ic svg{width:20px;height:20px}
-.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;padding-top:8px}
-.grade button{min-height:52px;font-weight:600}
-.grade .again{color:var(--red)}
-.empty{color:var(--mute);padding:24px 0}
-/* ask */
-.askbox{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
-.ans{white-space:pre-wrap;background:var(--panel);border-radius:12px;padding:12px 14px;margin:8px 0}
-.ans .q{font-weight:600;margin-bottom:4px}
+.empty{color:var(--mute);padding:20px 0}
 .think{color:var(--mute)}
 .err{color:var(--red)}
-/* library */
-details.grp{border-bottom:1px solid var(--line)}
-details.grp>summary{cursor:pointer;padding:12px 0;font-weight:600;display:flex;gap:10px;align-items:center;list-style:none}
-details.grp>summary::-webkit-details-marker{display:none}
-details.grp>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
-details.grp[open]>summary::before{transform:rotate(45deg)}
-.bk{display:grid;grid-template-columns:28px minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:8px 0}
-.bk input{width:22px;height:22px;margin:0}
-.bk .n{font-size:13px;color:var(--mute);text-align:right}
+/* contents */
+#resume{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 14px;margin:10px 0 4px;cursor:pointer;border:0;width:100%;text-align:left;min-height:52px}
+#resume b{font-weight:600}
+.grp{border-bottom:1px solid var(--line)}
+.grp>summary{cursor:pointer;padding:14px 0;font-size:18px;font-weight:700;display:flex;gap:10px;align-items:center;list-style:none}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.grp[open]>summary::before{transform:rotate(45deg)}
+.grp>summary .small{font-weight:400;margin-left:auto}
+.toc{list-style:none;margin:0 0 12px;padding:0}
+.toc li{border-top:1px solid var(--line)}
+.toc button{width:100%;border:0;border-radius:0;background:none;display:flex;gap:10px;align-items:center;text-align:left;padding:10px 0 10px 18px;min-height:48px}
+.toc button:hover{background:var(--panel)}
+.toc .n{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
+.toc .sub{color:var(--mute)}
 .hit{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .hit b{font-family:"Source Serif 4",Georgia,serif;font-size:18px}
-/* sheet */
+/* chapter */
+#ch-top{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+#ch-title{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:14px 0 2px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.entry.flash{background:light-dark(#fff8cc,#2b2600)}
+.hw{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.word{font:600 24px/1.2 "Source Serif 4",Georgia,serif;overflow-wrap:anywhere}
+.say{font-weight:600}
+.ipa{color:var(--mute)}
+.zh{grid-column:1/-1;font-size:17px}
+.ex{grid-column:1/-1;font:16px/1.5 "Source Serif 4",Georgia,serif;color:var(--ink);display:flex;gap:4px;align-items:flex-start}
+.ex span{padding-top:10px}
+.guide{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.guide summary{cursor:pointer;width:max-content}
+.side{display:flex;gap:6px;align-items:flex-start}
+.ic{width:44px;padding:0;display:inline-grid;place-items:center;flex:none;border-color:transparent;background:none}
+.ic svg{width:20px;height:20px}
+.asked{display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--hl);margin-left:2px}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:22px 0}
+.pager button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:6px 14px}
+.pager button:last-child{text-align:right;align-items:flex-end}
+.pager small{color:var(--mute);font-size:13px}
+.marks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.mk{min-height:40px;font-size:15px;padding:0 6px}
+.mk[aria-pressed=true]{font-weight:700}
+.mk.again[aria-pressed=true]{background:light-dark(#fde7e5,#3a1714);border-color:var(--red);color:var(--red)}
+.mk.ok[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--blueink)}
+.mk.known[aria-pressed=true]{background:var(--panel);border-color:var(--mute)}
+.word.known{color:var(--mute)}
+/* ask */
+.askbox{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.ans{white-space:pre-wrap;background:var(--panel);border-radius:12px;padding:12px 14px;margin:8px 0}
+.ans .q{font-weight:600;margin-bottom:4px}
 #sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.2);border-radius:18px 18px 0 0;max-height:85vh;overflow:auto;padding:10px max(16px,5vw) calc(20px + env(safe-area-inset-bottom,0px))}
-#sheet .in{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+#sheet .in{max-width:860px;margin:0 auto}
+#sheet .entry{border:0;padding-top:0}
 /* records */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stats div{background:var(--panel);border-radius:12px;padding:12px}
-.stats b{display:block;font-size:28px;line-height:1.1}
-.stats span{font-size:13px;color:var(--mute)}
 ul.plain{list-style:none;padding:0;margin:0}
 ul.plain li{padding:10px 0;border-bottom:1px solid var(--line)}
+ul.plain summary{cursor:pointer}
 .best{font:600 21px/1.35 "Source Serif 4",Georgia,serif;margin:4px 0 8px}
 .kv{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;margin:8px 0}
 .kv b{color:var(--mute);font-weight:400;font-size:14px}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{border:0;border-radius:0;min-height:58px;background:none;font-weight:600;color:var(--mute);padding:0 4px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border:0;border-radius:0;min-height:56px;background:none;font-weight:600;color:var(--mute)}
 nav button[aria-current=true]{color:var(--blue);box-shadow:inset 0 3px 0 var(--blue)}
-.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:var(--hl);color:var(--hlink);font-size:12px;line-height:20px;margin-left:4px}
-@media(prefers-reduced-motion:no-preference){#sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}@keyframes fade0{from{opacity:.4;transform:translateY(6px)}}}
+@media(prefers-reduced-motion:no-preference){#sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
 </style>
 </head>
 <body>
 <header><h1>生活词汇本</h1><span id="status">正在载入你的词库…</span></header>
 <main>
 
-<section id="v-learn">
-  <div id="today">
-    <div><b id="s-new">0</b><span>今天新词</span></div>
-    <div><b id="s-rev">0</b><span>待复习</span></div>
-    <div><b id="s-done">0</b><span>今天已学</span></div>
+<section id="v-book">
+  <div id="toc-view">
+    <input id="search" type="search" placeholder="在词库里找词（英文或中文）">
+    <div id="hits"></div>
+    <button id="resume" hidden></button>
+    <div id="toc"><p class="empty">正在载入目录…</p></div>
   </div>
-  <p class="small" id="scope"></p>
-  <div id="list"><p class="empty">正在载入词库…</p></div>
-  <div class="row" style="margin:18px 0"><button id="more">再来 20 个新词</button></div>
-</section>
-
-<section id="v-lib" hidden>
-  <div class="row"><input id="search" type="search" placeholder="在你的词库里找词（英文或中文）" style="flex:1 1 220px"></div>
-  <div id="hits"></div>
-  <h2>学习设置</h2>
-  <div class="row">
-    <label for="daily" class="small">每天新词</label><input id="daily" type="number" min="1" max="200" style="width:6em">
-    <label for="order" class="small">出词顺序</label><select id="order" style="width:auto;flex:1 1 140px"><option value="seq">按分册顺序</option><option value="rand">随机</option></select>
+  <div id="ch-view" hidden>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ 目录</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
+    <p class="small" id="ch-path"></p>
+    <h2 id="ch-title" class="serif"></h2>
+    <div id="entries"></div>
+    <div class="pager"><button id="prev"><small>上一类</small><span></span></button><button id="next"><small>下一类</small><span></span></button></div>
   </div>
-  <h2>选择要学的分册 <span class="small" id="sel-n"></span></h2>
-  <p class="small">一个都不选就是整个词库。仓库里新加的词会自动出现在这里。</p>
-  <div id="books"></div>
 </section>
 
 <section id="v-say" hidden>
@@ -143,24 +133,22 @@ nav button[aria-current=true]{color:var(--blue);box-shadow:inset 0 3px 0 var(--b
 </section>
 
 <section id="v-log" hidden>
-  <div class="stats" id="stats"></div>
-  <div class="row" style="margin-top:14px"><button id="copy">复制记录为 Markdown</button><span id="copy-msg" class="small"></span></div>
-  <h2>你问过的问题</h2>
+  <div class="row"><h2 style="margin:6px 0">你问过的问题</h2><span class="sp"></span><button id="copy">复制为 Markdown</button></div>
+  <p id="copy-msg" class="small"></p>
   <ul class="plain" id="asks"></ul>
-  <h2>容易忘的词</h2>
+  <h2>标了“不熟”的词</h2>
   <ul class="plain" id="hard"></ul>
 </section>
 
 </main>
 
-<div id="sheet" hidden role="dialog" aria-label="词条"><div class="in">
+<div id="sheet" hidden role="dialog" aria-label="问 Claude"><div class="in">
   <div class="row"><span class="sp"></span><button id="sh-x">关闭</button></div>
   <div id="sh-body"></div>
 </div></div>
 
 <nav>
-  <button id="t-learn" aria-current="true">学习<span id="badge" class="badge" hidden></span></button>
-  <button id="t-lib">词库</button>
+  <button id="t-book" aria-current="true">词书</button>
   <button id="t-say">怎么说</button>
   <button id="t-log">记录</button>
 </nav>
@@ -171,164 +159,161 @@ nav button[aria-current=true]{color:var(--blue);box-shadow:inset 0 3px 0 var(--b
 {
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-const DAY = 864e5, STEPS = [1, 3, 7, 14, 30, 60, 120];
-const NB = 32;
-
-let db = null, sample = null, tts = null;
-let V = null;                 // {books, words}
-let bookOf = [];              // word index -> book index
-const byKey = new Map();      // lowercase word -> index
-const prog = new Map();       // key -> {s: step, d: due, k: known(1), f: first, l: lapses, x: last}
-const bucketExists = new Set();
-let settings = { daily: 20, order: "seq", books: [] };
-let asks = [];
-let ctl = null;
-
-const keyOf = w => w.toLowerCase().trim();
+const DAY = 864e5, STEPS = [1, 3, 7, 14, 30, 60, 120], NB = 32;
+const prog = new Map(), bucketExists = new Set(), chains = {};
 const idOf = k => k.replace(/[^a-z0-9]/g, c => c === " " ? "_" : "~" + c.charCodeAt(0).toString(16)).slice(0, 180) || "x";
 const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % NB; };
 const bucket = k => "b" + String(hash(k)).padStart(2, "0");
-const startOfDay = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+let db = null, sample = null, tts = null, V = null, bookOf = [], asks = [], ctl = null, cur = -1, lastRead = null;
+const keyOf = w => String(w || "").toLowerCase().trim();
 const errText = e => ({ rate_limited: "已到使用上限或请求太频繁，稍后再试。", not_granted: "没有允许这个页面使用 Claude。", sampling_disabled: "这个账号暂时不能在页面里用 Claude。", invalid_json: "回答格式不对，再试一次。", refused: "Claude 没有回答，换个问法试试。", session_expired: "需要重新登录 Claude。" }[e && e.code] || "出错了，稍后再试。");
 
-/* ---------- speaking ---------- */
 async function speak(t) {
   try { if (tts) { await tts.speak(t, { language: "en" }); return; } } catch (e) { if (e?.code === "not_granted") tts = null; else return; }
   try { const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch {}
 }
 function spk(t) { const b = el("button", "ic"); b.setAttribute("aria-label", "朗读"); b.append($("spk").content.cloneNode(true)); b.addEventListener("click", e => { e.stopPropagation(); speak(t); }); return b; }
 
+/* ---------- marks: 不熟 / 记住了 / 早就会了 ---------- */
+const MARKS = [["again", "不熟"], ["ok", "记住了"], ["known", "早就会了"]];
+const markOf = w => { const p = prog.get(keyOf(w)); return !p ? "" : p.k ? "known" : (p.s || 0) >= 1 ? "ok" : (p.l || 0) > 0 ? "again" : ""; };
+function saveProg(k) {
+  if (!db) return;
+  const p = prog.get(k) || null, b = bucket(k), ref = db.doc("prog/" + b), body = { m: { [idOf(k)]: p ? { ...p, w: k } : null } };
+  chains[b] = (chains[b] || Promise.resolve()).then(async () => {
+    try {
+      if (bucketExists.has(b)) await ref.update(body);
+      else { const s = await ref.get(); if (s.exists) await ref.update(body); else await ref.set(body); bucketExists.add(b); }
+    } catch (e) { $("status").textContent = e?.code === "quota_exceeded" ? "记录存满了" : "有一个标记没存上"; }
+  });
+}
+function setMark(w, m) {
+  const k = keyOf(w), now = Date.now(), cur = markOf(w);
+  if (cur === m) prog.delete(k);
+  else {
+    const p = { ...(prog.get(k) || { s: 0, d: now, f: now, l: 0 }) }; p.x = now;
+    if (m === "known") p.k = 1;
+    else if (m === "ok") { p.k = 0; p.s = Math.max(1, p.s || 0); p.d = now + STEPS[p.s - 1] * DAY; }
+    else { p.k = 0; p.s = 0; p.l = (p.l || 0) + 1; p.d = now; }
+    prog.set(k, p);
+  }
+  saveProg(k);
+  document.querySelectorAll(".marks").forEach(x => { if (x.dataset.k === k) paintMarks(x, w); });
+}
+function marksView(w) {
+  const box = el("div", "marks"); box.dataset.k = keyOf(w);
+  for (const [m, t] of MARKS) { const b = el("button", "mk " + m, t); b.dataset.m = m; b.addEventListener("click", () => setMark(w, m)); box.append(b); }
+  paintMarks(box, w); return box;
+}
+function paintMarks(box, w) { const m = markOf(w); for (const b of box.children) b.setAttribute("aria-pressed", b.dataset.m === m); }
+
 /* ---------- tabs ---------- */
-const views = { learn: $("v-learn"), lib: $("v-lib"), say: $("v-say"), log: $("v-log") };
+const views = { book: $("v-book"), say: $("v-say"), log: $("v-log") };
 function tab(name) {
   for (const k in views) { views[k].hidden = k !== name; $("t-" + k).setAttribute("aria-current", k === name); }
   closeSheet();
-  if (name === "lib") renderBooks();
   if (name === "log") renderLog();
-
 }
 for (const k in views) $("t-" + k).addEventListener("click", () => tab(k));
 
-/* ---------- progress store (32 bucket docs) ---------- */
-const chains = {};
-function saveProg(k, del) {
-  const p = del && !prog.has(k) ? null : prog.get(k); if (!db || (!p && !del)) return;
-  const b = bucket(k), ref = db.doc("prog/" + b);
-  chains[b] = (chains[b] || Promise.resolve()).then(async () => {
-    try {
-      if (bucketExists.has(b)) await ref.update({ m: { [idOf(k)]: p ? { ...p, w: k } : null } });
-      else { const s = await ref.get(); if (s.exists) { bucketExists.add(b); await ref.update({ m: { [idOf(k)]: p ? { ...p, w: k } : null } }); } else { await ref.set({ m: { [idOf(k)]: p ? { ...p, w: k } : null } }); bucketExists.add(b); } }
-    } catch (e) { $("status").textContent = e?.code === "quota_exceeded" ? "记录存满了" : "有一条进度没存上"; }
-  });
-}
-
-/* ---------- study list ---------- */
-let page = [], graded = new Map(), pageReady = false;
-function pool() {
-  const sel = settings.books?.length ? V.books.filter(b => settings.books.includes(b.f)) : V.books;
-  let idx = sel.flatMap(b => b.w);
-  if (settings.order === "rand") { const seed = startOfDay() / DAY; idx = idx.map(i => [i, Math.sin(i * 12.9898 + seed) * 43758.5453 % 1]).sort((a, b) => a[1] - b[1]).map(x => x[0]); }
-  return idx;
-}
-function counts() {
-  const t0 = startOfDay(), now = Date.now();
-  let newToday = 0, due = 0, doneToday = 0;
-  for (const p of prog.values()) { if (p.f >= t0) newToday++; if (!p.k && p.d <= now) due++; if (p.x >= t0) doneToday++; }
-  return { newToday, due, doneToday, newLeft: Math.max(0, (settings.daily || 20) - newToday) };
-}
-function freshWords(n) {
-  const out = [], inPage = new Set(page);
-  if (n > 0) for (const i of pool()) { if (!prog.has(keyOf(V.words[i][0])) && !inPage.has(i)) { out.push(i); if (out.length >= n) break; } }
-  return out;
-}
-function rebuild() {
-  if (!V) return;
-  const now = Date.now();
-  const rev = [...prog.entries()].filter(([, p]) => !p.k && p.d <= now).sort((a, b) => a[1].d - b[1].d).map(([k]) => byKey.get(k)).filter(i => i != null);
-  page = []; graded.clear();
-  page = [...rev.slice(0, 100), ...freshWords(counts().newLeft)];
-  pageReady = true;
-  renderPage();
-}
-function stats() {
-  if (!V) return;
-  const c = counts();
-  let nNew = 0, nRev = 0;
-  for (const i of page) if (!graded.has(i)) { const p = prog.get(keyOf(V.words[i][0])); p && !p.k ? nRev++ : nNew++; }
-  $("s-new").textContent = nNew; $("s-rev").textContent = nRev; $("s-done").textContent = c.doneToday;
-  const n = nNew + nRev; $("badge").hidden = !n; $("badge").textContent = n;
-  $("scope").textContent = (settings.books?.length ? "正在学：" + settings.books.length + " 个分册" : "正在学：整个词库") + "，" + (settings.order === "rand" ? "随机出词" : "按分册顺序") + "，每天 " + (settings.daily || 20) + " 个新词";
-}
-
-/* ---------- entry ---------- */
-function entryView(i, opts) {
-  const [word, ipa, say, guide, stress, zh, ex] = V.words[i], p = prog.get(keyOf(word));
-  const box = document.createDocumentFragment();
-  const h = el("div", "row");
-  h.append(el("span", "word", word)); h.append(spk(word));
-  if (say) h.append(el("span", "say", say.replace(/^参考\s*/, ""))); if (ipa) h.append(el("span", "ipa", ipa));
-  box.append(h);
-  const meta = el("div", "row"); meta.append(el("span", "tag" + (p ? "" : " new"), p ? (p.k ? "已会" : "复习") : "新词")); meta.append(el("span", "small", V.books[bookOf[i]]?.t || "")); box.append(meta);
-  box.append(el("div", "zh", zh || "（词库里没有中文释义）"));
-  for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); box.append(r); }
-  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, "读法")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); box.append(d); }
-  if (opts?.ask) box.append(askBox(i));
-  return box;
-}
-const RES = { again: "不熟，稍后再看", ok: "记住了", known: "早就会了" };
-function rowView(i) {
-  const r = el("div", "item"); r.id = "r" + i;
-  r.append(entryView(i));
-  const g = graded.get(i);
-  const acts = el("div", "acts");
-  if (g) {
-    r.classList.add("done");
-    acts.append(el("span", "res", RES[g.r]));
-    const u = el("button", "chip", "撤销"); u.addEventListener("click", () => undo(i)); acts.append(u);
-  } else {
-    const btn = (t, cls, f) => { const b = el("button", cls, t); b.addEventListener("click", f); acts.append(b); };
-    btn("不熟", "again", () => grade(i, "again"));
-    btn("记住了", "pri", () => grade(i, "ok"));
-    btn("早就会了", "", () => grade(i, "known"));
-    const a = el("button", "chip", "问 Claude"); a.addEventListener("click", () => openWord(i)); acts.append(a);
+/* ---------- contents ---------- */
+const openGroups = new Set();
+function renderToc() {
+  const box = $("toc"); box.textContent = "";
+  const groups = new Map();
+  V.books.forEach((b, bi) => { const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); });
+  for (const [g, bis] of groups) {
+    const det = el("details", "grp"); det.open = openGroups.has(g);
+    det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
+    const s = el("summary"); s.append(el("span", null, g)); s.append(el("span", "small", bis.length + " 类 · " + bis.reduce((a, bi) => a + V.books[bi].w.length, 0) + " 词")); det.append(s);
+    const ul = el("ul", "toc");
+    for (const bi of bis) {
+      const parts = V.books[bi].t.split(" / ").slice(1);
+      const li = el("li"), b = el("button");
+      const nm = el("span"); if (parts.length > 1) nm.append(el("span", "sub", parts.slice(0, -1).join(" / ") + " / ")); nm.append(parts[parts.length - 1] || V.books[bi].t); b.append(nm);
+      const ok = V.books[bi].w.filter(i => { const m = markOf(V.words[i][0]); return m === "ok" || m === "known"; }).length;
+      b.append(el("span", "n", (ok ? ok + "/" : "") + V.books[bi].w.length + " 词"));
+      b.addEventListener("click", () => openBook(bi));
+      li.append(b); ul.append(li);
+    }
+    det.append(ul); box.append(det);
   }
-  r.append(acts);
-  return r;
+  renderResume();
 }
-function renderPage() {
-  const box = $("list"); box.textContent = "";
-  if (!V || !pageReady) { box.append(el("p", "empty", "正在载入你的进度…")); return; }
-  if (!page.length) box.append(el("p", "empty", counts().doneToday ? "今天的词看完了。" : "所选分册的词都学过了，去“词库”换一些分册吧。"));
-  for (const i of page) box.append(rowView(i));
-  stats();
+function renderResume() {
+  const r = $("resume"), bi = lastRead == null ? -1 : V.books.findIndex(b => b.f === lastRead);
+  r.hidden = bi < 0; if (bi < 0) return;
+  r.textContent = ""; r.append(el("span", "small", "接着看")); r.append(el("b", null, V.books[bi].t));
+  r.onclick = () => openBook(bi);
 }
-function grade(i, r) {
-  const k = keyOf(V.words[i][0]), now = Date.now(), prev = prog.get(k);
-  const p = { ...(prev || { s: 0, d: now, f: now, l: 0 }) };
-  p.x = now;
-  if (r === "known") p.k = 1;
-  else if (r === "ok") { p.k = 0; p.s = Math.min((p.s || 0) + 1, STEPS.length); p.d = now + STEPS[p.s - 1] * DAY; }
-  else { p.k = 0; p.s = 0; p.l = (p.l || 0) + 1; p.d = now + 10 * 60e3; }
-  graded.set(i, { r, prev: prev ? { ...prev } : null });
-  prog.set(k, p); saveProg(k);
-  $("r" + i).replaceWith(rowView(i)); stats();
+
+/* ---------- chapter ---------- */
+function entryView(i, inSheet) {
+  const [word, ipa, say, guide, stress, zh, ex] = V.words[i];
+  const e = el("div", "entry"); e.id = inSheet ? "" : "e" + i;
+  const hw = el("div", "hw");
+  hw.append(el("span", "word", word));
+  if (say) hw.append(el("span", "say", say.replace(/^参考\s*/, "")));
+  if (ipa) hw.append(el("span", "ipa", ipa));
+  if (asks.some(a => a.kind === "word" && keyOf(a.word) === keyOf(word))) { const d = el("span", "asked"); d.title = "问过 Claude"; hw.append(d); }
+  e.append(hw);
+  const side = el("div", "side"); side.append(spk(word));
+  if (!inSheet) { const a = el("button", "chip", "问 Claude"); a.addEventListener("click", () => openAsk(i)); side.append(a); }
+  e.append(side);
+  e.append(el("div", "zh", zh || "（词库里没有中文释义）"));
+  for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); e.append(r); }
+  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, "读法")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
+  e.append(marksView(word));
+  return e;
 }
-function undo(i) {
-  const g = graded.get(i); if (!g) return;
-  const k = keyOf(V.words[i][0]);
-  if (g.prev) prog.set(k, g.prev); else prog.delete(k);
-  saveProg(k, true); graded.delete(i);
-  $("r" + i).replaceWith(rowView(i)); stats();
+function openBook(bi, focus) {
+  cur = bi; const b = V.books[bi];
+  $("toc-view").hidden = true; $("ch-view").hidden = false;
+  const parts = b.t.split(" / ");
+  $("ch-path").textContent = parts.slice(0, -1).join(" / ");
+  $("ch-title").textContent = parts[parts.length - 1];
+  $("ch-n").textContent = b.w.length + " 词";
+  const box = $("entries"); box.textContent = "";
+  for (const i of b.w) box.append(entryView(i));
+  const pv = V.books[bi - 1], nx = V.books[bi + 1];
+  $("prev").hidden = !pv; $("next").hidden = !nx;
+  if (pv) $("prev").lastChild.textContent = pv.t.split(" / ").pop();
+  if (nx) $("next").lastChild.textContent = nx.t.split(" / ").pop();
+  if (focus != null) { const t = $("e" + focus); t?.scrollIntoView({ block: "center" }); t?.classList.add("flash"); setTimeout(() => t?.classList.remove("flash"), 1600); }
+  else scrollTo(0, 0);
+  if (lastRead !== b.f) { lastRead = b.f; try { localStorage.setItem("vb-last", b.f); } catch {} if (db) db.doc("meta/reading").set({ book: b.f, at: Date.now() }).catch(() => {}); }
 }
-function markRestKnown() {
-  for (const i of page) if (!graded.has(i)) grade(i, "ok");
-}
-$("more").addEventListener("click", () => {
-  const add = freshWords(20); if (!add.length) return;
-  page.push(...add); const box = $("list"); box.querySelector(".empty")?.remove();
-  for (const i of add) box.append(rowView(i)); stats();
+function backToToc() { $("ch-view").hidden = true; $("toc-view").hidden = false; renderResume(); scrollTo(0, 0); }
+$("ch-back").addEventListener("click", backToToc);
+$("prev").addEventListener("click", () => openBook(cur - 1));
+$("next").addEventListener("click", () => openBook(cur + 1));
+
+/* ---------- search ---------- */
+$("search").addEventListener("input", () => {
+  const q = $("search").value.trim().toLowerCase(), box = $("hits"); box.textContent = "";
+  if (!q || !V) return;
+  const res = [];
+  for (let i = 0; i < V.words.length && res.length < 30; i++) { const w = V.words[i]; if (w[0].toLowerCase().startsWith(q) || (q.length > 1 && w[5].includes(q))) res.push(i); }
+  if (!res.length) { box.append(el("p", "empty", "词库里没有这个词。")); return; }
+  for (const i of res) {
+    const r = el("div", "hit"); r.tabIndex = 0;
+    r.append(el("b", null, V.words[i][0]));
+    const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); r.append(m);
+    const go = () => { $("search").value = ""; box.textContent = ""; openBook(bookOf[i], i); };
+    r.addEventListener("click", go); r.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    box.append(r);
+  }
 });
 
+/* ---------- ask sheet ---------- */
+function closeSheet() { ctl?.abort(); $("sheet").hidden = true; }
+$("sh-x").addEventListener("click", closeSheet);
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+function openAsk(i) {
+  const b = $("sh-body"); b.textContent = "";
+  b.append(entryView(i, true)); b.append(askBox(i));
+  $("sheet").hidden = false;
+}
 /* ---------- ask Claude about a word ---------- */
 const PRESETS = ["讲讲用法和常见搭配", "和近义词有什么区别", "再给我几个生活例句", "美国人日常真的常用吗"];
 function askBox(i) {
@@ -369,57 +354,6 @@ async function ask(i, q, out) {
   }
 }
 
-/* ---------- sheet (word from search) ---------- */
-function closeSheet() { $("sheet").hidden = true; }
-$("sh-x").addEventListener("click", closeSheet);
-addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-function openWord(i) {
-  const b = $("sh-body"); b.textContent = ""; b.append(entryView(i, { back: true, ask: true }));
-  const k = keyOf(V.words[i][0]);
-  if (!prog.has(k) && !page.includes(i)) { const add = el("button", "pri", "加入今天学习"); add.addEventListener("click", () => { const now = Date.now(); prog.set(k, { s: 0, d: now, f: now, l: 0, k: 0 }); saveProg(k); closeSheet(); page.push(i); $("list").append(rowView(i)); stats(); }); b.append(add); }
-  $("sheet").hidden = false;
-}
-
-/* ---------- library ---------- */
-$("search").addEventListener("input", () => {
-  const q = $("search").value.trim().toLowerCase(), box = $("hits"); box.textContent = "";
-  if (!q || !V) return;
-  const res = [];
-  for (let i = 0; i < V.words.length && res.length < 40; i++) { const w = V.words[i]; if (w[0].toLowerCase().startsWith(q) || (q.length > 1 && w[5].includes(q))) res.push(i); }
-  if (!res.length) { box.append(el("p", "empty", "词库里没有这个词。")); return; }
-  for (const i of res) { const r = el("div", "hit"); r.tabIndex = 0; r.append(el("b", null, V.words[i][0])); r.append(el("span", null, V.words[i][5])); r.addEventListener("click", () => openWord(i)); r.addEventListener("keydown", e => { if (e.key === "Enter") openWord(i); }); box.append(r); }
-});
-let openGroups = new Set();
-function renderBooks() {
-  if (!V) return;
-  $("daily").value = settings.daily; $("order").value = settings.order;
-  const box = $("books"); box.textContent = "";
-  const groups = new Map();
-  V.books.forEach(b => { const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(b); });
-  const sel = new Set(settings.books || []);
-  $("sel-n").textContent = sel.size ? "已选 " + sel.size + " 个" : "";
-  for (const [g, bs] of groups) {
-    const det = el("details", "grp"); det.open = openGroups.has(g);
-    det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
-    const total = bs.reduce((a, b) => a + b.w.length, 0), learned = bs.reduce((a, b) => a + b.w.filter(i => prog.has(keyOf(V.words[i][0]))).length, 0);
-    const nsel = bs.filter(b => sel.has(b.f)).length;
-    const s = el("summary"); s.append(el("span", null, g)); s.append(el("span", "small", `${learned}/${total}` + (nsel ? ` · 选了 ${nsel}` : ""))); det.append(s);
-    const all = el("div", "row"); const ab = el("button", "chip", nsel === bs.length ? "取消整类" : "选整类"); ab.addEventListener("click", () => { const on = nsel !== bs.length; bs.forEach(b => on ? sel.add(b.f) : sel.delete(b.f)); setBooks([...sel]); }); all.append(ab); det.append(all);
-    for (const b of bs) {
-      const r = el("label", "bk"); const cb = el("input"); cb.type = "checkbox"; cb.checked = sel.has(b.f);
-      cb.addEventListener("change", () => { cb.checked ? sel.add(b.f) : sel.delete(b.f); setBooks([...sel]); });
-      const l = b.w.filter(i => prog.has(keyOf(V.words[i][0]))).length;
-      const mid = el("div"); mid.append(el("div", null, b.t.split(" / ").slice(1).join(" / ") || b.t)); const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (100 * l / b.w.length) + "%"; bar.append(fill); mid.append(bar);
-      r.append(cb); r.append(mid); r.append(el("span", "n", l + "/" + b.w.length)); det.append(r);
-    }
-    box.append(det);
-  }
-}
-let saving = Promise.resolve();
-function saveSettings() { stats(); if (db) saving = saving.then(() => db.doc("meta/settings").set({ ...settings })).catch(() => {}); }
-function setBooks(list) { settings.books = list; saveSettings(); renderBooks(); rebuild(); }
-$("daily").addEventListener("change", () => { const n = Math.max(1, Math.min(200, parseInt($("daily").value) || 20)); settings.daily = n; $("daily").value = n; saveSettings(); rebuild(); });
-$("order").addEventListener("change", () => { settings.order = $("order").value; saveSettings(); rebuild(); });
 
 /* ---------- how to say ---------- */
 let actl = null;
@@ -455,39 +389,39 @@ function sayCard(d) {
   c.append(kv); return c;
 }
 
+
 /* ---------- records ---------- */
+const day = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const one = s => String(s || "").replace(/\s*\n\s*/g, " ");
 function renderLog() {
-  let learning = 0, known = 0, mastered = 0;
-  for (const p of prog.values()) { if (p.k) known++; else { learning++; if (p.s >= 4) mastered++; } }
-  const st = $("stats"); st.textContent = "";
-  for (const [n, t] of [[learning, "学习中"], [mastered, "已巩固（复习 4 次以上）"], [known, "早就会了"], [V ? V.words.length : 0, "词库总数"]]) { const d = el("div"); d.append(el("b", null, n.toLocaleString())); d.append(el("span", null, t)); st.append(d); }
+  renderHard();
   const ul = $("asks"); ul.textContent = "";
-  if (!asks.length) ul.append(el("li", "empty", db ? "还没问过。学习时点“问 Claude”，或在“怎么说”里提问，都会记在这里。" : "记录功能暂时不可用。"));
-  for (const a of asks.slice(0, 100)) {
-    const li = el("li"); const det = el("details"); const s = el("summary");
-    s.append(el("span", "small", new Date(a.at).toLocaleDateString() + " · " + (a.kind === "say" ? "怎么说" : a.word) + "  "));
+  if (!asks.length) ul.append(el("li", "empty", db ? "还没问过。看词时点“问 Claude”，或在“怎么说”里提问，都会记在这里。" : "记录功能暂时不可用。"));
+  for (const a of asks.slice(0, 200)) {
+    const li = el("li"), det = el("details"), s = el("summary");
+    s.append(el("span", "small", day(a.at) + " · " + (a.kind === "say" ? "怎么说" : a.word) + "  "));
     s.append(el("span", null, a.q)); det.append(s);
     det.append(a.kind === "say" ? sayCard(a) : ansView("", a.a));
     li.append(det); ul.append(li);
   }
-  const hard = [...prog.entries()].filter(([, p]) => (p.l || 0) >= 2).sort((a, b) => b[1].l - a[1].l).slice(0, 50);
-  const hu = $("hard"); hu.textContent = "";
-  if (!hard.length) hu.append(el("li", "empty", "点过两次以上“不熟”的词会列在这里。"));
-  for (const [k, p] of hard) { const i = byKey.get(k); const li = el("li", "hit"); li.append(el("b", null, i != null ? V.words[i][0] : k)); li.append(el("span", null, (i != null ? V.words[i][5] : "") + " · 忘了 " + p.l + " 次")); if (i != null) li.addEventListener("click", () => openWord(i)); hu.append(li); }
 }
-const day = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
-const one = s => String(s || "").replace(/\s*\n\s*/g, " ");
+function renderHard() {
+  const ul = $("hard"); ul.textContent = "";
+  const byKey = new Map(); V?.words.forEach((w, i) => { const k = keyOf(w[0]); if (!byKey.has(k)) byKey.set(k, i); });
+  const list = [...prog.entries()].filter(([, p]) => !p.k && !(p.s >= 1) && p.l > 0).sort((a, b) => (b[1].x || 0) - (a[1].x || 0));
+  if (!list.length) { ul.append(el("li", "empty", "在词表里点“不熟”的词会列在这里，方便回头看。")); return; }
+  for (const [k] of list) { const i = byKey.get(k); if (i == null) continue; const li = el("li", "hit"); li.append(el("b", null, V.words[i][0])); const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); li.append(m); li.addEventListener("click", () => { tab("book"); openBook(bookOf[i], i); }); ul.append(li); }
+}
 function markdown() {
-  let m = "# 学习记录\n\n## 问过的问题\n\n";
+  let m = "# 学习记录\n\n";
   for (const a of [...asks].reverse()) {
     if (a.kind === "say") m += `- ${day(a.at)} 怎么说：**${one(a.q)}** → ${one(a.best)}${a.alts?.length ? "（也可以：" + a.alts.map(x => one(x.en)).join(" / ") + "）" : ""}\n`;
     else m += `- ${day(a.at)} **${one(a.word)}**：${one(a.q)}\n  - ${one(a.a)}\n`;
   }
-  const hard = [...prog.entries()].filter(([, p]) => (p.l || 0) >= 2);
-  if (hard.length) { m += "\n## 容易忘的词\n\n"; for (const [k, p] of hard) { const i = byKey.get(k); m += `- ${i != null ? V.words[i][0] : k}：${i != null ? V.words[i][5] : ""}（忘了 ${p.l} 次）\n`; } }
   return m;
 }
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(markdown()); $("copy-msg").textContent = "已复制"; } catch { $("copy-msg").textContent = "浏览器不让复制"; } });
+addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ 日期: day(a.at), 类型: a.kind === "say" ? "怎么说" : "问词", 词: a.word || "", 问题: a.q, 回答: a.kind === "say" ? a.best : a.a }))));
 
 /* ---------- boot ---------- */
 async function loadVocab() {
@@ -499,34 +433,25 @@ async function loadVocab() {
   V = JSON.parse(txt);
   bookOf = new Array(V.words.length);
   V.books.forEach((b, bi) => b.w.forEach(i => { bookOf[i] = bi; }));
-  V.words.forEach((w, i) => { const k = keyOf(w[0]); if (!byKey.has(k)) byKey.set(k, i); });
 }
 (async () => {
   const cap = Promise.all([claude.use("sample"), claude.use("tts"), claude.use("db")].map(p => p.catch(() => null)));
+  try { lastRead = localStorage.getItem("vb-last"); } catch {}
   try { await loadVocab(); } catch { $("status").textContent = "词库载入失败，刷新试试"; return; }
-  $("status").textContent = V.words.length.toLocaleString() + " 个词 · " + V.books.length + " 个分册";
-  renderPage();
+  $("status").textContent = V.words.length.toLocaleString() + " 个词 · " + V.books.length + " 类";
+  renderToc();
   [sample, tts, db] = await cap;
-  if (!db) { $("status").textContent += " · 进度暂时存不了"; rebuild(); return; }
-  let gotProg = false, gotSet = false;
-  const timer = setTimeout(() => { if (!gotProg) { $("status").textContent = "进度暂时连不上，可能不是最新"; if (!pageReady) rebuild(); } }, 10000);
-  db.doc("meta/settings").onSnapshot(s => {
-    if (s.exists) { const d = s.data(); settings = { daily: d.daily || 20, order: d.order || "seq", books: Array.isArray(d.books) ? [...d.books] : [] }; }
-    if (!s.metadata.fromCache) gotSet = true;
-    if (!views.lib.hidden) renderBooks();
-    if (gotSet && gotProg && !pageReady) rebuild(); else stats();
-  }, () => { gotSet = true; if (gotProg && !pageReady) rebuild(); });
+  if (!db) return;
+  db.doc("meta/reading").onSnapshot(s => { if (s.exists && s.data().book && s.data().book !== lastRead) { lastRead = s.data().book; renderResume(); } }, () => {});
   db.collection("prog").onSnapshot(snap => {
     prog.clear();
     for (const d of snap.docs) { bucketExists.add(d.id); const m = d.data().m || {}; for (const id in m) { const v = m[id]; if (v?.w) prog.set(v.w, { s: v.s, d: v.d, f: v.f, l: v.l, k: v.k, x: v.x }); } }
-    if (!snap.metadata.fromCache) { gotProg = true; clearTimeout(timer); }
-    if (gotSet && gotProg && !pageReady) rebuild(); else stats();
-    if (!views.lib.hidden) renderBooks();
+    document.querySelectorAll(".marks").forEach(x => paintMarks(x, x.dataset.k));
+    if (!$("toc-view").hidden) renderToc();
     if (!views.log.hidden) renderLog();
-  }, () => { clearTimeout(timer); $("status").textContent = "进度暂时存不了"; });
+  }, () => {});
   db.collection("asks").orderBy("at", "desc").limit(300).onSnapshot(snap => { asks = snap.docs.map(x => x.data()); if (!views.log.hidden) renderLog(); }, () => {});
 })();
-addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ 日期: day(a.at), 类型: a.kind === "say" ? "怎么说" : "问词", 词: a.word || "", 问题: a.q, 回答: a.kind === "say" ? a.best : a.a }))));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ask,#search').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

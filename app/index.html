@@ -29,7 +29,7 @@ input,textarea{font-size:16px;width:100%;padding:9px 12px;border:0;border-radius
 input[type=search]{padding-left:34px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center/16px}
 textarea{min-height:96px;resize:vertical;background:var(--card)}
 header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
-h1{font-size:30px;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(22px,6.6vw,30px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
 #status{color:var(--mute);font-size:13px}
 main{padding:4px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
 section[hidden],[hidden]{display:none!important}
@@ -114,6 +114,12 @@ main{padding-bottom:140px!important}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:9px;background:var(--fill);flex:1;max-width:280px}
 .seg button{min-height:30px;font-size:13px;padding:0 6px;border-radius:7px;background:none;font-weight:500}
 .seg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12);font-weight:600}
+#add-btn{align-self:center}
+#status{order:3;flex-basis:100%}
+.entry.sent{grid-template-columns:minmax(0,1fr)}
+.entry.sent .side{justify-content:flex-start}
+.added{font-size:11px;font-weight:600;color:var(--tint);background:var(--tintbg);border-radius:5px;padding:1px 6px}
+.chip.rm{background:var(--redbg);color:var(--red)}
 .atext a{color:var(--tint);text-decoration:underline;overflow-wrap:anywhere}
 #sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);max-height:88vh;overflow:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 #sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 4px}
@@ -138,7 +144,7 @@ nav button[aria-current=true]{color:var(--tint)}
 </style>
 </head>
 <body>
-<header><h1>Everyday Vocabulary</h1><span id="status">Loading your word library…</span></header>
+<header><h1>Everyday Vocabulary</h1><span id="status">Loading your word library…</span><span class="sp"></span><button class="chip" id="add-btn">+ Add</button></header>
 <main>
 
 <section id="v-book">
@@ -276,7 +282,8 @@ const openGroups = new Set();
 function renderToc() {
   const box = $("toc"); box.textContent = "";
   const groups = new Map();
-  V.books.forEach((b, bi) => { const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); });
+  const order = V.books.map((b, bi) => bi).sort((a, b) => (V.books[b].mine ? 1 : 0) - (V.books[a].mine ? 1 : 0));
+  for (const bi of order) { const b = V.books[bi]; if (b.mine && !b.w.length) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
   for (const [g, bis] of groups) {
     const det = el("details", "grp"); det.open = openGroups.has(g);
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
@@ -305,7 +312,7 @@ function renderResume() {
 /* ---------- chapter ---------- */
 function entryView(i, inSheet) {
   const [word, ipa, say, guide, stress, zh, ex] = V.words[i];
-  const e = el("div", "entry"); e.id = inSheet ? "" : "e" + i;
+  const e = el("div", "entry" + (sentIdx.has(i) ? " sent" : "")); e.id = inSheet ? "" : "e" + i;
   const hw = el("div", "hw");
   hw.append(el("span", "word", word));
   if (say) hw.append(el("span", "say", say.replace(/^参考\s*/, "")));
@@ -314,10 +321,11 @@ function entryView(i, inSheet) {
   e.append(hw);
   const side = el("div", "side"); side.append(spk(word));
   if (!inSheet) { const a = el("button", "chip", "Ask Claude"); a.addEventListener("click", () => openAsk(i)); side.append(a); }
+  if (mineDoc.has(i)) { hw.append(el("span", "added", "Added")); if (!inSheet) { const x = el("button", "chip rm", "Remove"); x.addEventListener("click", () => removeMine(i, x)); side.append(x); } }
   e.append(side);
   e.append(el("div", "zh", zh || "(no Chinese meaning in the library)"));
   for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); e.append(r); }
-  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, "Pronunciation")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
+  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, sentIdx.has(i) ? "Notes" : "Pronunciation")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
   e.append(marksView(word));
   return e;
 }
@@ -327,9 +335,10 @@ function openBook(bi, focus) {
   const parts = b.t.split(" / ");
   $("ch-path").textContent = parts.slice(0, -1).join(" / ");
   $("ch-title").textContent = parts[parts.length - 1];
-  $("ch-n").textContent = b.w.length + " words";
+  $("ch-n").textContent = b.w.length + (b.w.length === 1 ? " entry" : " entries");
   const box = $("entries"); box.textContent = "";
   for (const i of b.w) box.append(entryView(i));
+  if (!b.w.length) box.append(el("p", "empty", "Nothing here yet."));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];
   $("prev").hidden = !pv; $("next").hidden = !nx;
   if (pv) $("prev").lastChild.textContent = pv.t.split(" / ").pop();
@@ -604,15 +613,78 @@ async function loadVocab() {
   if (reader) { const dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await reader.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true }); $("status").textContent = "Loading library " + (got / 1048576).toFixed(1) + " MB"; } txt += dec.decode(); }
   else txt = await r.text();
   V = JSON.parse(txt);
-  bookOf = new Array(V.words.length);
-  V.books.forEach((b, bi) => b.w.forEach(i => { bookOf[i] = bi; }));
+  BASE_N = V.words.length; BASE_W = V.books.map(b => b.w.slice());
+  V.books.push({ t: "My additions / Words", f: "__mine_words", w: [], mine: 1 }, { t: "My additions / Sentences", f: "__mine_sent", w: [], mine: 1 });
+  reindex();
 }
+let BASE_N = 0, BASE_W = [], mineList = [];
+const mineDoc = new Map(), sentIdx = new Set();
+function reindex() { bookOf = new Array(V.words.length); V.books.forEach((b, bi) => b.w.forEach(i => { if (bookOf[i] == null || b.mine) bookOf[i] = bi; })); V.books.forEach((b, bi) => b.w.forEach(i => { if (!b.mine && mineDoc.has(i)) bookOf[i] = bi; })); }
+function applyMine() {
+  V.words.length = BASE_N; BASE_W.forEach((w, bi) => { V.books[bi].w = w.slice(); });
+  const mw = V.books.find(b => b.f === "__mine_words"), ms = V.books.find(b => b.f === "__mine_sent"); mw.w = []; ms.w = [];
+  mineDoc.clear(); sentIdx.clear();
+  for (const m of mineList) {
+    const i = V.words.push([m.word, m.ipa || "", m.say || "", m.notes || "", "", m.zh || "", Array.isArray(m.examples) ? m.examples.slice(0, 3) : []]) - 1;
+    mineDoc.set(i, m.id);
+    if (m.type === "sentence") { sentIdx.add(i); ms.w.push(i); } else mw.w.push(i);
+    const bi = V.books.findIndex(b => !b.mine && b.t === m.topic); if (bi >= 0) V.books[bi].w.push(i);
+  }
+  reindex();
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 2) + " topics";
+  if (!$("toc-view").hidden) renderToc();
+  else if (cur >= 0) { const y = scrollY; openBook(cur); scrollTo(0, y); }
+}
+async function removeMine(i, btn) {
+  const id = mineDoc.get(i); if (!id || !db) return;
+  if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.textContent = "Tap again to remove"; setTimeout(() => { btn.dataset.sure = ""; btn.textContent = "Remove"; }, 3000); return; }
+  try { await db.collection("mine").doc(id).delete(); } catch { toast("Couldn’t remove it. Try again."); }
+}
+
+/* ---------- add a word or sentence ---------- */
+function openAdd() {
+  if (!V) return;
+  const b = $("sh-body"); b.textContent = "";
+  b.append(el("div", "chat-title", "Add a word or sentence"));
+  b.append(el("p", "small", "Type an English word, phrase or sentence, or something in Chinese you want to say. Claude fills in pronunciation, the Chinese meaning, examples and a topic."));
+  const ta = el("textarea"); ta.id = "add-text"; ta.placeholder = "e.g. hangover, or: I'm running a bit behind today."; ta.style.minHeight = "80px"; b.append(ta);
+  const inTopic = !$("ch-view").hidden && cur >= 0 && !V.books[cur].mine ? V.books[cur].t : "";
+  let keep = null;
+  if (inTopic) { const l = el("label", "row small"); keep = el("input"); keep.type = "checkbox"; keep.checked = true; keep.style.width = "auto"; l.append(keep); l.append("Put it in this topic: " + inTopic); l.style.margin = "8px 0"; b.append(l); }
+  const r = el("div", "row"); r.style.marginTop = "8px";
+  const go = el("button", "pri", "Add"); r.append(go); b.append(r);
+  const out = el("div"); b.append(out);
+  go.addEventListener("click", async () => {
+    const text = ta.value.trim(); if (!text) return;
+    if (!sample || !db) { out.textContent = ""; out.append(el("p", "err", !db ? "Saving isn’t available right now." : "Can’t reach Claude here right now.")); return; }
+    go.disabled = true; out.textContent = ""; out.append(el("p", "think", "Claude is filling in the entry…"));
+    const titles = V.books.filter(x => !x.mine).map(x => x.t).join("\n");
+    const prompt = `学习者要把下面内容加进自己的英语分类词汇书：${JSON.stringify(text)}${keep?.checked ? "\n学习者指定放在分类：" + inTopic : ""}
+判断它是单词或短语（word）还是完整句子（sentence）。如果写的是中文，先换成美国人最地道的英文说法，再按英文处理。
+只回复一个 JSON 对象，不要别的文字：
+{"type":"word 或 sentence","word":"英文原文（单词用原形；句子保持原样，只改明显错误）","ipa":"美式音标（句子留空）","say":"美式易读拼写，重读音节大写，如 er-OH-muh（句子留空）","zh":"中文释义；句子给自然的中文翻译","examples":["2 个美国日常口语例句；句子类型给 1-2 个同场景的替换说法"],"notes":"中文：单词写读法要点；句子写关键词和用法说明，1-2 句","topic":"从下面分类列表里原样复制最合适的一个"}
+分类列表：
+${titles}`;
+    try {
+      const j = await sample.json(prompt, { cache: false });
+      const word = String(j.word || "").trim(); if (!word) throw { code: "invalid_json" };
+      const topic = keep?.checked ? inTopic : (V.books.some(x => !x.mine && x.t === j.topic) ? j.topic : "");
+      const rec = { type: j.type === "sentence" ? "sentence" : "word", word, ipa: String(j.ipa || ""), say: String(j.say || ""), zh: String(j.zh || ""), examples: (Array.isArray(j.examples) ? j.examples : []).slice(0, 3).map(String), notes: String(j.notes || ""), topic, input: text, at: Date.now() };
+      await db.collection("mine").add(rec);
+      out.textContent = ""; out.append(el("p", null, "Added “" + word + "”" + (topic ? " to " + topic : "") + "."));
+      ta.value = "";
+    } catch (e) { out.textContent = ""; out.append(el("p", "err", e?.code === "quota_exceeded" ? "Storage is full." : errText(e))); }
+    go.disabled = false;
+  });
+  $("sheet").hidden = false; ta.focus();
+}
+$("add-btn").addEventListener("click", openAdd);
 (async () => {
   const cap = Promise.all([claude.use("sample"), claude.use("tts"), claude.use("db")].map(p => p.catch(() => null)));
   try { lastRead = localStorage.getItem("vb-last"); } catch {}
   try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}); } catch {}
   try { await loadVocab(); } catch { $("status").textContent = "Couldn’t load the library. Try refreshing."; return; }
-  $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.length + " topics";
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 2) + " topics";
   renderToc();
   [sample, tts, db] = await cap;
   $("say-lang").append(langPicker());
@@ -620,6 +692,7 @@ async function loadVocab() {
   if (!db) return;
   db.doc("meta/prefs").onSnapshot(s => { const l = s.exists && s.data().lang; if (l && l !== lang && LANGS.some(x => x[0] === l)) { lang = l; try { localStorage.setItem("vb-lang", l); } catch {} document.querySelectorAll(".seg").forEach(sg => [...sg.children].forEach((x, j) => x.setAttribute("aria-pressed", LANGS[j][0] === lang))); } }, () => {});
   db.doc("meta/reading").onSnapshot(s => { if (s.exists && s.data().book && s.data().book !== lastRead) { lastRead = s.data().book; renderResume(); } }, () => {});
+  db.collection("mine").orderBy("at", "asc").onSnapshot(snap => { mineList = snap.docs.map(d => ({ ...d.data(), id: d.id })); applyMine(); }, () => {});
   db.collection("prog").onSnapshot(snap => {
     prog.clear();
     for (const d of snap.docs) { bucketExists.add(d.id); const m = d.data().m || {}; for (const id in m) { const v = m[id]; if (v?.w) prog.set(v.w, { s: v.s, d: v.d, f: v.f, l: v.l, k: v.k, x: v.x }); } }

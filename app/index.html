@@ -638,7 +638,7 @@ function applyMine() {
   }
   refreshReview();
   reindex();
-  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 3) + " topics";
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.filter(b => !b.mine && !b.src).length + " topics";
   if (!$("toc-view").hidden) renderToc();
   else if (cur >= 0) { const y = scrollY; openBook(cur); scrollTo(0, y); }
 }
@@ -702,7 +702,7 @@ $("add-btn").addEventListener("click", openAdd);
   try { lastRead = localStorage.getItem("vb-last"); } catch {}
   try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}); } catch {}
   try { await loadVocab(); } catch { $("status").textContent = "Couldn’t load the library. Try refreshing."; return; }
-  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 3) + " topics";
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.filter(b => !b.mine && !b.src).length + " topics";
   renderToc();
   [sample, tts, db] = await cap;
   $("say-lang").append(langPicker());

@@ -4,9 +4,14 @@
 Run from the repo root:  python3 tools/build_study_data.py
 Each 分册 becomes a "book"; each numbered entry becomes one word record.
 """
+import csv
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from merge_additions import normalize  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 LIB = ROOT / "分类词库"
@@ -40,6 +45,33 @@ def book_order():
         if p.name not in seen:
             order.append(p.name)
     return order
+
+
+SKIP_SOURCES = {"active words.md", "INDEX.md", "README.md"}
+
+
+def source_books(words):
+    """One extra book per original notes file (e.g. a podcast episode), in the order the words appear there."""
+    key_idx = {}
+    for i, w in enumerate(words):
+        if len(w) < 8:
+            key_idx.setdefault(normalize(w[0]), i)
+    rows = csv.DictReader((LIB / "资料" / "word-provenance.tsv").open(encoding="utf-8", newline=""), delimiter="\t")
+    by_file = {}
+    for row in rows:
+        if row["source_file"] in SKIP_SOURCES or row["word"] not in key_idx:
+            continue
+        by_file.setdefault(row["source_file"], []).append((int(row["source_line"]), key_idx[row["word"]]))
+    out = []
+    for name in sorted(by_file, key=lambda n: (not n[0].isascii(), n)):
+        seen, idx = set(), []
+        for _, i in sorted(by_file[name]):
+            if i not in seen:
+                seen.add(i)
+                idx.append(i)
+        title = re.sub(r"\s*英语$", "", name[:-3]).replace(" _ ", " · ").replace("_", ":")
+        out.append({"t": "From my notes / " + title, "f": "__src_" + name, "w": idx, "src": 1})
+    return out
 
 
 def main():
@@ -79,6 +111,7 @@ def main():
             idx.append(len(words) - 1)
         if idx:
             books.append({"t": title, "f": name, "w": idx})
+    books += source_books(words)
     OUT.parent.mkdir(exist_ok=True)
     data = {"fields": ["word", "ipa", "say", "guide", "stress", "zh", "examples"],
             "books": books, "words": words}

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>生活词汇本</title>
-<meta name="claude:search" content="一本可以翻着看的英语分类词汇书：首页是按大类和主题分好的目录，点开一个主题就是那一类的完整词表，每个词有读音、美式易读、中文和口语例句。每一类都可以和 Claude 聊，比如请它推荐相关的英文文章；读到想深挖的词时点“问 Claude”，可以问用法、近义词区别、更多例句，问过的都记在“记录”里。另有“英语怎么说”。">
+<title>Everyday Vocabulary</title>
+<meta name="claude:search" content="A browsable English vocabulary book organized by topic: the contents list main categories and topics, and each topic opens a full word list with pronunciation, an American respelling, Chinese meanings and spoken examples. Every page has an Ask Claude button for questions such as article recommendations, and each word can be asked about directly. Includes a Say it tool and a log of past questions.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);
@@ -130,55 +130,55 @@ nav button[aria-current=true]{color:var(--tint)}
 </style>
 </head>
 <body>
-<header><h1>生活词汇本</h1><span id="status">正在载入你的词库…</span></header>
+<header><h1>Everyday Vocabulary</h1><span id="status">Loading your word library…</span></header>
 <main>
 
 <section id="v-book">
   <div id="toc-view">
-    <input id="search" type="search" placeholder="在词库里找词（英文或中文）">
+    <input id="search" type="search" placeholder="Search words (English or Chinese)">
     <div id="hits"></div>
     <button id="resume" hidden></button>
-    <div id="toc"><p class="empty">正在载入目录…</p></div>
+    <div id="toc"><p class="empty">Loading contents…</p></div>
   </div>
   <div id="ch-view" hidden>
-    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ 目录</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ Contents</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
     <p class="small" id="ch-path"></p>
     <h2 id="ch-title" class="serif"></h2>
     <div id="entries"></div>
-    <div class="pager"><button id="prev"><small>上一类</small><span></span></button><button id="next"><small>下一类</small><span></span></button></div>
+    <div class="pager"><button id="prev"><small>Previous</small><span></span></button><button id="next"><small>Next</small><span></span></button></div>
   </div>
 </section>
 
 <section id="v-say" hidden>
-  <label for="ask" class="small">想说什么？用中文写（也可以中英混着写）</label>
-  <textarea id="ask" placeholder="例如：我今天有点社恐，不太想出门"></textarea>
-  <div class="row" style="margin-top:8px"><button class="pri" id="ask-go">英语怎么说</button><button id="ask-stop" hidden>停止</button></div>
+  <label for="ask" class="small">What do you want to say? Write it in Chinese (or mix in English)</label>
+  <textarea id="ask" placeholder="e.g. 我今天有点社恐，不太想出门"></textarea>
+  <div class="row" style="margin-top:8px"><button class="pri" id="ask-go">Say it in English</button><button id="ask-stop" hidden>Stop</button></div>
   <div id="ask-out"></div>
 </section>
 
 <section id="v-log" hidden>
-  <div class="row"><h2 style="margin:6px 0">你问过的问题</h2><span class="sp"></span><button id="copy">复制为 Markdown</button></div>
+  <div class="row"><h2 style="margin:6px 0">Your questions</h2><span class="sp"></span><button id="copy">Copy as Markdown</button></div>
   <p id="copy-msg" class="small"></p>
   <ul class="plain" id="asks"></ul>
-  <h2>标了“不熟”的词</h2>
+  <h2>Words marked “Not sure”</h2>
   <ul class="plain" id="hard"></ul>
 </section>
 
 </main>
 
-<div id="sheet" hidden role="dialog" aria-label="问 Claude"><div class="in">
-  <div class="row"><span class="sp"></span><button id="sh-x">关闭</button></div>
+<div id="sheet" hidden role="dialog" aria-label="Ask Claude"><div class="in">
+  <div class="row"><span class="sp"></span><button id="sh-x">Done</button></div>
   <div id="sh-body"></div>
 </div></div>
 
 <nav>
-  <button id="t-book" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>词书</span></button>
-  <button id="t-say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>怎么说</span></button>
-  <button id="t-log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>记录</span></button>
+  <button id="t-book" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Book</span></button>
+  <button id="t-say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>Say it</span></button>
+  <button id="t-log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Log</span></button>
 </nav>
 
 <div id="toast" role="status" hidden></div>
-<button id="fab" aria-label="和 Claude 对话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>问 Claude</span></button>
+<button id="fab" aria-label="Chat with Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask Claude</span></button>
 <template id="spk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></template>
 
 <script>
@@ -192,7 +192,7 @@ const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 const bucket = k => "b" + String(hash(k)).padStart(2, "0");
 let db = null, sample = null, tts = null, V = null, bookOf = [], asks = [], ctl = null, cur = -1, lastRead = null;
 const keyOf = w => String(w || "").toLowerCase().trim();
-const errText = e => ({ rate_limited: "已到使用上限或请求太频繁，稍后再试。", not_granted: "没有允许这个页面使用 Claude。", sampling_disabled: "这个账号暂时不能在页面里用 Claude。", invalid_json: "回答格式不对，再试一次。", refused: "Claude 没有回答，换个问法试试。", session_expired: "需要重新登录 Claude。" }[e && e.code] || "出错了，稍后再试。");
+const errText = e => ({ rate_limited: "Usage limit reached or too many requests. Try again later.", not_granted: "This page isn’t allowed to use Claude.", sampling_disabled: "Claude isn’t available in pages for this account.", invalid_json: "The answer came back in the wrong format. Try again.", refused: "Claude didn’t answer. Try asking another way.", session_expired: "Please sign in to Claude again." }[e && e.code] || "Something went wrong. Try again later.");
 
 let toastT = 0;
 function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500); }
@@ -202,7 +202,7 @@ function browserSpeak(t, done) {
   try {
     const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.95;
     const v = ss.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || ss.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
-    u.onend = done; u.onerror = e => { done(); if (e.error !== "interrupted" && e.error !== "canceled") toast("这里暂时不能朗读（" + (e.error || "未知原因") + "）"); };
+    u.onend = done; u.onerror = e => { done(); if (e.error !== "interrupted" && e.error !== "canceled") toast("Can’t play audio here (" + (e.error || "unknown") + ")"); };
     if (ss.speaking || ss.pending) ss.cancel();
     ss.speak(u); return true;
   } catch { done(); return false; }
@@ -210,18 +210,18 @@ function browserSpeak(t, done) {
 function speak(t, btn) {
   btn?.classList.add("on");
   const done = () => btn?.classList.remove("on");
-  if (!tts) { if (!browserSpeak(t, done)) toast("这台设备上暂时不能朗读"); return; }
+  if (!tts) { if (!browserSpeak(t, done)) toast("Audio isn’t available on this device"); return; }
   tts.speak(t, { language: "en" }).then(done, e => {
     if (e?.code === "not_granted" || e?.code === "capability_disabled" || e?.code === "capability_removed") tts = null;
-    if (e?.code === "rate_limited") { done(); toast("朗读太频繁了，稍等一下"); return; }
+    if (e?.code === "rate_limited") { done(); toast("Too many audio requests. Wait a moment."); return; }
     if (e?.code === "busy" || e?.code === "viewer_stopped") { done(); return; }
-    if (!browserSpeak(t, done)) toast("这台设备上暂时不能朗读（" + (e?.code || "未知原因") + "）");
+    if (!browserSpeak(t, done)) toast("Audio isn’t available on this device (" + (e?.code || "unknown") + ")");
   });
 }
-function spk(t) { const b = el("button", "ic"); b.setAttribute("aria-label", "朗读"); b.append($("spk").content.cloneNode(true)); b.addEventListener("click", e => { e.stopPropagation(); speak(t, b); }); return b; }
+function spk(t) { const b = el("button", "ic"); b.setAttribute("aria-label", "Play"); b.append($("spk").content.cloneNode(true)); b.addEventListener("click", e => { e.stopPropagation(); speak(t, b); }); return b; }
 
 /* ---------- marks: 不熟 / 记住了 / 早就会了 ---------- */
-const MARKS = [["again", "不熟"], ["ok", "记住了"], ["known", "早就会了"]];
+const MARKS = [["again", "Not sure"], ["ok", "Got it"], ["known", "Knew it"]];
 const markOf = w => { const p = prog.get(keyOf(w)); return !p ? "" : p.k ? "known" : (p.s || 0) >= 1 ? "ok" : (p.l || 0) > 0 ? "again" : ""; };
 function saveProg(k) {
   if (!db) return;
@@ -230,7 +230,7 @@ function saveProg(k) {
     try {
       if (bucketExists.has(b)) await ref.update(body);
       else { const s = await ref.get(); if (s.exists) await ref.update(body); else await ref.set(body); bucketExists.add(b); }
-    } catch (e) { $("status").textContent = e?.code === "quota_exceeded" ? "记录存满了" : "有一个标记没存上"; }
+    } catch (e) { $("status").textContent = e?.code === "quota_exceeded" ? "Storage is full" : "A mark wasn’t saved"; }
   });
 }
 function setMark(w, m) {
@@ -271,14 +271,14 @@ function renderToc() {
   for (const [g, bis] of groups) {
     const det = el("details", "grp"); det.open = openGroups.has(g);
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
-    const s = el("summary"); s.append(el("span", null, g)); s.append(el("span", "small", bis.length + " 类 · " + bis.reduce((a, bi) => a + V.books[bi].w.length, 0) + " 词")); det.append(s);
+    const s = el("summary"); s.append(el("span", null, g)); s.append(el("span", "small", bis.length + " topics · " + bis.reduce((a, bi) => a + V.books[bi].w.length, 0) + " words")); det.append(s);
     const ul = el("ul", "toc");
     for (const bi of bis) {
       const parts = V.books[bi].t.split(" / ").slice(1);
       const li = el("li"), b = el("button");
       const nm = el("span"); if (parts.length > 1) nm.append(el("span", "sub", parts.slice(0, -1).join(" / ") + " / ")); nm.append(parts[parts.length - 1] || V.books[bi].t); b.append(nm);
       const ok = V.books[bi].w.filter(i => { const m = markOf(V.words[i][0]); return m === "ok" || m === "known"; }).length;
-      b.append(el("span", "n", (ok ? ok + "/" : "") + V.books[bi].w.length + " 词"));
+      b.append(el("span", "n", (ok ? ok + "/" : "") + V.books[bi].w.length));
       b.addEventListener("click", () => openBook(bi));
       li.append(b); ul.append(li);
     }
@@ -289,7 +289,7 @@ function renderToc() {
 function renderResume() {
   const r = $("resume"), bi = lastRead == null ? -1 : V.books.findIndex(b => b.f === lastRead);
   r.hidden = bi < 0; if (bi < 0) return;
-  r.textContent = ""; r.append(el("span", "small", "接着看")); r.append(el("b", null, V.books[bi].t));
+  r.textContent = ""; r.append(el("span", "small", "Continue reading")); r.append(el("b", null, V.books[bi].t));
   r.onclick = () => openBook(bi);
 }
 
@@ -301,14 +301,14 @@ function entryView(i, inSheet) {
   hw.append(el("span", "word", word));
   if (say) hw.append(el("span", "say", say.replace(/^参考\s*/, "")));
   if (ipa) hw.append(el("span", "ipa", ipa));
-  if (asks.some(a => a.kind === "word" && keyOf(a.word) === keyOf(word))) { const d = el("span", "asked"); d.title = "问过 Claude"; hw.append(d); }
+  if (asks.some(a => a.kind === "word" && keyOf(a.word) === keyOf(word))) { const d = el("span", "asked"); d.title = "Asked Claude"; hw.append(d); }
   e.append(hw);
   const side = el("div", "side"); side.append(spk(word));
-  if (!inSheet) { const a = el("button", "chip", "问 Claude"); a.addEventListener("click", () => openAsk(i)); side.append(a); }
+  if (!inSheet) { const a = el("button", "chip", "Ask Claude"); a.addEventListener("click", () => openAsk(i)); side.append(a); }
   e.append(side);
-  e.append(el("div", "zh", zh || "（词库里没有中文释义）"));
+  e.append(el("div", "zh", zh || "(no Chinese meaning in the library)"));
   for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); e.append(r); }
-  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, "读法")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
+  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, "Pronunciation")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
   e.append(marksView(word));
   return e;
 }
@@ -318,7 +318,7 @@ function openBook(bi, focus) {
   const parts = b.t.split(" / ");
   $("ch-path").textContent = parts.slice(0, -1).join(" / ");
   $("ch-title").textContent = parts[parts.length - 1];
-  $("ch-n").textContent = b.w.length + " 词";
+  $("ch-n").textContent = b.w.length + " words";
   const box = $("entries"); box.textContent = "";
   for (const i of b.w) box.append(entryView(i));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];
@@ -340,7 +340,7 @@ $("search").addEventListener("input", () => {
   if (!q || !V) return;
   const res = [];
   for (let i = 0; i < V.words.length && res.length < 30; i++) { const w = V.words[i]; if (w[0].toLowerCase().startsWith(q) || (q.length > 1 && w[5].includes(q))) res.push(i); }
-  if (!res.length) { box.append(el("p", "empty", "词库里没有这个词。")); return; }
+  if (!res.length) { box.append(el("p", "empty", "Not in your library.")); return; }
   for (const i of res) {
     const r = el("div", "hit"); r.tabIndex = 0;
     r.append(el("b", null, V.words[i][0]));
@@ -356,7 +356,7 @@ function closeSheet() { ctl?.abort(); cctl?.abort(); $("sheet").hidden = true; }
 $("sh-x").addEventListener("click", closeSheet);
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 /* ---------- chat about a category ---------- */
-const wantsWeb = q => /文章|article|推荐|链接|新闻|博客|视频|播客|youtube|read|网站|书/i.test(q);
+const wantsWeb = q => /文章|article|推荐|recommend|链接|link|新闻|news|博客|blog|视频|video|播客|podcast|youtube|read|网站|website|书|book/i.test(q);
 let chat = { key: "", turns: [] }, cctl = null, canSearch = false;
 const BASE = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，能自学，正在用自己整理的分类词汇书学英语。
 用中文回答，英文例子附中文，简洁实用。
@@ -366,23 +366,23 @@ function chatContext() {
   if (!views.book.hidden && cur >= 0 && !$("ch-view").hidden) {
     const b = V.books[cur];
     const list = b.w.slice(0, 150).map(i => V.words[i][0] + "（" + String(V.words[i][5]).slice(0, 18) + "）").join("、");
-    return { key: "book:" + b.f, title: b.t, label: "这一类",
-      presets: ["推荐几篇相关的英文文章", "用这一类的词写一段生活小短文", "这一类里美国人最常用的是哪些", "给我一个和这类相关的生活场景对话"],
+    return { key: "book:" + b.f, title: b.t, label: "this topic",
+      presets: ["Recommend some English articles on this topic", "Write a short everyday story using these words", "Which of these do Americans use most?", "Give me a real-life dialogue on this topic"],
       ctx: BASE + `\n学习者正在看分类《${b.t}》，共 ${b.w.length} 个词，包括：${list}${b.w.length > 150 ? " 等" : ""}。尽量用上这一类里的词。` };
   }
-  if (!views.say.hidden) return { key: "say", title: "怎么说", label: "表达",
-    presets: ["推荐一些练地道口语的文章或播客", "中国人最常说错的英文表达有哪些", "帮我练习：你出中文，我来翻译", "日常寒暄怎么说得更自然"],
+  if (!views.say.hidden) return { key: "say", title: "Say it", label: "expressions",
+    presets: ["Recommend articles or podcasts for natural spoken English", "Common mistakes Chinese speakers make in English", "Quiz me: you give Chinese, I translate", "How to make small talk sound more natural"],
     ctx: BASE + "\n学习者正在练习“中文想法怎么用地道英语说”。" + (asks.filter(a => a.kind === "say").slice(0, 10).map(a => "问过：" + a.q + " → " + a.best).join("；")) };
   if (!views.log.hidden) {
     const recent = asks.slice(0, 30).map(a => (a.kind === "say" ? "怎么说：" + a.q : a.kind === "topic" ? "《" + (a.title || "") + "》：" + a.q : a.word + "：" + a.q)).join("\n");
     const hard = [...prog.entries()].filter(([, p]) => !p.k && !(p.s >= 1) && p.l > 0).slice(0, 60).map(([k]) => k).join("、");
-    return { key: "log", title: "我的记录", label: "我的记录",
-      presets: ["总结一下我最近在学什么", "根据我标了不熟的词出一段练习", "推荐适合我现在水平的英文文章", "我接下来该重点学哪些"],
+    return { key: "log", title: "My log", label: "my log",
+      presets: ["Summarize what I’ve been learning", "Make an exercise from my “Not sure” words", "Recommend articles at my level", "What should I focus on next?"],
       ctx: BASE + "\n学习者在看自己的学习记录。最近的提问：\n" + (recent || "（还没有）") + "\n标了不熟的词：" + (hard || "（还没有）") };
   }
   const groups = [...new Set(V.books.map(b => b.t.split(" / ")[0]))].join("、");
-  return { key: "toc", title: "整本词汇书", label: "整本书",
-    presets: ["推荐几篇适合我的英文文章", "这本词汇书该按什么顺序看", "哪些类别是日常生活最用得上的", "给我一个今天的学习小计划"],
+  return { key: "toc", title: "The whole book", label: "the whole book",
+    presets: ["Recommend some English articles for me", "What order should I read this book in?", "Which topics are most useful in daily life?", "Give me a small study plan for today"],
     ctx: BASE + `\n学习者在看词汇书目录：共 ${V.words.length} 个词、${V.books.length} 个分类，大类有：${groups}。` };
 }
 let cc = null;
@@ -391,13 +391,13 @@ function openChat() {
   cc = chatContext();
   if (chat.key !== cc.key) chat = { key: cc.key, turns: [] };
   const b = $("sh-body"); b.textContent = "";
-  const h = el("div"); h.append(el("div", "small", "和 Claude 聊" + cc.label)); h.append(el("div", "chat-title", cc.title)); b.append(h);
+  const h = el("div"); h.append(el("div", "small", "Chat with Claude about " + cc.label)); h.append(el("div", "chat-title", cc.title)); b.append(h);
   const chips = el("div", "row"); chips.style.margin = "10px 0";
   for (const q of cc.presets) { const c = el("button", "chip", q); c.addEventListener("click", () => sendChat(q, log)); chips.append(c); }
   b.append(chips);
   const r = el("div", "row");
-  const inp = el("input"); inp.id = "cq"; inp.placeholder = "比如：有没有适合我读的文章？"; inp.style.flex = "1 1 200px";
-  const go = el("button", "pri", "发送"); const send = () => { const q = inp.value.trim(); if (q) { inp.value = ""; sendChat(q, log); } };
+  const inp = el("input"); inp.id = "cq"; inp.placeholder = "e.g. Any articles you’d recommend?"; inp.style.flex = "1 1 200px";
+  const go = el("button", "pri", "Send"); const send = () => { const q = inp.value.trim(); if (q) { inp.value = ""; sendChat(q, log); } };
   go.addEventListener("click", send); inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
   r.append(inp); r.append(go); b.append(r);
   const log = el("div", "chatlog"); b.append(log);
@@ -416,15 +416,15 @@ function showSources(box, sources) {
   box.textContent = "";
   const ok = (sources || []).filter(x => /^https:\/\//.test(x?.url || ""));
   if (!ok.length) return;
-  box.append(el("div", "small", "来源"));
+  box.append(el("div", "small", "Sources"));
   for (const x of ok.slice(0, 8)) { const a = el("a", null, x.title || x.url); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
 }
 async function sendChat(q, log) {
-  if (!sample) { log.prepend(el("p", "err", "这里暂时连不上 Claude。")); return; }
+  if (!sample) { log.prepend(el("p", "err", "Can’t reach Claude here right now.")); return; }
   cctl?.abort(); cctl = new AbortController();
   const ctx = cc, d = chatBubble(q, ""), t = d.children[1]; t.className = "think";
   const web = canSearch && wantsWeb(q);
-  t.textContent = web ? "Claude 正在联网找…" : "Claude 正在想…"; log.prepend(d);
+  t.textContent = web ? "Claude is searching the web…" : "Claude is thinking…"; log.prepend(d);
   const hist = [];
   for (const x of chat.turns.slice(-8)) hist.push(x.role === "user" ? { role: "user", content: x.q } : { role: "assistant", content: x.content });
   const input = [{ role: "user", content: ctx.ctx }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
@@ -435,7 +435,7 @@ async function sendChat(q, log) {
     if (chat.key === ctx.key) { chat.turns.push({ role: "user", q }); chat.turns.push({ role: "assistant", content: res.text, sources }); }
     const rec = { kind: "topic", book: ctx.key, title: ctx.title, q, a: res.text, sources, at: Date.now() };
     asks.unshift(rec);
-    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "这次没能保存。")); }
+    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "This one wasn’t saved.")); }
   } catch (e) {
     if (e.code === "cancelled") { if (t.className === "think") d.remove(); return; }
     t.className = "err"; t.textContent = (e.text ? e.text + "\n" : "") + errText(e);
@@ -449,17 +449,17 @@ function openAsk(i) {
   $("sheet").hidden = false;
 }
 /* ---------- ask Claude about a word ---------- */
-const PRESETS = ["讲讲用法和常见搭配", "和近义词有什么区别", "再给我几个生活例句", "美国人日常真的常用吗"];
+const PRESETS = ["Usage and common collocations", "How is it different from synonyms?", "More everyday examples", "Do Americans really use this?"];
 function askBox(i) {
   const word = V.words[i][0];
   const box = el("div", "askbox");
-  const head = el("div", "row"); head.append(el("b", null, "问 Claude")); head.append(el("span", "small", "只在你点的时候才问")); box.append(head);
+  const head = el("div", "row"); head.append(el("b", null, "Ask Claude")); head.append(el("span", "small", "Only when you tap")); box.append(head);
   const chips = el("div", "row"); chips.style.marginTop = "8px";
   for (const q of PRESETS) { const b = el("button", "chip", q); b.addEventListener("click", () => ask(i, q, out)); chips.append(b); }
   box.append(chips);
   const r = el("div", "row"); r.style.marginTop = "8px";
-  const inp = el("input"); inp.id = "wq"; inp.placeholder = "问点别的，比如：" + word + " 能用在正式邮件里吗？"; inp.style.flex = "1 1 220px";
-  const go = el("button", null, "问"); const send = () => { const q = inp.value.trim(); if (q) { ask(i, q, out); inp.value = ""; } };
+  const inp = el("input"); inp.id = "wq"; inp.placeholder = "Ask anything, e.g. can I use “" + word + "” in a formal email?"; inp.style.flex = "1 1 220px";
+  const go = el("button", null, "Ask"); const send = () => { const q = inp.value.trim(); if (q) { ask(i, q, out); inp.value = ""; } };
   go.addEventListener("click", send); inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
   r.append(inp); r.append(go); box.append(r);
   const out = el("div"); box.append(out);
@@ -468,10 +468,10 @@ function askBox(i) {
 }
 function ansView(q, a) { const d = el("div", "ans"); d.append(el("div", "q", q)); const t = el("div", null, a); d.append(t); return d; }
 async function ask(i, q, out) {
-  if (!sample) { out.prepend(el("p", "err", "这里暂时连不上 Claude。")); return; }
+  if (!sample) { out.prepend(el("p", "err", "Can’t reach Claude here right now.")); return; }
   const [word, ipa, say, , , zh, ex] = V.words[i];
   ctl?.abort(); ctl = new AbortController();
-  const d = ansView(q, ""); const t = d.lastChild; t.className = "think"; t.textContent = "Claude 正在想…"; out.prepend(d);
+  const d = ansView(q, ""); const t = d.lastChild; t.className = "think"; t.textContent = "Claude is thinking…"; out.prepend(d);
   const prompt = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，正在背自己整理的生活词汇。
 词条：${JSON.stringify(word)}（${ipa} ${say}），词库释义：${zh || "无"}，所在分类：${V.books[bookOf[i]]?.t || ""}${ex?.length ? "，词库例句：" + ex.join(" / ") : ""}
 学习者的问题：${JSON.stringify(q)}
@@ -481,7 +481,7 @@ async function ask(i, q, out) {
     t.className = ""; t.textContent = text;
     const rec = { kind: "word", word, q, a: text, at: Date.now() };
     asks.unshift(rec);
-    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "这次没能保存。")); }
+    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "This one wasn’t saved.")); }
   } catch (e) {
     if (e.code === "cancelled") { if (!t.textContent || t.className === "think") d.remove(); return; }
     t.className = "err"; t.textContent = (e.text ? e.text + "\n" : "") + errText(e);
@@ -494,8 +494,8 @@ let actl = null;
 $("ask-go").addEventListener("click", async () => {
   const q = $("ask").value.trim(); if (!q) return;
   const out = $("ask-out"); out.textContent = "";
-  if (!sample) { out.append(el("p", "err", "这里暂时连不上 Claude。")); return; }
-  out.append(el("p", "think", "Claude 正在想地道的说法…"));
+  if (!sample) { out.append(el("p", "err", "Can’t reach Claude here right now.")); return; }
+  out.append(el("p", "think", "Claude is finding a natural way to say it…"));
   actl = new AbortController(); $("ask-go").disabled = true; $("ask-stop").hidden = false;
   const prompt = `学习者是中文母语的成年人，想用英语表达下面的意思（可能是中文或中英混合）：
 ${JSON.stringify(q)}
@@ -507,7 +507,7 @@ alts 给 2-3 条，keys 给 1-4 条。`;
     const d = { kind: "say", q, best: String(r.best || ""), alts: (Array.isArray(r.alts) ? r.alts : []).slice(0, 4).map(a => ({ en: String(a?.en || ""), when: String(a?.when || "") })), keys: (Array.isArray(r.keys) ? r.keys : []).slice(0, 6).map(a => ({ en: String(a?.en || ""), zh: String(a?.zh || "") })), note: String(r.note || ""), at: Date.now() };
     out.textContent = ""; out.append(sayCard(d)); $("ask").value = "";
     asks.unshift(d);
-    if (db) try { await db.collection("asks").add(d); } catch { out.append(el("p", "err", "这次没能保存。")); }
+    if (db) try { await db.collection("asks").add(d); } catch { out.append(el("p", "err", "This one wasn’t saved.")); }
   } catch (e) { out.textContent = ""; if (e.code !== "cancelled") out.append(el("p", "err", errText(e))); }
   finally { $("ask-go").disabled = false; $("ask-stop").hidden = true; }
 });
@@ -517,9 +517,9 @@ function sayCard(d) {
   c.append(el("div", "small", d.q));
   const b = el("div", "best row"); b.append(el("span", null, d.best)); b.append(spk(d.best)); c.append(b);
   const kv = el("div", "kv");
-  for (const a of d.alts || []) { kv.append(el("b", null, a.when || "也可以")); kv.append(el("div", "serif", a.en)); }
-  for (const a of d.keys || []) { kv.append(el("b", null, "词")); kv.append(el("div", null, a.en + "  " + a.zh)); }
-  if (d.note) { kv.append(el("b", null, "提示")); kv.append(el("div", null, d.note)); }
+  for (const a of d.alts || []) { kv.append(el("b", null, a.when || "Also")); kv.append(el("div", "serif", a.en)); }
+  for (const a of d.keys || []) { kv.append(el("b", null, "Word")); kv.append(el("div", null, a.en + "  " + a.zh)); }
+  if (d.note) { kv.append(el("b", null, "Tip")); kv.append(el("div", null, d.note)); }
   c.append(kv); return c;
 }
 
@@ -530,10 +530,10 @@ const one = s => String(s || "").replace(/\s*\n\s*/g, " ");
 function renderLog() {
   renderHard();
   const ul = $("asks"); ul.textContent = "";
-  if (!asks.length) ul.append(el("li", "empty", db ? "还没问过。看词时点“问 Claude”，或在“怎么说”里提问，都会记在这里。" : "记录功能暂时不可用。"));
+  if (!asks.length) ul.append(el("li", "empty", db ? "Nothing yet. Questions you ask Claude, or in Say it, show up here." : "The log isn’t available right now."));
   for (const a of asks.slice(0, 200)) {
     const li = el("li"), det = el("details"), s = el("summary");
-    s.append(el("span", "small", day(a.at) + " · " + (a.kind === "say" ? "怎么说" : a.kind === "topic" ? (a.title || "").split(" / ").pop() : a.word) + "  "));
+    s.append(el("span", "small", day(a.at) + " · " + (a.kind === "say" ? "Say it" : a.kind === "topic" ? (a.title || "").split(" / ").pop() : a.word) + "  "));
     s.append(el("span", null, a.q)); det.append(s);
     det.append(a.kind === "say" ? sayCard(a) : a.kind === "topic" ? chatBubble("", a.a, a.sources) : ansView("", a.a));
     li.append(det); ul.append(li);
@@ -543,27 +543,27 @@ function renderHard() {
   const ul = $("hard"); ul.textContent = "";
   const byKey = new Map(); V?.words.forEach((w, i) => { const k = keyOf(w[0]); if (!byKey.has(k)) byKey.set(k, i); });
   const list = [...prog.entries()].filter(([, p]) => !p.k && !(p.s >= 1) && p.l > 0).sort((a, b) => (b[1].x || 0) - (a[1].x || 0));
-  if (!list.length) { ul.append(el("li", "empty", "在词表里点“不熟”的词会列在这里，方便回头看。")); return; }
+  if (!list.length) { ul.append(el("li", "empty", "Words you mark “Not sure” show up here.")); return; }
   for (const [k] of list) { const i = byKey.get(k); if (i == null) continue; const li = el("li", "hit"); li.append(el("b", null, V.words[i][0])); const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); li.append(m); li.addEventListener("click", () => { tab("book"); openBook(bookOf[i], i); }); ul.append(li); }
 }
 function markdown() {
-  let m = "# 学习记录\n\n";
+  let m = "# Study log\n\n";
   for (const a of [...asks].reverse()) {
-    if (a.kind === "say") m += `- ${day(a.at)} 怎么说：**${one(a.q)}** → ${one(a.best)}${a.alts?.length ? "（也可以：" + a.alts.map(x => one(x.en)).join(" / ") + "）" : ""}\n`;
+    if (a.kind === "say") m += `- ${day(a.at)} Say it: **${one(a.q)}** → ${one(a.best)}${a.alts?.length ? " (also: " + a.alts.map(x => one(x.en)).join(" / ") + ")" : ""}\n`;
     else if (a.kind === "topic") m += `- ${day(a.at)} 《${one(a.title)}》：${one(a.q)}\n  - ${one(a.a)}\n${(a.sources || []).map(x => `  - [${one(x.title || x.url)}](${x.url})\n`).join("")}`;
     else m += `- ${day(a.at)} **${one(a.word)}**：${one(a.q)}\n  - ${one(a.a)}\n`;
   }
   return m;
 }
-$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(markdown()); $("copy-msg").textContent = "已复制"; } catch { $("copy-msg").textContent = "浏览器不让复制"; } });
-addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ 日期: day(a.at), 类型: a.kind === "say" ? "怎么说" : a.kind === "topic" ? "聊分类" : "问词", 词: a.word || a.title || "", 问题: a.q, 回答: a.kind === "say" ? a.best : a.a }))));
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(markdown()); $("copy-msg").textContent = "Copied"; } catch { $("copy-msg").textContent = "The browser blocked copying"; } });
+addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ Date: day(a.at), Type: a.kind === "say" ? "Say it" : a.kind === "topic" ? "Topic chat" : "Word", Word: a.word || a.title || "", Question: a.q, Answer: a.kind === "say" ? a.best : a.a }))));
 
 /* ---------- boot ---------- */
 async function loadVocab() {
   const r = await fetch("vocab.json");
   const reader = r.body?.getReader();
   let txt = "";
-  if (reader) { const dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await reader.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true }); $("status").textContent = "载入词库 " + (got / 1048576).toFixed(1) + " MB"; } txt += dec.decode(); }
+  if (reader) { const dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await reader.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true }); $("status").textContent = "Loading library " + (got / 1048576).toFixed(1) + " MB"; } txt += dec.decode(); }
   else txt = await r.text();
   V = JSON.parse(txt);
   bookOf = new Array(V.words.length);
@@ -573,8 +573,8 @@ async function loadVocab() {
   const cap = Promise.all([claude.use("sample"), claude.use("tts"), claude.use("db")].map(p => p.catch(() => null)));
   try { lastRead = localStorage.getItem("vb-last"); } catch {}
   try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}); } catch {}
-  try { await loadVocab(); } catch { $("status").textContent = "词库载入失败，刷新试试"; return; }
-  $("status").textContent = V.words.length.toLocaleString() + " 个词 · " + V.books.length + " 类";
+  try { await loadVocab(); } catch { $("status").textContent = "Couldn’t load the library. Try refreshing."; return; }
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.length + " topics";
   renderToc();
   [sample, tts, db] = await cap;
   try { canSearch = !!(sample && (await sample.limits())?.webSearch); } catch {}

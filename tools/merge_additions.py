@@ -13,8 +13,11 @@ the same way as every other entry. Sentences go under a "## 生活句子" sectio
 at the end of the topic file. Counts in the READMEs and manifest are updated.
 Prints a JSON report of what was merged and what was skipped.
 """
+import csv
+import html
 import json
 import re
+import unicodedata
 import subprocess
 import sys
 from pathlib import Path
@@ -28,6 +31,61 @@ BOOKS = LIB / "分册"
 ENTRY = re.compile(r"^(\d+)\.\s+\*\*(.+?)\*\*，", re.M)
 SENT_HEAD = "## 生活句子"
 SENT_LINE = re.compile(r"^- \*\*(.+?)\*\*", re.M)
+DATA = LIB / "资料"
+INDEX_LINE = re.compile(r"( *)- (?:\*\*(.+)\*\*|\[(.+)（(\d+)）\]\((分册/[^)]+)\))")
+
+
+def normalize(text):
+    """Same key as tools/check_active_words.py uses."""
+    text = unicodedata.normalize("NFKC", text).replace("’", "'").replace("‘", "'")
+    text = text.replace("–", "-").replace("—", "-")
+    text = re.sub(r"\\([*_`\\\[\]])", r"\1", html.unescape(text))
+    return re.sub(r"\s+", " ", text).strip(' *`.,;:!?“”"').casefold()
+
+
+def chapter_filename(category):
+    return re.sub(r"[^\w\u4e00-\u9fff-]+", "-", category).strip("-") + ".md"
+
+
+def new_topic_file(category):
+    """Create an empty chapter for a new category under an existing parent and list it in the index."""
+    parts = [p.strip() for p in category.split("/")]
+    if len(parts) < 2 or not all(parts):
+        raise ValueError("new topic needs a parent: " + category)
+    readme = LIB / "README.md"
+    lines = readme.read_text(encoding="utf-8").split("\n")
+    try:
+        start = lines.index("## " + parts[0]) + 1
+    except ValueError:
+        raise ValueError("unknown top-level topic: " + parts[0])
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("## ")), len(lines))
+    depth, lo, hi = 0, start, end
+    for group in parts[1:-1]:
+        found = None
+        for i in range(lo, hi):
+            m = INDEX_LINE.fullmatch(lines[i])
+            if m and len(m.group(1)) == 2 * depth and m.group(2) == group:
+                found = i
+                break
+        if found is None:
+            raise ValueError("unknown parent group: " + group)
+        lo = found + 1
+        hi = next((i for i in range(lo, hi) if (INDEX_LINE.fullmatch(lines[i]) and len(INDEX_LINE.fullmatch(lines[i]).group(1)) <= 2 * depth)
+                   or not lines[i].strip() or lines[i].startswith("#")), hi)
+        depth += 1
+    name = chapter_filename(category)
+    title = " / ".join(parts)
+    at = hi
+    for i in range(lo, hi):
+        m = INDEX_LINE.fullmatch(lines[i])
+        if m and len(m.group(1)) == 2 * depth and (m.group(2) or m.group(3)) > parts[-1]:
+            at = i
+            break
+    lines.insert(at, "  " * depth + f"- [{parts[-1]}（0）](分册/{name})")
+    readme.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    path = BOOKS / name
+    path.write_text(f"# {title}\n\n[返回分类目录](../README.md)\n", encoding="utf-8", newline="\n")
+    return path
 
 
 def clean(text):
@@ -72,8 +130,10 @@ def word_line(n, rec):
         spelling = "参考 " + (clean(rec.get("say")) or word)
         guide = clean(rec.get("notes")) or "按音标读"
     ex = [clean(x) for x in rec.get("examples") or [] if clean(x)]
+    ex = list(dict.fromkeys(ex))
     while len(ex) < 2:
-        ex.append(ex[0] if ex else word)
+        ex.append(f"Have you ever tried {word}?" if not ex else f"I learned the word \"{word}\" today.")
+    rec["_examples"] = ex[:2]
     zh = clean(rec.get("zh")).replace("；口语：", "；")
     return (f"{n}. **{word}**，读音：{pron}，美式易读：{spelling}，读法理解：{guide}"
             f"，重音：{stress}，中文：{zh}；口语：① {ex[0]} ② {ex[1]}")
@@ -106,9 +166,30 @@ def add_to_file(path, words, sents):
     return len(words)
 
 
-def update_counts(added_by_file, total_added):
-    if not total_added and not added_by_file:
+def record_words(added_by_file, plan):
+    """Add the authored examples of new words to example-attribution.tsv."""
+    rows = []
+    for p in plan.values():
+        for rec in p["words"]:
+            key = normalize(clean(rec["word"]))
+            for i, ex in enumerate(rec["_examples"], 1):
+                rows.append([key, str(i), ex, "authored", "-", "-", "-", "-"])
+    if rows:
+        path = DATA / "example-attribution.tsv"
+        with path.open("a", encoding="utf-8", newline="") as f:
+            csv.writer(f, delimiter="\t", lineterminator="\n").writerows(rows)
+
+
+def update_counts(added_by_file, total_added, new_topics=(), plan=None):
+    if not total_added and not added_by_file and not new_topics:
         return
+    record_words(added_by_file, plan or {})
+    if new_topics:
+        n = len(new_topics)
+        for f in (LIB / "README.md", ROOT / "README.md", LIB / "active words.md"):
+            t = f.read_text(encoding="utf-8")
+            t = re.sub(r"(\d+)( 个(?:分册|细分类| Markdown 小文件))", lambda m: f"{int(m.group(1)) + n}{m.group(2)}", t, count=1)
+            f.write_text(t, encoding="utf-8", newline="\n")
     readme = LIB / "README.md"
     t = readme.read_text(encoding="utf-8")
     for path, k in added_by_file.items():
@@ -127,6 +208,13 @@ def update_counts(added_by_file, total_added):
         mpath = LIB / "资料" / "manifest.json"
         man = json.loads(mpath.read_text(encoding="utf-8"))
         man["entries"] = man.get("entries", 0) + total_added
+        man["categories"] = man.get("categories", 0) + len(new_topics)
+        counts = man.setdefault("category_counts", {})
+        for path, k in added_by_file.items():
+            cat = path.read_text(encoding="utf-8").split("\n", 1)[0][2:]
+            counts[cat] = counts.get(cat, 0) + k
+        keys = [normalize(clean(rec["word"])) for p in (plan or {}).values() for rec in p["words"]]
+        man["supplemental_words"] = sorted(set(man.get("supplemental_words", [])) | set(keys))
         mpath.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     readme.write_text(t, encoding="utf-8", newline="\n")
 
@@ -134,7 +222,7 @@ def update_counts(added_by_file, total_added):
 def main():
     recs = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     files, keys = topic_files(), existing_keys()
-    plan, merged, skipped = {}, [], []
+    plan, merged, skipped, new_topics = {}, [], [], []
     for rec in recs:
         rid, word = rec.get("id"), clean(rec.get("word"))
         if rec.get("merged"):
@@ -144,6 +232,10 @@ def main():
         if word.casefold() in keys:
             skipped.append({"id": rid, "word": word, "reason": "already in library"}); merged.append(rid); continue
         path = files.get(clean(rec.get("topic")))
+        if not path and rec.get("new_topic"):
+            path = new_topic_file(clean(rec.get("topic")))
+            files[clean(rec.get("topic"))] = path
+            new_topics.append(clean(rec.get("topic")))
         if not path:
             skipped.append({"id": rid, "word": word, "reason": "unknown topic: " + clean(rec.get("topic"))}); continue
         kind = "sents" if rec.get("type") == "sentence" else "words"
@@ -155,13 +247,13 @@ def main():
         k = add_to_file(path, p["words"], p["sents"])
         added_by_file[path] = k
         total += k
-    update_counts(added_by_file, total)
+    update_counts(added_by_file, total, new_topics, plan)
     if total:
         subprocess.run([sys.executable, str(ROOT / "tools" / "add_american_reading_guides.py")], check=True, cwd=ROOT,
                        stdout=subprocess.DEVNULL)
     print(json.dumps({"merged_ids": merged, "words_added": total,
                       "sentences_added": sum(len(p["sents"]) for p in plan.values()),
-                      "files": sorted(str(p.relative_to(ROOT)) for p in plan), "skipped": skipped},
+                      "new_topics": new_topics, "files": sorted(str(p.relative_to(ROOT)) for p in plan), "skipped": skipped},
                      ensure_ascii=False, indent=2))
 
 

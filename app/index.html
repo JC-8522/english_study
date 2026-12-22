@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>生活词汇本</title>
-<meta name="claude:search" content="一本可以翻着看的英语分类词汇书：首页是按大类和主题分好的目录，点开一个主题就是那一类的完整词表，每个词有读音、美式易读、中文和口语例句。读到想深挖的词时点“问 Claude”，可以问用法、近义词区别、更多例句，问过的都记在“记录”里。另有“英语怎么说”。">
+<meta name="claude:search" content="一本可以翻着看的英语分类词汇书：首页是按大类和主题分好的目录，点开一个主题就是那一类的完整词表，每个词有读音、美式易读、中文和口语例句。每一类都可以和 Claude 聊，比如请它推荐相关的英文文章；读到想深挖的词时点“问 Claude”，可以问用法、近义词区别、更多例句，问过的都记在“记录”里。另有“英语怎么说”。">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);
@@ -95,6 +95,11 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .pager button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;background:var(--card);border-radius:12px;font-size:14px;color:var(--tint)}
 .pager button:last-child{text-align:right;align-items:flex-end}
 .pager small{color:var(--mute);font-size:12px}
+#ch-chat{margin-left:8px}
+.chat-title{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.chatlog{margin-top:6px}
+.src{display:flex;flex-direction:column;gap:4px;margin-top:8px;white-space:normal}
+.src a{color:var(--tint);font-size:14px;overflow-wrap:anywhere}
 /* ask */
 .askbox{margin-top:12px}
 .askbox>.row:first-child b{font-size:15px}
@@ -134,7 +139,7 @@ nav button[aria-current=true]{color:var(--tint)}
     <div id="toc"><p class="empty">正在载入目录…</p></div>
   </div>
   <div id="ch-view" hidden>
-    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ 目录</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ 目录</button><span class="sp"></span><span class="small" id="ch-n"></span><button class="chip" id="ch-chat">和 Claude 聊这一类</button></div>
     <p class="small" id="ch-path"></p>
     <h2 id="ch-title" class="serif"></h2>
     <div id="entries"></div>
@@ -344,9 +349,78 @@ $("search").addEventListener("input", () => {
 });
 
 /* ---------- ask sheet ---------- */
-function closeSheet() { ctl?.abort(); $("sheet").hidden = true; }
+function closeSheet() { ctl?.abort(); cctl?.abort(); $("sheet").hidden = true; }
 $("sh-x").addEventListener("click", closeSheet);
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+/* ---------- chat about a category ---------- */
+const TOPIC_PRESETS = ["推荐几篇相关的英文文章", "用这一类的词写一段生活小短文", "这一类里美国人最常用的是哪些", "给我一个和这类相关的生活场景对话"];
+const wantsWeb = q => /文章|article|推荐|链接|新闻|博客|视频|播客|youtube|read|网站|书/i.test(q);
+let chat = { bi: -1, turns: [] }, cctl = null, canSearch = false;
+function topicContext(bi) {
+  const b = V.books[bi];
+  const list = b.w.slice(0, 150).map(i => V.words[i][0] + "（" + String(V.words[i][5]).slice(0, 18) + "）").join("、");
+  return `你是给中文母语成年人讲英语的老师，学习者英语中上水平，能自学，正在像看书一样浏览自己整理的分类词表。
+当前分类：《${b.t}》，共 ${b.w.length} 个词，包括：${list}${b.w.length > 150 ? " 等" : ""}。
+接下来学习者会就这一类提问。用中文回答，英文例子附中文，简洁实用。尽量用上这一类里的词。
+如果推荐文章、视频或播客，只推荐你通过搜索确认真实存在的英文内容，每条写标题、来源、为什么适合、难度，链接写完整的 https 地址。
+不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号。`;
+}
+function openChat() {
+  const bi = cur; if (bi < 0) return;
+  if (chat.bi !== bi) chat = { bi, turns: [] };
+  const b = $("sh-body"); b.textContent = "";
+  const h = el("div"); h.append(el("div", "small", "和 Claude 聊这一类")); h.append(el("div", "chat-title", V.books[bi].t)); b.append(h);
+  const chips = el("div", "row"); chips.style.margin = "10px 0";
+  for (const q of TOPIC_PRESETS) { const c = el("button", "chip", q); c.addEventListener("click", () => sendChat(q, log)); chips.append(c); }
+  b.append(chips);
+  const r = el("div", "row");
+  const inp = el("input"); inp.id = "cq"; inp.placeholder = "比如：有没有适合我读的文章？"; inp.style.flex = "1 1 200px";
+  const go = el("button", "pri", "发送"); const send = () => { const q = inp.value.trim(); if (q) { inp.value = ""; sendChat(q, log); } };
+  go.addEventListener("click", send); inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+  r.append(inp); r.append(go); b.append(r);
+  const log = el("div", "chatlog"); b.append(log);
+  for (let k = 1; k < chat.turns.length; k += 2) log.prepend(chatBubble(chat.turns[k - 1].q, chat.turns[k].content, chat.turns[k].sources));
+  if (!chat.turns.length) { const old = asks.filter(a => a.kind === "topic" && a.book === V.books[bi].f).slice(0, 5); for (const a of old) log.append(chatBubble(a.q, a.a, a.sources, a.at)); }
+  $("sheet").hidden = false;
+}
+function chatBubble(q, a, sources, at) {
+  const d = el("div", "ans");
+  const head = el("div", "q", q); if (at) head.append(el("span", "small", "  " + day(at))); d.append(head);
+  const t = el("div", null, a); d.append(t);
+  const src = el("div", "src"); d.append(src); showSources(src, sources);
+  return d;
+}
+function showSources(box, sources) {
+  box.textContent = "";
+  const ok = (sources || []).filter(x => /^https:\/\//.test(x?.url || ""));
+  if (!ok.length) return;
+  box.append(el("div", "small", "来源"));
+  for (const x of ok.slice(0, 8)) { const a = el("a", null, x.title || x.url); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
+}
+async function sendChat(q, log) {
+  if (!sample) { log.prepend(el("p", "err", "这里暂时连不上 Claude。")); return; }
+  cctl?.abort(); cctl = new AbortController();
+  const bi = chat.bi, d = chatBubble(q, ""), t = d.children[1]; t.className = "think";
+  const web = canSearch && wantsWeb(q);
+  t.textContent = web ? "Claude 正在联网找…" : "Claude 正在想…"; log.prepend(d);
+  const hist = [];
+  for (const x of chat.turns.slice(-8)) hist.push(x.role === "user" ? { role: "user", content: x.q } : { role: "assistant", content: x.content });
+  const input = [{ role: "user", content: topicContext(bi) }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
+  try {
+    const res = await sample(input, { signal: cctl.signal, cache: false, ...(web ? { webSearch: true } : {}), onText: ({ text }) => { t.className = ""; t.textContent = text; } });
+    t.className = ""; t.textContent = res.text; showSources(d.lastChild, res.sources);
+    const sources = (res.sources || []).filter(x => /^https:\/\//.test(x?.url || "")).slice(0, 8).map(x => ({ url: String(x.url), title: String(x.title || "") }));
+    if (chat.bi === bi) { chat.turns.push({ role: "user", q }); chat.turns.push({ role: "assistant", content: res.text, sources }); }
+    const rec = { kind: "topic", book: V.books[bi].f, title: V.books[bi].t, q, a: res.text, sources, at: Date.now() };
+    asks.unshift(rec);
+    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "这次没能保存。")); }
+  } catch (e) {
+    if (e.code === "cancelled") { if (t.className === "think") d.remove(); return; }
+    t.className = "err"; t.textContent = (e.text ? e.text + "\n" : "") + errText(e);
+  }
+}
+$("ch-chat").addEventListener("click", openChat);
+
 function openAsk(i) {
   const b = $("sh-body"); b.textContent = "";
   b.append(entryView(i, true)); b.append(askBox(i));
@@ -437,9 +511,9 @@ function renderLog() {
   if (!asks.length) ul.append(el("li", "empty", db ? "还没问过。看词时点“问 Claude”，或在“怎么说”里提问，都会记在这里。" : "记录功能暂时不可用。"));
   for (const a of asks.slice(0, 200)) {
     const li = el("li"), det = el("details"), s = el("summary");
-    s.append(el("span", "small", day(a.at) + " · " + (a.kind === "say" ? "怎么说" : a.word) + "  "));
+    s.append(el("span", "small", day(a.at) + " · " + (a.kind === "say" ? "怎么说" : a.kind === "topic" ? (a.title || "").split(" / ").pop() : a.word) + "  "));
     s.append(el("span", null, a.q)); det.append(s);
-    det.append(a.kind === "say" ? sayCard(a) : ansView("", a.a));
+    det.append(a.kind === "say" ? sayCard(a) : a.kind === "topic" ? chatBubble("", a.a, a.sources) : ansView("", a.a));
     li.append(det); ul.append(li);
   }
 }
@@ -454,12 +528,13 @@ function markdown() {
   let m = "# 学习记录\n\n";
   for (const a of [...asks].reverse()) {
     if (a.kind === "say") m += `- ${day(a.at)} 怎么说：**${one(a.q)}** → ${one(a.best)}${a.alts?.length ? "（也可以：" + a.alts.map(x => one(x.en)).join(" / ") + "）" : ""}\n`;
+    else if (a.kind === "topic") m += `- ${day(a.at)} 《${one(a.title)}》：${one(a.q)}\n  - ${one(a.a)}\n${(a.sources || []).map(x => `  - [${one(x.title || x.url)}](${x.url})\n`).join("")}`;
     else m += `- ${day(a.at)} **${one(a.word)}**：${one(a.q)}\n  - ${one(a.a)}\n`;
   }
   return m;
 }
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(markdown()); $("copy-msg").textContent = "已复制"; } catch { $("copy-msg").textContent = "浏览器不让复制"; } });
-addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ 日期: day(a.at), 类型: a.kind === "say" ? "怎么说" : "问词", 词: a.word || "", 问题: a.q, 回答: a.kind === "say" ? a.best : a.a }))));
+addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ 日期: day(a.at), 类型: a.kind === "say" ? "怎么说" : a.kind === "topic" ? "聊分类" : "问词", 词: a.word || a.title || "", 问题: a.q, 回答: a.kind === "say" ? a.best : a.a }))));
 
 /* ---------- boot ---------- */
 async function loadVocab() {
@@ -480,6 +555,7 @@ async function loadVocab() {
   $("status").textContent = V.words.length.toLocaleString() + " 个词 · " + V.books.length + " 类";
   renderToc();
   [sample, tts, db] = await cap;
+  try { canSearch = !!(sample && (await sample.limits())?.webSearch); } catch {}
   if (!db) return;
   db.doc("meta/reading").onSnapshot(s => { if (s.exists && s.data().book && s.data().book !== lastRead) { lastRead = s.data().book; renderResume(); } }, () => {});
   db.collection("prog").onSnapshot(snap => {

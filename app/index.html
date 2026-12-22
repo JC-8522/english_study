@@ -110,6 +110,10 @@ main{padding-bottom:140px!important}
 .ans .q>span:first-child{flex:1 1 auto}
 .ans .copy{flex:none;min-height:30px;font-size:12px;padding:0 10px}
 .ans,.ans *,.zh,.ex,.guide{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.langpick{display:flex;align-items:center;gap:8px;margin:8px 0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:9px;background:var(--fill);flex:1;max-width:280px}
+.seg button{min-height:30px;font-size:13px;padding:0 6px;border-radius:7px;background:none;font-weight:500}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12);font-weight:600}
 .atext a{color:var(--tint);text-decoration:underline;overflow-wrap:anywhere}
 #sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);max-height:88vh;overflow:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 #sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 4px}
@@ -156,6 +160,7 @@ nav button[aria-current=true]{color:var(--tint)}
 <section id="v-say" hidden>
   <label for="ask" class="small">What do you want to say? Write it in Chinese (or mix in English)</label>
   <textarea id="ask" placeholder="e.g. 我今天有点社恐，不太想出门"></textarea>
+  <div id="say-lang"></div>
   <div class="row" style="margin-top:8px"><button class="pri" id="ask-go">Say it in English</button><button id="ask-stop" hidden>Stop</button></div>
   <div id="ask-out"></div>
 </section>
@@ -362,8 +367,22 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 /* ---------- chat about a category ---------- */
 const wantsWeb = q => /文章|article|推荐|recommend|链接|link|新闻|news|博客|blog|视频|video|播客|podcast|youtube|read|网站|website|书|book/i.test(q);
 let chat = { key: "", turns: [] }, cctl = null, canSearch = false;
+let lang = "en";
+try { lang = localStorage.getItem("vb-lang") || "en"; } catch {}
+const LANGS = [["en", "English"], ["both", "Both"], ["zh", "中文"]];
+function langRule() {
+  return lang === "en" ? "\nLANGUAGE: Answer entirely in clear, natural American English at an upper-intermediate level. Do not write in Chinese, unless the learner explicitly asks for Chinese in their question (for example 用中文, 中文解释, in Chinese); then answer that question in Chinese."
+    : lang === "both" ? "\nLANGUAGE: Answer in natural American English first; after each paragraph or numbered item, add a short Chinese translation on the next line."
+    : "\n语言：用中文回答，英文例子附中文。";
+}
+function langPicker() {
+  const box = el("div", "langpick"); box.append(el("span", "small", "Answers in"));
+  const seg = el("div", "seg");
+  for (const [k, t] of LANGS) { const b = el("button", null, t); b.setAttribute("aria-pressed", lang === k); b.addEventListener("click", () => { lang = k; try { localStorage.setItem("vb-lang", k); } catch {} if (db) db.doc("meta/prefs").set({ lang: k }).catch(() => {}); document.querySelectorAll(".seg").forEach(sg => [...sg.children].forEach((x, j) => x.setAttribute("aria-pressed", LANGS[j][0] === lang))); }); seg.append(b); }
+  box.append(seg); return box;
+}
 const BASE = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，能自学，正在用自己整理的分类词汇书学英语。
-用中文回答，英文例子附中文，简洁实用。
+简洁实用。
 如果推荐文章、视频或播客，只推荐你通过搜索确认真实存在的英文内容，每条写标题、来源、为什么适合、难度，链接写完整的 https 地址。
 不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号。`;
 function chatContext() {
@@ -395,7 +414,7 @@ function openChat() {
   cc = chatContext();
   if (chat.key !== cc.key) chat = { key: cc.key, turns: [] };
   const b = $("sh-body"); b.textContent = "";
-  const h = el("div"); h.append(el("div", "small", "Chat with Claude about " + cc.label)); h.append(el("div", "chat-title", cc.title)); b.append(h);
+  const h = el("div"); h.append(el("div", "small", "Chat with Claude about " + cc.label)); h.append(el("div", "chat-title", cc.title)); b.append(h); b.append(langPicker());
   const chips = el("div", "row"); chips.style.margin = "10px 0";
   for (const q of cc.presets) { const c = el("button", "chip", q); c.addEventListener("click", () => sendChat(q, log)); chips.append(c); }
   b.append(chips);
@@ -445,7 +464,7 @@ async function sendChat(q, log) {
   t.textContent = web ? "Claude is searching the web…" : "Claude is thinking…"; log.prepend(d);
   const hist = [];
   for (const x of chat.turns.slice(-8)) hist.push(x.role === "user" ? { role: "user", content: x.q } : { role: "assistant", content: x.content });
-  const input = [{ role: "user", content: ctx.ctx }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
+  const input = [{ role: "user", content: ctx.ctx + langRule() }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
   try {
     const res = await sample(input, { signal: cctl.signal, cache: false, ...(web ? { webSearch: true } : {}), onText: ({ text }) => { t.className = "atext"; setRich(t, text); } });
     t.className = "atext"; setRich(t, res.text); showSources(d.lastChild, res.sources);
@@ -471,7 +490,7 @@ const PRESETS = ["Usage and common collocations", "How is it different from syno
 function askBox(i) {
   const word = V.words[i][0];
   const box = el("div", "askbox");
-  const head = el("div", "row"); head.append(el("b", null, "Ask Claude")); head.append(el("span", "small", "Only when you tap")); box.append(head);
+  const head = el("div", "row"); head.append(el("b", null, "Ask Claude")); head.append(el("span", "small", "Only when you tap")); box.append(head); box.append(langPicker());
   const chips = el("div", "row"); chips.style.marginTop = "8px";
   for (const q of PRESETS) { const b = el("button", "chip", q); b.addEventListener("click", () => ask(i, q, out)); chips.append(b); }
   box.append(chips);
@@ -493,7 +512,7 @@ async function ask(i, q, out) {
   const prompt = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，正在背自己整理的生活词汇。
 词条：${JSON.stringify(word)}（${ipa} ${say}），词库释义：${zh || "无"}，所在分类：${V.books[bookOf[i]]?.t || ""}${ex?.length ? "，词库例句：" + ex.join(" / ") : ""}
 学习者的问题：${JSON.stringify(q)}
-用中文回答，简洁实用，例句用美国日常口语英文并附中文。不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号即可。控制在 200 字以内，除非问题需要更多。`;
+简洁实用，例句用美国日常口语英文。不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号即可。控制在 200 字（或 150 个英文单词）以内，除非问题需要更多。${langRule()}`;
   try {
     const { text } = await sample(prompt, { signal: ctl.signal, cache: false, onText: ({ text }) => { t.className = "atext"; setRich(t, text); } });
     t.className = "atext"; setRich(t, text);
@@ -518,7 +537,8 @@ $("ask-go").addEventListener("click", async () => {
   const prompt = `学习者是中文母语的成年人，想用英语表达下面的意思（可能是中文或中英混合）：
 ${JSON.stringify(q)}
 给出美国人日常生活里真会说的地道说法。只回复一个 JSON 对象，不要别的文字：
-{"best":"最自然的一句英文","alts":[{"en":"另一种说法","when":"中文：什么语气或场合"}],"keys":[{"en":"关键词或短语","zh":"中文"}],"note":"一句中文提示，比如中国人常见的错误说法"}
+{"best":"最自然的一句英文","alts":[{"en":"另一种说法","when":"什么语气或场合"}],"keys":[{"en":"关键词或短语","zh":"中文意思"}],"note":"一句提示，比如中国人常见的错误说法"}
+when 和 note 的语言：${lang === "zh" ? "中文" : lang === "en" ? "English" : "English, then a short Chinese translation"}；keys 的 zh 字段始终写中文。
 alts 给 2-3 条，keys 给 1-4 条。`;
   try {
     const r = await sample.json(prompt, { signal: actl.signal, cache: false });
@@ -595,8 +615,10 @@ async function loadVocab() {
   $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.length + " topics";
   renderToc();
   [sample, tts, db] = await cap;
+  $("say-lang").append(langPicker());
   try { canSearch = !!(sample && (await sample.limits())?.webSearch); } catch {}
   if (!db) return;
+  db.doc("meta/prefs").onSnapshot(s => { const l = s.exists && s.data().lang; if (l && l !== lang && LANGS.some(x => x[0] === l)) { lang = l; try { localStorage.setItem("vb-lang", l); } catch {} document.querySelectorAll(".seg").forEach(sg => [...sg.children].forEach((x, j) => x.setAttribute("aria-pressed", LANGS[j][0] === lang))); } }, () => {});
   db.doc("meta/reading").onSnapshot(s => { if (s.exists && s.data().book && s.data().book !== lastRead) { lastRead = s.data().book; renderResume(); } }, () => {});
   db.collection("prog").onSnapshot(snap => {
     prog.clear();

@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Everyday Vocabulary</title>
+<meta name="claude:search" content="A browsable English vocabulary book organized by topic: the contents list main categories and topics, and each topic opens a full word list with pronunciation, an American respelling, Chinese meanings and spoken examples. Every page has an Ask Claude button for questions such as article recommendations, and each word can be asked about directly. Includes a Say it tool and a log of past questions.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);
+--mute:light-dark(#6c6c70,#98989f);--sep:light-dark(rgba(60,60,67,.18),rgba(84,84,88,.6));
+--fill:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));--tint:light-dark(#007aff,#0a84ff);
+--tintbg:light-dark(rgba(0,122,255,.1),rgba(10,132,255,.18));--red:light-dark(#ff3b30,#ff453a);--redbg:light-dark(rgba(255,59,48,.1),rgba(255,69,58,.18));
+--hl:light-dark(#ffcc00,#ffd60a);--bar:light-dark(rgba(249,249,249,.86),rgba(22,22,24,.86));
+--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+--ny:ui-serif,"New York","Iowan Old Style",Georgia,"Songti SC",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sf);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--fill);cursor:pointer;font-size:15px}
+button.pri{background:var(--tint);color:#fff;font-weight:600}
+button.chip{min-height:32px;padding:0 12px;border-radius:16px;font-size:13px;background:var(--tintbg);color:var(--tint);font-weight:500}
+button.link{background:none;color:var(--tint);padding:0 2px;font-size:17px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--tint);outline-offset:2px}
+button:disabled{opacity:.4}
+input,textarea{font-size:16px;width:100%;padding:9px 12px;border:0;border-radius:10px;background:var(--fill)}
+input[type=search]{padding-left:34px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 11px center/16px}
+textarea{min-height:96px;resize:vertical;background:var(--card)}
+header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
+h1{font-size:clamp(22px,6.6vw,30px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.02em}
+#status{color:var(--mute);font-size:13px}
+main{padding:4px max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px));max-width:720px;margin:0 auto}
+section[hidden],[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sp{flex:1}
+.small{font-size:13px;color:var(--mute)}
+h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
+.serif{font-family:var(--ny)}
+.empty{color:var(--mute);padding:16px;font-size:15px}
+.think{color:var(--mute)}
+.err{color:var(--red)}
+.card,.grp,#entries,ul.plain{background:var(--card);border-radius:12px;overflow:hidden}
+/* contents */
+#search{margin:4px 0 10px}
+#hits:not(:empty){background:var(--card);border-radius:12px;margin-bottom:14px}
+#resume{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;text-align:left;background:var(--card);border-radius:12px;padding:10px 16px;margin:0 0 14px;min-height:56px}
+#resume b{font-weight:600;color:var(--tint);font-size:15px}
+#toc{display:flex;flex-direction:column;gap:10px}
+.grp>summary{cursor:pointer;padding:0 16px;min-height:50px;font-size:17px;font-weight:600;display:flex;gap:10px;align-items:center;list-style:none}
+.grp>summary::-webkit-details-marker{display:none}
+.grp>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none;opacity:.6}
+.grp[open]>summary::after{transform:rotate(45deg)}
+.grp>summary .small{font-weight:400;margin-left:auto}
+.toc{list-style:none;margin:0;padding:0}
+.toc li{margin-left:16px;border-top:.5px solid var(--sep)}
+.toc button{width:100%;border-radius:0;background:none;display:flex;gap:8px;align-items:center;text-align:left;padding:10px 16px 10px 0;min-height:44px;font-size:15px}
+.toc button:active{background:var(--fill)}
+.toc button::after{content:"";width:6px;height:6px;border-right:1.8px solid var(--mute);border-top:1.8px solid var(--mute);transform:rotate(45deg);flex:none;opacity:.5}
+.toc .n{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
+.toc .sub{color:var(--mute)}
+.hit{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px;padding:10px 16px;border-top:.5px solid var(--sep);cursor:pointer;font-size:14px}
+.hit:first-child{border-top:0}
+.hit b{font-family:var(--ny);font-size:17px;font-weight:600}
+/* chapter */
+#ch-top{position:sticky;top:0;z-index:5;margin:0 -16px;padding:6px 12px;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep)}
+#ch-path{margin:14px 0 0}
+#ch-title{font:700 26px/1.15 var(--sf);letter-spacing:-.02em;margin:2px 0 12px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;padding:12px 16px 14px;border-top:.5px solid var(--sep)}
+#entries .entry:first-child{border-top:0}
+.entry.flash{background:light-dark(#fff7d1,#2a2400)}
+.hw{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.word{font:600 20px/1.25 var(--ny);overflow-wrap:anywhere}
+.say{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.03em}
+.ipa{color:var(--mute);font-size:13px}
+.zh{grid-column:1/-1;font-size:15px;line-height:1.45}
+.ex{grid-column:1/-1;font:14px/1.45 var(--ny);color:light-dark(#3a3a3c,#d1d1d6);display:flex;gap:2px;align-items:flex-start}
+.ex span{padding-top:5px}
+.guide{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.guide summary{cursor:pointer;width:max-content;padding:2px 0}
+.side{display:flex;gap:4px;align-items:center}
+.ic{width:36px;min-height:36px;height:36px;padding:0;display:inline-grid;place-items:center;flex:none;background:none;color:var(--tint);border-radius:15px}
+.ic svg{width:18px;height:18px}
+.ic.on{background:var(--tintbg)}
+#toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:light-dark(rgba(30,30,30,.92),rgba(235,235,240,.95));color:light-dark(#fff,#000);font-size:14px;padding:10px 16px;border-radius:12px;max-width:calc(100% - 32px)}
+.asked{display:inline-block;width:7px;height:7px;border-radius:4px;background:var(--hl)}
+.marks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:8px;padding:2px;border-radius:9px;background:var(--fill)}
+.mk{min-height:32px;font-size:13px;padding:0 4px;border-radius:7px;background:none;font-weight:500;color:var(--ink)}
+.mk[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.mk.again[aria-pressed=true]{color:light-dark(#ff3b30,#ff6961)}
+.mk.ok[aria-pressed=true]{color:light-dark(#007aff,#fff)}
+.mk.known[aria-pressed=true]{color:light-dark(#6c6c70,#fff)}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0}
+.pager button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;background:var(--card);border-radius:12px;font-size:14px;color:var(--tint)}
+.pager button:last-child{text-align:right;align-items:flex-end}
+.pager small{color:var(--mute);font-size:12px}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 13px;border-radius:22px;background:var(--tint);color:#fff;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#fab svg{width:20px;height:20px}
+main{padding-bottom:140px!important}
+.chat-title{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.chatlog{margin-top:6px}
+.src{display:flex;flex-direction:column;gap:4px;margin-top:8px;white-space:normal}
+.src a{color:var(--tint);font-size:14px;overflow-wrap:anywhere}
+/* ask */
+.askbox{margin-top:12px}
+.askbox>.row:first-child b{font-size:15px}
+.ans{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
+.ans .q{font-weight:600;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start}
+.ans .q>span:first-child{flex:1 1 auto}
+.ans .copy{flex:none;min-height:30px;font-size:12px;padding:0 10px}
+.ans,.ans *,.zh,.ex,.guide{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.langpick{display:flex;align-items:center;gap:8px;margin:8px 0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:9px;background:var(--fill);flex:1;max-width:280px}
+.seg button{min-height:30px;font-size:13px;padding:0 6px;border-radius:7px;background:none;font-weight:500}
+.seg button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 3px 8px rgba(0,0,0,.12);font-weight:600}
+#add-btn{align-self:center}
+#status{order:3;flex-basis:100%}
+.entry.sent{grid-template-columns:minmax(0,1fr)}
+.entry.sent .side{justify-content:flex-start}
+.added{font-size:11px;font-weight:600;color:var(--tint);background:var(--tintbg);border-radius:5px;padding:1px 6px}
+.chip.rm{background:var(--redbg);color:var(--red)}
+.atext a{color:var(--tint);text-decoration:underline;overflow-wrap:anywhere}
+#sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);max-height:88vh;overflow:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+#sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 4px}
+#sheet .in{max-width:720px;margin:0 auto}
+#sheet .entry{background:var(--card);border-radius:12px;border:0}
+#sh-x{background:none;color:var(--tint);font-weight:600;padding:0 4px}
+/* records */
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:11px 16px;border-top:.5px solid var(--sep)}
+ul.plain li:first-child{border-top:0}
+ul.plain li.hit{padding:10px 16px}
+ul.plain summary{cursor:pointer}
+.best{font:600 19px/1.35 var(--ny);margin:4px 0 8px;align-items:center}
+.kv{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;margin:8px 0;font-size:14px}
+.kv b{color:var(--mute);font-weight:400;font-size:13px}
+#ask-go{margin-top:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border-radius:0;min-height:50px;background:none;font-size:10px;font-weight:500;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0}
+nav button svg{width:24px;height:24px}
+nav button[aria-current=true]{color:var(--tint)}
+@media(prefers-reduced-motion:no-preference){#sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><h1>Everyday Vocabulary</h1><span id="status">Loading your word library…</span><span class="sp"></span><button class="chip" id="add-btn">+ Add</button></header>
+<main>
+
+<section id="v-book">
+  <div id="toc-view">
+    <input id="search" type="search" placeholder="Search words (English or Chinese)">
+    <div id="hits"></div>
+    <button id="resume" hidden></button>
+    <div id="toc"><p class="empty">Loading contents…</p></div>
+  </div>
+  <div id="ch-view" hidden>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ Contents</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
+    <p class="small" id="ch-path"></p>
+    <h2 id="ch-title" class="serif"></h2>
+    <div id="entries"></div>
+    <div class="pager"><button id="prev"><small>Previous</small><span></span></button><button id="next"><small>Next</small><span></span></button></div>
+  </div>
+</section>
+
+<section id="v-say" hidden>
+  <label for="ask" class="small">What do you want to say? Write it in Chinese (or mix in English)</label>
+  <textarea id="ask" placeholder="e.g. 我今天有点社恐，不太想出门"></textarea>
+  <div id="say-lang"></div>
+  <div class="row" style="margin-top:8px"><button class="pri" id="ask-go">Say it in English</button><button id="ask-stop" hidden>Stop</button></div>
+  <div id="ask-out"></div>
+</section>
+
+<section id="v-log" hidden>
+  <div class="row"><h2 style="margin:6px 0">Your questions</h2><span class="sp"></span><button id="copy">Copy as Markdown</button></div>
+  <p id="copy-msg" class="small"></p>
+  <ul class="plain" id="asks"></ul>
+  <h2>Words marked “Not sure”</h2>
+  <ul class="plain" id="hard"></ul>
+</section>
+
+</main>
+
+<div id="sheet" hidden role="dialog" aria-label="Ask Claude"><div class="in">
+  <div class="row"><span class="sp"></span><button id="sh-x">Done</button></div>
+  <div id="sh-body"></div>
+</div></div>
+
+<nav>
+  <button id="t-book" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>Book</span></button>
+  <button id="t-say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>Say it</span></button>
+  <button id="t-log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Log</span></button>
+</nav>
+
+<div id="toast" role="status" hidden></div>
+<button id="fab" aria-label="Chat with Claude"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask Claude</span></button>
+<template id="spk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></template>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const DAY = 864e5, STEPS = [1, 3, 7, 14, 30, 60, 120], NB = 32;
+const prog = new Map(), bucketExists = new Set(), chains = {};
+const idOf = k => k.replace(/[^a-z0-9]/g, c => c === " " ? "_" : "~" + c.charCodeAt(0).toString(16)).slice(0, 180) || "x";
+const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h) % NB; };
+const bucket = k => "b" + String(hash(k)).padStart(2, "0");
+let db = null, sample = null, tts = null, V = null, bookOf = [], asks = [], ctl = null, cur = -1, lastRead = null;
+const keyOf = w => String(w || "").toLowerCase().trim();
+const errText = e => ({ rate_limited: "Usage limit reached or too many requests. Try again later.", not_granted: "This page isn’t allowed to use Claude.", sampling_disabled: "Claude isn’t available in pages for this account.", invalid_json: "The answer came back in the wrong format. Try again.", refused: "Claude didn’t answer. Try asking another way.", session_expired: "Please sign in to Claude again." }[e && e.code] || "Something went wrong. Try again later.");
+
+let toastT = 0;
+function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500); }
+function browserSpeak(t, done) {
+  const ss = window.speechSynthesis;
+  if (!ss || typeof SpeechSynthesisUtterance === "undefined") { done(); return false; }
+  try {
+    const u = new SpeechSynthesisUtterance(t); u.lang = "en-US"; u.rate = 0.95;
+    const v = ss.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || ss.getVoices().find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+    u.onend = done; u.onerror = e => { done(); if (e.error !== "interrupted" && e.error !== "canceled") toast("Can’t play audio here (" + (e.error || "unknown") + ")"); };
+    if (ss.speaking || ss.pending) ss.cancel();
+    ss.speak(u); return true;
+  } catch { done(); return false; }
+}
+function speak(t, btn) {
+  btn?.classList.add("on");
+  const done = () => btn?.classList.remove("on");
+  if (!tts) { if (!browserSpeak(t, done)) toast("Audio isn’t available on this device"); return; }
+  tts.speak(t, { language: "en" }).then(done, e => {
+    if (e?.code === "not_granted" || e?.code === "capability_disabled" || e?.code === "capability_removed") tts = null;
+    if (e?.code === "rate_limited") { done(); toast("Too many audio requests. Wait a moment."); return; }
+    if (e?.code === "busy" || e?.code === "viewer_stopped") { done(); return; }
+    if (!browserSpeak(t, done)) toast("Audio isn’t available on this device (" + (e?.code || "unknown") + ")");
+  });
+}
+function spk(t) { const b = el("button", "ic"); b.setAttribute("aria-label", "Play"); b.append($("spk").content.cloneNode(true)); b.addEventListener("click", e => { e.stopPropagation(); speak(t, b); }); return b; }
+
+/* ---------- marks: 不熟 / 记住了 / 早就会了 ---------- */
+const MARKS = [["again", "Not sure"], ["ok", "Got it"], ["known", "Knew it"]];
+const markOf = w => { const p = prog.get(keyOf(w)); return !p ? "" : p.k ? "known" : (p.s || 0) >= 1 ? "ok" : (p.l || 0) > 0 ? "again" : ""; };
+function saveProg(k) {
+  if (!db) return;
+  const p = prog.get(k) || null, b = bucket(k), ref = db.doc("prog/" + b), body = { m: { [idOf(k)]: p ? { ...p, w: k } : null } };
+  chains[b] = (chains[b] || Promise.resolve()).then(async () => {
+    try {
+      if (bucketExists.has(b)) await ref.update(body);
+      else { const s = await ref.get(); if (s.exists) await ref.update(body); else await ref.set(body); bucketExists.add(b); }
+    } catch (e) { $("status").textContent = e?.code === "quota_exceeded" ? "Storage is full" : "A mark wasn’t saved"; }
+  });
+}
+function setMark(w, m) {
+  const k = keyOf(w), now = Date.now(), cur = markOf(w);
+  if (cur === m) prog.delete(k);
+  else {
+    const p = { ...(prog.get(k) || { s: 0, d: now, f: now, l: 0 }) }; p.x = now;
+    if (m === "known") p.k = 1;
+    else if (m === "ok") { p.k = 0; p.s = Math.max(1, p.s || 0); p.d = now + STEPS[p.s - 1] * DAY; }
+    else { p.k = 0; p.s = 0; p.l = (p.l || 0) + 1; p.d = now; }
+    prog.set(k, p);
+  }
+  saveProg(k);
+  document.querySelectorAll(".marks").forEach(x => { if (x.dataset.k === k) paintMarks(x, w); });
+  refreshReview();
+}
+function marksView(w) {
+  const box = el("div", "marks"); box.dataset.k = keyOf(w);
+  for (const [m, t] of MARKS) { const b = el("button", "mk " + m, t); b.dataset.m = m; b.addEventListener("click", () => setMark(w, m)); box.append(b); }
+  paintMarks(box, w); return box;
+}
+function paintMarks(box, w) { const m = markOf(w); for (const b of box.children) b.setAttribute("aria-pressed", b.dataset.m === m); }
+
+/* ---------- tabs ---------- */
+const views = { book: $("v-book"), say: $("v-say"), log: $("v-log") };
+function tab(name) {
+  for (const k in views) { views[k].hidden = k !== name; $("t-" + k).setAttribute("aria-current", k === name); }
+  closeSheet();
+  if (name === "log") renderLog();
+}
+for (const k in views) $("t-" + k).addEventListener("click", () => tab(k));
+
+/* ---------- contents ---------- */
+const openGroups = new Set();
+function renderToc() {
+  const box = $("toc"); box.textContent = "";
+  const groups = new Map();
+  const order = V.books.map((b, bi) => bi).sort((a, b) => (V.books[b].mine || 0) - (V.books[a].mine || 0));
+  for (const bi of order) { const b = V.books[bi]; if (b.mine === 1 && !b.w.length) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
+  for (const [g, bis] of groups) {
+    const det = el("details", "grp"); det.open = openGroups.has(g);
+    det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
+    const s = el("summary"); s.append(el("span", null, g)); s.append(el("span", "small", bis.length + " topics · " + bis.reduce((a, bi) => a + V.books[bi].w.length, 0) + " words")); det.append(s);
+    const ul = el("ul", "toc");
+    for (const bi of bis) {
+      const parts = V.books[bi].t.split(" / ").slice(1);
+      const li = el("li"), b = el("button");
+      const nm = el("span"); if (parts.length > 1) nm.append(el("span", "sub", parts.slice(0, -1).join(" / ") + " / ")); nm.append(parts[parts.length - 1] || V.books[bi].t); b.append(nm);
+      const ok = V.books[bi].w.filter(i => { const m = markOf(V.words[i][0]); return m === "ok" || m === "known"; }).length;
+      b.append(el("span", "n", (ok ? ok + "/" : "") + V.books[bi].w.length));
+      b.addEventListener("click", () => openBook(bi));
+      li.append(b); ul.append(li);
+    }
+    det.append(ul); box.append(det);
+  }
+  renderResume();
+}
+function renderResume() {
+  const r = $("resume"), bi = lastRead == null ? -1 : V.books.findIndex(b => b.f === lastRead);
+  r.hidden = bi < 0; if (bi < 0) return;
+  r.textContent = ""; r.append(el("span", "small", "Continue reading")); r.append(el("b", null, V.books[bi].t));
+  r.onclick = () => openBook(bi);
+}
+
+/* ---------- chapter ---------- */
+function entryView(i, inSheet) {
+  const [word, ipa, say, guide, stress, zh, ex] = V.words[i];
+  const e = el("div", "entry" + (sentIdx.has(i) ? " sent" : "")); e.id = inSheet ? "" : "e" + i;
+  const hw = el("div", "hw");
+  hw.append(el("span", "word", word));
+  if (say) hw.append(el("span", "say", say.replace(/^参考\s*/, "")));
+  if (ipa) hw.append(el("span", "ipa", ipa));
+  if (asks.some(a => a.kind === "word" && keyOf(a.word) === keyOf(word))) { const d = el("span", "asked"); d.title = "Asked Claude"; hw.append(d); }
+  e.append(hw);
+  const side = el("div", "side"); side.append(spk(word));
+  if (!inSheet) { const a = el("button", "chip", "Ask Claude"); a.addEventListener("click", () => openAsk(i)); side.append(a); }
+  if (mineDoc.has(i)) { hw.append(el("span", "added", "Added")); if (!inSheet && i >= BASE_N) { const x = el("button", "chip rm", "Remove"); x.addEventListener("click", () => removeMine(i, x)); side.append(x); } }
+  e.append(side);
+  e.append(el("div", "zh", zh || "(no Chinese meaning in the library)"));
+  for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); e.append(r); }
+  if (guide) { const d = el("details", "guide"); d.append(el("summary", null, sentIdx.has(i) ? "Notes" : "Pronunciation")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
+  e.append(marksView(word));
+  return e;
+}
+function openBook(bi, focus) {
+  if (V.books[bi]?.f === "__review" && (cur !== bi || $("ch-view").hidden)) refreshReview(true);
+  cur = bi; const b = V.books[bi];
+  $("toc-view").hidden = true; $("ch-view").hidden = false;
+  const parts = b.t.split(" / ");
+  $("ch-path").textContent = parts.slice(0, -1).join(" / ");
+  $("ch-title").textContent = parts[parts.length - 1];
+  $("ch-n").textContent = b.w.length + (b.w.length === 1 ? " entry" : " entries");
+  const box = $("entries"); box.textContent = "";
+  for (const i of b.w) box.append(entryView(i));
+  if (!b.w.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : "Nothing here yet."));
+  const pv = V.books[bi - 1], nx = V.books[bi + 1];
+  $("prev").hidden = !pv; $("next").hidden = !nx;
+  if (pv) $("prev").lastChild.textContent = pv.t.split(" / ").pop();
+  if (nx) $("next").lastChild.textContent = nx.t.split(" / ").pop();
+  if (focus != null) { const t = $("e" + focus); t?.scrollIntoView({ block: "center" }); t?.classList.add("flash"); setTimeout(() => t?.classList.remove("flash"), 1600); }
+  else scrollTo(0, 0);
+  if (lastRead !== b.f) { lastRead = b.f; try { localStorage.setItem("vb-last", b.f); } catch {} if (db) db.doc("meta/reading").set({ book: b.f, at: Date.now() }).catch(() => {}); }
+}
+function backToToc() { $("ch-view").hidden = true; refreshReview(); $("toc-view").hidden = false; renderToc(); scrollTo(0, 0); }
+$("ch-back").addEventListener("click", backToToc);
+$("prev").addEventListener("click", () => openBook(cur - 1));
+$("next").addEventListener("click", () => openBook(cur + 1));
+
+/* ---------- search ---------- */
+$("search").addEventListener("input", () => {
+  const q = $("search").value.trim().toLowerCase(), box = $("hits"); box.textContent = "";
+  if (!q || !V) return;
+  const res = [];
+  for (let i = 0; i < V.words.length && res.length < 30; i++) { const w = V.words[i]; if (w[0].toLowerCase().startsWith(q) || (q.length > 1 && w[5].includes(q))) res.push(i); }
+  if (!res.length) { box.append(el("p", "empty", "Not in your library.")); return; }
+  for (const i of res) {
+    const r = el("div", "hit"); r.tabIndex = 0;
+    r.append(el("b", null, V.words[i][0]));
+    const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); r.append(m);
+    const go = () => { $("search").value = ""; box.textContent = ""; openBook(bookOf[i], i); };
+    r.addEventListener("click", go); r.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    box.append(r);
+  }
+});
+
+/* ---------- ask sheet ---------- */
+function closeSheet() { ctl?.abort(); cctl?.abort(); $("sheet").hidden = true; }
+$("sh-x").addEventListener("click", closeSheet);
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+/* ---------- chat about a category ---------- */
+const wantsWeb = q => /文章|article|推荐|recommend|链接|link|新闻|news|博客|blog|视频|video|播客|podcast|youtube|read|网站|website|书|book/i.test(q);
+let chat = { key: "", turns: [] }, cctl = null, canSearch = false;
+let lang = "en";
+try { lang = localStorage.getItem("vb-lang") || "en"; } catch {}
+const LANGS = [["en", "English"], ["both", "Both"], ["zh", "中文"]];
+function langRule() {
+  return lang === "en" ? "\nLANGUAGE: Answer entirely in clear, natural American English at an upper-intermediate level. Do not write in Chinese, unless the learner explicitly asks for Chinese in their question (for example 用中文, 中文解释, in Chinese); then answer that question in Chinese."
+    : lang === "both" ? "\nLANGUAGE: Answer in natural American English first; after each paragraph or numbered item, add a short Chinese translation on the next line."
+    : "\n语言：用中文回答，英文例子附中文。";
+}
+function langPicker() {
+  const box = el("div", "langpick"); box.append(el("span", "small", "Answers in"));
+  const seg = el("div", "seg");
+  for (const [k, t] of LANGS) { const b = el("button", null, t); b.setAttribute("aria-pressed", lang === k); b.addEventListener("click", () => { lang = k; try { localStorage.setItem("vb-lang", k); } catch {} if (db) db.doc("meta/prefs").set({ lang: k }).catch(() => {}); document.querySelectorAll(".seg").forEach(sg => [...sg.children].forEach((x, j) => x.setAttribute("aria-pressed", LANGS[j][0] === lang))); }); seg.append(b); }
+  box.append(seg); return box;
+}
+const BASE = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，能自学，正在用自己整理的分类词汇书学英语。
+简洁实用。
+如果推荐文章、视频或播客，只推荐你通过搜索确认真实存在的英文内容，每条写标题、来源、为什么适合、难度，链接写完整的 https 地址。
+不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号。`;
+function chatContext() {
+  if (!views.book.hidden && cur >= 0 && !$("ch-view").hidden) {
+    const b = V.books[cur];
+    const list = b.w.slice(0, 150).map(i => V.words[i][0] + "（" + String(V.words[i][5]).slice(0, 18) + "）").join("、");
+    return { key: "book:" + b.f, title: b.t, label: "this topic",
+      presets: ["Recommend some English articles on this topic", "Write a short everyday story using these words", "Which of these do Americans use most?", "Give me a real-life dialogue on this topic"],
+      ctx: BASE + `\n学习者正在看分类《${b.t}》，共 ${b.w.length} 个词，包括：${list}${b.w.length > 150 ? " 等" : ""}。尽量用上这一类里的词。` };
+  }
+  if (!views.say.hidden) return { key: "say", title: "Say it", label: "expressions",
+    presets: ["Recommend articles or podcasts for natural spoken English", "Common mistakes Chinese speakers make in English", "Quiz me: you give Chinese, I translate", "How to make small talk sound more natural"],
+    ctx: BASE + "\n学习者正在练习“中文想法怎么用地道英语说”。" + (asks.filter(a => a.kind === "say").slice(0, 10).map(a => "问过：" + a.q + " → " + a.best).join("；")) };
+  if (!views.log.hidden) {
+    const recent = asks.slice(0, 30).map(a => (a.kind === "say" ? "怎么说：" + a.q : a.kind === "topic" ? "《" + (a.title || "") + "》：" + a.q : a.word + "：" + a.q)).join("\n");
+    const hard = [...prog.entries()].filter(([, p]) => !p.k && !(p.s >= 1) && p.l > 0).slice(0, 60).map(([k]) => k).join("、");
+    return { key: "log", title: "My log", label: "my log",
+      presets: ["Summarize what I’ve been learning", "Make an exercise from my “Not sure” words", "Recommend articles at my level", "What should I focus on next?"],
+      ctx: BASE + "\n学习者在看自己的学习记录。最近的提问：\n" + (recent || "（还没有）") + "\n标了不熟的词：" + (hard || "（还没有）") };
+  }
+  const groups = [...new Set(V.books.map(b => b.t.split(" / ")[0]))].join("、");
+  return { key: "toc", title: "The whole book", label: "the whole book",
+    presets: ["Recommend some English articles for me", "What order should I read this book in?", "Which topics are most useful in daily life?", "Give me a small study plan for today"],
+    ctx: BASE + `\n学习者在看词汇书目录：共 ${V.words.length} 个词、${V.books.length} 个分类，大类有：${groups}。` };
+}
+let cc = null;
+function openChat() {
+  if (!V) return;
+  cc = chatContext();
+  if (chat.key !== cc.key) chat = { key: cc.key, turns: [] };
+  const b = $("sh-body"); b.textContent = "";
+  const h = el("div"); h.append(el("div", "small", "Chat with Claude about " + cc.label)); h.append(el("div", "chat-title", cc.title)); b.append(h); b.append(langPicker());
+  const chips = el("div", "row"); chips.style.margin = "10px 0";
+  for (const q of cc.presets) { const c = el("button", "chip", q); c.addEventListener("click", () => sendChat(q, log)); chips.append(c); }
+  b.append(chips);
+  const r = el("div", "row");
+  const inp = el("input"); inp.id = "cq"; inp.placeholder = "e.g. Any articles you’d recommend?"; inp.style.flex = "1 1 200px";
+  const go = el("button", "pri", "Send"); const send = () => { const q = inp.value.trim(); if (q) { inp.value = ""; sendChat(q, log); } };
+  go.addEventListener("click", send); inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+  r.append(inp); r.append(go); b.append(r);
+  const log = el("div", "chatlog"); b.append(log);
+  for (let k = 1; k < chat.turns.length; k += 2) log.prepend(chatBubble(chat.turns[k - 1].q, chat.turns[k].content, chat.turns[k].sources));
+  if (!chat.turns.length) { const old = asks.filter(a => a.kind === "topic" && (a.book === cc.key || "book:" + a.book === cc.key)).slice(0, 5); for (const a of old) log.append(chatBubble(a.q, a.a, a.sources, a.at)); }
+  $("sheet").hidden = false;
+}
+function setRich(node, text) {
+  node.textContent = "";
+  const parts = String(text || "").split(/(https?:\/\/[^\s，。、；）)\]>"'“”]+)/);
+  for (const p of parts) {
+    if (/^https:\/\//.test(p)) { const u = p.replace(/[.,;:!?]+$/, ""); const a = el("a", null, u); a.href = u; a.target = "_blank"; a.rel = "noopener"; node.append(a); if (u.length < p.length) node.append(p.slice(u.length)); }
+    else node.append(p);
+  }
+}
+function copyBtn(get) {
+  const b = el("button", "chip copy", "Copy");
+  b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(get()); b.textContent = "Copied"; } catch { b.textContent = "Can’t copy"; } setTimeout(() => { b.textContent = "Copy"; }, 1500); });
+  return b;
+}
+function chatBubble(q, a, sources, at) {
+  const d = el("div", "ans");
+  const head = el("div", "q"); head.append(el("span", null, q)); if (at) head.append(el("span", "small", day(at)));
+  const t = el("div", "atext"); setRich(t, a);
+  head.append(copyBtn(() => t.textContent)); d.append(head); d.append(t);
+  const src = el("div", "src"); d.append(src); showSources(src, sources);
+  return d;
+}
+function showSources(box, sources) {
+  box.textContent = "";
+  const ok = (sources || []).filter(x => /^https:\/\//.test(x?.url || ""));
+  if (!ok.length) return;
+  box.append(el("div", "small", "Sources"));
+  for (const x of ok.slice(0, 8)) { const a = el("a", null, x.title || x.url); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; box.append(a); }
+}
+async function sendChat(q, log) {
+  if (!sample) { log.prepend(el("p", "err", "Can’t reach Claude here right now.")); return; }
+  cctl?.abort(); cctl = new AbortController();
+  const ctx = cc, d = chatBubble(q, ""), t = d.children[1]; t.className = "think";
+  const web = canSearch && wantsWeb(q);
+  t.textContent = web ? "Claude is searching the web…" : "Claude is thinking…"; log.prepend(d);
+  const hist = [];
+  for (const x of chat.turns.slice(-8)) hist.push(x.role === "user" ? { role: "user", content: x.q } : { role: "assistant", content: x.content });
+  const input = [{ role: "user", content: ctx.ctx + langRule() }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
+  try {
+    const res = await sample(input, { signal: cctl.signal, cache: false, ...(web ? { webSearch: true } : {}), onText: ({ text }) => { t.className = "atext"; setRich(t, text); } });
+    t.className = "atext"; setRich(t, res.text); showSources(d.lastChild, res.sources);
+    const sources = (res.sources || []).filter(x => /^https:\/\//.test(x?.url || "")).slice(0, 8).map(x => ({ url: String(x.url), title: String(x.title || "") }));
+    if (chat.key === ctx.key) { chat.turns.push({ role: "user", q }); chat.turns.push({ role: "assistant", content: res.text, sources }); }
+    const rec = { kind: "topic", book: ctx.key, title: ctx.title, q, a: res.text, sources, at: Date.now() };
+    asks.unshift(rec);
+    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "This one wasn’t saved.")); }
+  } catch (e) {
+    if (e.code === "cancelled") { if (t.className === "think") d.remove(); return; }
+    t.className = "err"; t.textContent = (e.text ? e.text + "\n" : "") + errText(e);
+  }
+}
+$("fab").addEventListener("click", openChat);
+
+function openAsk(i) {
+  const b = $("sh-body"); b.textContent = "";
+  b.append(entryView(i, true)); b.append(askBox(i));
+  $("sheet").hidden = false;
+}
+/* ---------- ask Claude about a word ---------- */
+const PRESETS = ["Usage and common collocations", "How is it different from synonyms?", "More everyday examples", "Do Americans really use this?"];
+function askBox(i) {
+  const word = V.words[i][0];
+  const box = el("div", "askbox");
+  const head = el("div", "row"); head.append(el("b", null, "Ask Claude")); head.append(el("span", "small", "Only when you tap")); box.append(head); box.append(langPicker());
+  const chips = el("div", "row"); chips.style.marginTop = "8px";
+  for (const q of PRESETS) { const b = el("button", "chip", q); b.addEventListener("click", () => ask(i, q, out)); chips.append(b); }
+  box.append(chips);
+  const r = el("div", "row"); r.style.marginTop = "8px";
+  const inp = el("input"); inp.id = "wq"; inp.placeholder = "Ask anything, e.g. can I use “" + word + "” in a formal email?"; inp.style.flex = "1 1 220px";
+  const go = el("button", null, "Ask"); const send = () => { const q = inp.value.trim(); if (q) { ask(i, q, out); inp.value = ""; } };
+  go.addEventListener("click", send); inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+  r.append(inp); r.append(go); box.append(r);
+  const out = el("div"); box.append(out);
+  for (const a of asks.filter(a => a.kind === "word" && keyOf(a.word || "") === keyOf(word)).slice(0, 5)) out.append(ansView(a.q, a.a));
+  return box;
+}
+function ansView(q, a) { const d = el("div", "ans"); const head = el("div", "q"); head.append(el("span", null, q)); const t = el("div", "atext"); setRich(t, a); head.append(copyBtn(() => t.textContent)); d.append(head); d.append(t); return d; }
+async function ask(i, q, out) {
+  if (!sample) { out.prepend(el("p", "err", "Can’t reach Claude here right now.")); return; }
+  const [word, ipa, say, , , zh, ex] = V.words[i];
+  ctl?.abort(); ctl = new AbortController();
+  const d = ansView(q, ""); const t = d.lastChild; t.className = "think"; t.textContent = "Claude is thinking…"; out.prepend(d);
+  const prompt = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，正在背自己整理的生活词汇。
+词条：${JSON.stringify(word)}（${ipa} ${say}），词库释义：${zh || "无"}，所在分类：${V.books[bookOf[i]]?.t || ""}${ex?.length ? "，词库例句：" + ex.join(" / ") : ""}
+学习者的问题：${JSON.stringify(q)}
+简洁实用，例句用美国日常口语英文。不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号即可。控制在 200 字（或 150 个英文单词）以内，除非问题需要更多。${langRule()}`;
+  try {
+    const { text } = await sample(prompt, { signal: ctl.signal, cache: false, onText: ({ text }) => { t.className = "atext"; setRich(t, text); } });
+    t.className = "atext"; setRich(t, text);
+    const rec = { kind: "word", word, q, a: text, at: Date.now() };
+    asks.unshift(rec);
+    if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "This one wasn’t saved.")); }
+  } catch (e) {
+    if (e.code === "cancelled") { if (!t.textContent || t.className === "think") d.remove(); return; }
+    t.className = "err"; t.textContent = (e.text ? e.text + "\n" : "") + errText(e);
+  }
+}
+
+
+/* ---------- how to say ---------- */
+let actl = null;
+$("ask-go").addEventListener("click", async () => {
+  const q = $("ask").value.trim(); if (!q) return;
+  const out = $("ask-out"); out.textContent = "";
+  if (!sample) { out.append(el("p", "err", "Can’t reach Claude here right now.")); return; }
+  out.append(el("p", "think", "Claude is finding a natural way to say it…"));
+  actl = new AbortController(); $("ask-go").disabled = true; $("ask-stop").hidden = false;
+  const prompt = `学习者是中文母语的成年人，想用英语表达下面的意思（可能是中文或中英混合）：
+${JSON.stringify(q)}
+给出美国人日常生活里真会说的地道说法。只回复一个 JSON 对象，不要别的文字：
+{"best":"最自然的一句英文","alts":[{"en":"另一种说法","when":"什么语气或场合"}],"keys":[{"en":"关键词或短语","zh":"中文意思"}],"note":"一句提示，比如中国人常见的错误说法"}
+when 和 note 的语言：${lang === "zh" ? "中文" : lang === "en" ? "English" : "English, then a short Chinese translation"}；keys 的 zh 字段始终写中文。
+alts 给 2-3 条，keys 给 1-4 条。`;
+  try {
+    const r = await sample.json(prompt, { signal: actl.signal, cache: false });
+    const d = { kind: "say", q, best: String(r.best || ""), alts: (Array.isArray(r.alts) ? r.alts : []).slice(0, 4).map(a => ({ en: String(a?.en || ""), when: String(a?.when || "") })), keys: (Array.isArray(r.keys) ? r.keys : []).slice(0, 6).map(a => ({ en: String(a?.en || ""), zh: String(a?.zh || "") })), note: String(r.note || ""), at: Date.now() };
+    out.textContent = ""; out.append(sayCard(d)); $("ask").value = "";
+    asks.unshift(d);
+    if (db) try { await db.collection("asks").add(d); } catch { out.append(el("p", "err", "This one wasn’t saved.")); }
+  } catch (e) { out.textContent = ""; if (e.code !== "cancelled") out.append(el("p", "err", errText(e))); }
+  finally { $("ask-go").disabled = false; $("ask-stop").hidden = true; }
+});
+$("ask-stop").addEventListener("click", () => actl?.abort());
+function sayCard(d) {
+  const c = el("div", "ans");
+  c.append(el("div", "small", d.q));
+  const b = el("div", "best row"); b.append(el("span", null, d.best)); b.append(spk(d.best)); c.append(b);
+  const kv = el("div", "kv");
+  for (const a of d.alts || []) { kv.append(el("b", null, a.when || "Also")); kv.append(el("div", "serif", a.en)); }
+  for (const a of d.keys || []) { kv.append(el("b", null, "Word")); kv.append(el("div", null, a.en + "  " + a.zh)); }
+  if (d.note) { kv.append(el("b", null, "Tip")); kv.append(el("div", null, d.note)); }
+  c.append(kv); return c;
+}
+
+
+/* ---------- records ---------- */
+const day = t => { const d = new Date(t); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const one = s => String(s || "").replace(/\s*\n\s*/g, " ");
+function renderLog() {
+  renderHard();
+  const ul = $("asks"); ul.textContent = "";
+  if (!asks.length) ul.append(el("li", "empty", db ? "Nothing yet. Questions you ask Claude, or in Say it, show up here." : "The log isn’t available right now."));
+  for (const a of asks.slice(0, 200)) {
+    const li = el("li"), det = el("details"), s = el("summary");
+    s.append(el("span", "small", day(a.at) + " · " + (a.kind === "say" ? "Say it" : a.kind === "topic" ? (a.title || "").split(" / ").pop() : a.word) + "  "));
+    s.append(el("span", null, a.q)); det.append(s);
+    det.append(a.kind === "say" ? sayCard(a) : a.kind === "topic" ? chatBubble("", a.a, a.sources) : ansView("", a.a));
+    li.append(det); ul.append(li);
+  }
+}
+function renderHard() {
+  const ul = $("hard"); ul.textContent = "";
+  const byKey = new Map(); V?.words.forEach((w, i) => { const k = keyOf(w[0]); if (!byKey.has(k)) byKey.set(k, i); });
+  const list = [...prog.entries()].filter(([, p]) => !p.k && !(p.s >= 1) && p.l > 0).sort((a, b) => (b[1].x || 0) - (a[1].x || 0));
+  if (!list.length) { ul.append(el("li", "empty", "Words you mark “Not sure” show up here.")); return; }
+  for (const [k] of list) { const i = byKey.get(k); if (i == null) continue; const li = el("li", "hit"); li.append(el("b", null, V.words[i][0])); const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); li.append(m); li.addEventListener("click", () => { tab("book"); openBook(bookOf[i], i); }); ul.append(li); }
+}
+function markdown() {
+  let m = "# Study log\n\n";
+  for (const a of [...asks].reverse()) {
+    if (a.kind === "say") m += `- ${day(a.at)} Say it: **${one(a.q)}** → ${one(a.best)}${a.alts?.length ? " (also: " + a.alts.map(x => one(x.en)).join(" / ") + ")" : ""}\n`;
+    else if (a.kind === "topic") m += `- ${day(a.at)} 《${one(a.title)}》：${one(a.q)}\n  - ${one(a.a)}\n${(a.sources || []).map(x => `  - [${one(x.title || x.url)}](${x.url})\n`).join("")}`;
+    else m += `- ${day(a.at)} **${one(a.word)}**：${one(a.q)}\n  - ${one(a.a)}\n`;
+  }
+  return m;
+}
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(markdown()); $("copy-msg").textContent = "Copied"; } catch { $("copy-msg").textContent = "The browser blocked copying"; } });
+addEventListener("claude:export", e => e.detail.setRows("#asks", asks.map(a => ({ Date: day(a.at), Type: a.kind === "say" ? "Say it" : a.kind === "topic" ? "Topic chat" : "Word", Word: a.word || a.title || "", Question: a.q, Answer: a.kind === "say" ? a.best : a.a }))));
+
+/* ---------- boot ---------- */
+async function loadVocab() {
+  const r = await fetch("vocab.json");
+  const reader = r.body?.getReader();
+  let txt = "";
+  if (reader) { const dec = new TextDecoder(); let got = 0; for (;;) { const { done, value } = await reader.read(); if (done) break; got += value.length; txt += dec.decode(value, { stream: true }); $("status").textContent = "Loading library " + (got / 1048576).toFixed(1) + " MB"; } txt += dec.decode(); }
+  else txt = await r.text();
+  V = JSON.parse(txt);
+  BASE_N = V.words.length; BASE_W = V.books.map(b => b.w.slice());
+  V.books.push({ t: "My additions / Words", f: "__mine_words", w: [], mine: 1 }, { t: "My additions / Sentences", f: "__mine_sent", w: [], mine: 1 }, { t: "Review / Not sure", f: "__review", w: [], mine: 2 });
+  reindex();
+}
+let BASE_N = 0, BASE_W = [], mineList = [];
+const mineDoc = new Map(), sentIdx = new Set();
+function reindex() { bookOf = new Array(V.words.length); V.books.forEach((b, bi) => b.w.forEach(i => { if (bookOf[i] == null) bookOf[i] = bi; })); V.books.forEach((b, bi) => b.w.forEach(i => { if (!b.mine && mineDoc.has(i)) bookOf[i] = bi; })); }
+function applyMine() {
+  V.words.length = BASE_N; BASE_W.forEach((w, bi) => { V.books[bi].w = w.slice(); });
+  const mw = V.books.find(b => b.f === "__mine_words"), ms = V.books.find(b => b.f === "__mine_sent"); mw.w = []; ms.w = [];
+  mineDoc.clear(); sentIdx.clear();
+  for (let i = 0; i < BASE_N; i++) if (V.words[i][7] === "s") sentIdx.add(i);
+  const baseKey = new Map(); for (let i = 0; i < BASE_N; i++) { const k = keyOf(V.words[i][0]); if (!baseKey.has(k)) baseKey.set(k, i); }
+  for (const m of mineList) {
+    const bi0 = baseKey.get(keyOf(m.word));
+    if (bi0 != null) { mineDoc.set(bi0, m.id); (V.words[bi0][7] === "s" || m.type === "sentence" ? ms : mw).w.push(bi0); continue; }
+    const i = V.words.push([m.word, m.ipa || "", m.say || "", m.notes || "", "", m.zh || "", Array.isArray(m.examples) ? m.examples.slice(0, 3) : []]) - 1;
+    mineDoc.set(i, m.id);
+    if (m.type === "sentence") { sentIdx.add(i); ms.w.push(i); } else mw.w.push(i);
+    const bi = V.books.findIndex(b => !b.mine && b.t === m.topic); if (bi >= 0) V.books[bi].w.push(i);
+  }
+  refreshReview();
+  reindex();
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.filter(b => !b.mine && !b.src).length + " topics";
+  if (!$("toc-view").hidden) renderToc();
+  else if (cur >= 0) { const y = scrollY; openBook(cur); scrollTo(0, y); }
+}
+function refreshReview(force) {
+  if (!V) return;
+  const rb = V.books.find(b => b.f === "__review"); if (!rb) return;
+  const viewing = !$("ch-view").hidden && V.books[cur] === rb;
+  if (viewing && !force) return;
+  const seen = new Set(), list = [];
+  for (let i = 0; i < V.words.length; i++) { const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); if (markOf(V.words[i][0]) === "again") list.push(i); }
+  list.sort((a, b) => (prog.get(keyOf(V.words[b][0]))?.x || 0) - (prog.get(keyOf(V.words[a][0]))?.x || 0));
+  rb.w = list;
+  for (const i of list) if (bookOf[i] == null) bookOf[i] = V.books.indexOf(rb);
+}
+async function removeMine(i, btn) {
+  const id = mineDoc.get(i); if (!id || !db) return;
+  if (btn.dataset.sure !== "1") { btn.dataset.sure = "1"; btn.textContent = "Tap again to remove"; setTimeout(() => { btn.dataset.sure = ""; btn.textContent = "Remove"; }, 3000); return; }
+  try { await db.collection("mine").doc(id).delete(); } catch { toast("Couldn’t remove it. Try again."); }
+}
+
+/* ---------- add a word or sentence ---------- */
+function openAdd() {
+  if (!V) return;
+  const b = $("sh-body"); b.textContent = "";
+  b.append(el("div", "chat-title", "Add a word or sentence"));
+  b.append(el("p", "small", "Type an English word, phrase or sentence, or something in Chinese you want to say. Claude fills in pronunciation, the Chinese meaning, examples and a topic."));
+  const ta = el("textarea"); ta.id = "add-text"; ta.placeholder = "e.g. hangover, or: I'm running a bit behind today."; ta.style.minHeight = "80px"; b.append(ta);
+  const inTopic = !$("ch-view").hidden && cur >= 0 && !V.books[cur].mine ? V.books[cur].t : "";
+  let keep = null;
+  if (inTopic) { const l = el("label", "row small"); keep = el("input"); keep.type = "checkbox"; keep.checked = true; keep.style.width = "auto"; l.append(keep); l.append("Put it in this topic: " + inTopic); l.style.margin = "8px 0"; b.append(l); }
+  const r = el("div", "row"); r.style.marginTop = "8px";
+  const go = el("button", "pri", "Add"); r.append(go); b.append(r);
+  const out = el("div"); b.append(out);
+  go.addEventListener("click", async () => {
+    const text = ta.value.trim(); if (!text) return;
+    if (!sample || !db) { out.textContent = ""; out.append(el("p", "err", !db ? "Saving isn’t available right now." : "Can’t reach Claude here right now.")); return; }
+    go.disabled = true; out.textContent = ""; out.append(el("p", "think", "Claude is filling in the entry…"));
+    const titles = V.books.filter(x => !x.mine).map(x => x.t).join("\n");
+    const prompt = `学习者要把下面内容加进自己的英语分类词汇书：${JSON.stringify(text)}${keep?.checked ? "\n学习者指定放在分类：" + inTopic : ""}
+判断它是单词或短语（word）还是完整句子（sentence）。如果写的是中文，先换成美国人最地道的英文说法，再按英文处理。
+只回复一个 JSON 对象，不要别的文字：
+{"type":"word 或 sentence","word":"英文原文（单词用原形；句子保持原样，只改明显错误）","ipa":"美式音标（句子留空）","say":"美式易读拼写，重读音节大写，如 er-OH-muh（句子留空）","zh":"中文释义；句子给自然的中文翻译","examples":["2 个美国日常口语例句；句子类型给 1-2 个同场景的替换说法"],"notes":"中文：单词写读法要点；句子写关键词和用法说明，1-2 句","topic":"从下面分类列表里原样复制最合适的一个"}
+分类列表：
+${titles}`;
+    try {
+      const j = await sample.json(prompt, { cache: false });
+      const word = String(j.word || "").trim(); if (!word) throw { code: "invalid_json" };
+      const topic = keep?.checked ? inTopic : (V.books.some(x => !x.mine && x.t === j.topic) ? j.topic : "");
+      const rec = { type: j.type === "sentence" ? "sentence" : "word", word, ipa: String(j.ipa || ""), say: String(j.say || ""), zh: String(j.zh || ""), examples: (Array.isArray(j.examples) ? j.examples : []).slice(0, 3).map(String), notes: String(j.notes || ""), topic, input: text, at: Date.now() };
+      await db.collection("mine").add(rec);
+      out.textContent = ""; out.append(el("p", null, "Added “" + word + "”" + (topic ? " to " + topic : "") + "."));
+      ta.value = "";
+    } catch (e) { out.textContent = ""; out.append(el("p", "err", e?.code === "quota_exceeded" ? "Storage is full." : errText(e))); }
+    go.disabled = false;
+  });
+  $("sheet").hidden = false; ta.focus();
+}
+$("add-btn").addEventListener("click", openAdd);
+(async () => {
+  const cap = Promise.all([claude.use("sample"), claude.use("tts"), claude.use("db")].map(p => p.catch(() => null)));
+  try { lastRead = localStorage.getItem("vb-last"); } catch {}
+  try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}); } catch {}
+  try { await loadVocab(); } catch { $("status").textContent = "Couldn’t load the library. Try refreshing."; return; }
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.filter(b => !b.mine && !b.src).length + " topics";
+  renderToc();
+  [sample, tts, db] = await cap;
+  $("say-lang").append(langPicker());
+  try { canSearch = !!(sample && (await sample.limits())?.webSearch); } catch {}
+  if (!db) return;
+  db.doc("meta/prefs").onSnapshot(s => { const l = s.exists && s.data().lang; if (l && l !== lang && LANGS.some(x => x[0] === l)) { lang = l; try { localStorage.setItem("vb-lang", l); } catch {} document.querySelectorAll(".seg").forEach(sg => [...sg.children].forEach((x, j) => x.setAttribute("aria-pressed", LANGS[j][0] === lang))); } }, () => {});
+  db.doc("meta/reading").onSnapshot(s => { if (s.exists && s.data().book && s.data().book !== lastRead) { lastRead = s.data().book; renderResume(); } }, () => {});
+  db.collection("mine").orderBy("at", "asc").onSnapshot(snap => { mineList = snap.docs.map(d => ({ ...d.data(), id: d.id })); applyMine(); }, () => {});
+  db.collection("prog").onSnapshot(snap => {
+    prog.clear();
+    for (const d of snap.docs) { bucketExists.add(d.id); const m = d.data().m || {}; for (const id in m) { const v = m[id]; if (v?.w) prog.set(v.w, { s: v.s, d: v.d, f: v.f, l: v.l, k: v.k, x: v.x }); } }
+    document.querySelectorAll(".marks").forEach(x => paintMarks(x, x.dataset.k));
+    refreshReview();
+    if (!$("toc-view").hidden) renderToc();
+    if (!views.log.hidden) renderLog();
+  }, () => {});
+  db.collection("asks").orderBy("at", "desc").limit(300).onSnapshot(snap => { asks = snap.docs.map(x => x.data()); if (!views.log.hidden) renderLog(); }, () => {});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#ask,#search').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

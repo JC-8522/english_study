@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Build app/vocab.json for the 生活词汇本 study app from 分类词库/分册/*.md.
+
+Run from the repo root:  python3 tools/build_study_data.py
+Each 分册 becomes a "book"; each numbered entry becomes one word record.
+"""
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from merge_additions import normalize  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+LIB = ROOT / "分类词库"
+OUT = ROOT / "app" / "vocab.json"
+
+ENTRY = re.compile(r"^\d+\.\s+\*\*(.+?)\*\*，(.*)$")
+LABELS = ["读音", "美式易读", "读法理解", "重音", "中文", "口语"]
+SENT = re.compile(r"^- \*\*(.+?)\*\* — (.*)$")
+EXAMPLE = re.compile(r"[①②③]\s*\[(.+?)\]\((https?://[^)\s]+)\)")
+
+
+def fields(rest: str) -> dict:
+    out = {}
+    pos = [(m.start(), m.end(), lab) for lab in LABELS
+           for m in [re.search(r"(?:^|[，；])" + lab + "：", rest)] if m]
+    pos.sort()
+    for i, (s, e, lab) in enumerate(pos):
+        end = pos[i + 1][0] if i + 1 < len(pos) else len(rest)
+        out[lab] = rest[e:end].strip()
+    return out
+
+
+def book_order():
+    readme = (LIB / "README.md").read_text(encoding="utf-8")
+    seen, order = set(), []
+    for f in re.findall(r"\]\(分册/([^)]+\.md)\)", readme):
+        if f not in seen:
+            seen.add(f)
+            order.append(f)
+    for p in sorted((LIB / "分册").glob("*.md")):
+        if p.name not in seen:
+            order.append(p.name)
+    return order
+
+
+SKIP_SOURCES = {"active words.md", "INDEX.md", "README.md"}
+
+
+def source_books(words):
+    """One extra book per original notes file (e.g. a podcast episode), in the order the words appear there."""
+    key_idx = {}
+    for i, w in enumerate(words):
+        if len(w) < 8:
+            key_idx.setdefault(normalize(w[0]), i)
+    rows = csv.DictReader((LIB / "资料" / "word-provenance.tsv").open(encoding="utf-8", newline=""), delimiter="\t")
+    by_file = {}
+    for row in rows:
+        if row["source_file"] in SKIP_SOURCES or row["word"] not in key_idx:
+            continue
+        by_file.setdefault(row["source_file"], []).append((int(row["source_line"]), key_idx[row["word"]]))
+    out = []
+    for name in sorted(by_file, key=lambda n: (not n[0].isascii(), n)):
+        seen, idx = set(), []
+        for _, i in sorted(by_file[name]):
+            if i not in seen:
+                seen.add(i)
+                idx.append(i)
+        title = re.sub(r"\s*英语$", "", name[:-3]).replace(" _ ", " · ").replace("_", ":")
+        out.append({"t": "From my notes / " + title, "f": "__src_" + name, "w": idx, "src": 1})
+    return out
+
+
+def main():
+    books, words = [], []
+    for name in book_order():
+        p = LIB / "分册" / name
+        if not p.exists():
+            continue
+        lines = p.read_text(encoding="utf-8").splitlines()
+        title = lines[0].lstrip("# ").strip() if lines else name[:-3]
+        idx = []
+        for line in lines:
+            sm = SENT.match(line)
+            if sm:
+                rest, alts = sm.group(2), []
+                if "；也可以说：" in rest:
+                    rest, a = rest.split("；也可以说：", 1)
+                    alts = [x.strip() for x in a.split(" / ") if x.strip()]
+                notes = ""
+                nm = re.match(r"^(.*)（([^（）]*)）$", rest)
+                if nm:
+                    rest, notes = nm.group(1), nm.group(2)
+                words.append([sm.group(1).strip(), "", "", notes, "", rest.strip(), alts, "s"])
+                idx.append(len(words) - 1)
+                continue
+            m = ENTRY.match(line)
+            if not m:
+                continue
+            f = fields(m.group(2))
+            ex = [s for s, _ in EXAMPLE.findall(f.get("口语", ""))][:2]
+            if not ex and f.get("口语"):
+                ex = [x.strip() for x in re.split(r"[①②③]", f["口语"]) if x.strip()][:2]
+                if len(ex) == 2 and ex[0] == ex[1]:
+                    ex = ex[:1]
+            words.append([m.group(1).strip(), f.get("读音", ""), f.get("美式易读", ""),
+                          f.get("读法理解", ""), f.get("重音", ""), f.get("中文", ""), ex])
+            idx.append(len(words) - 1)
+        if idx:
+            books.append({"t": title, "f": name, "w": idx})
+    books += source_books(words)
+    OUT.parent.mkdir(exist_ok=True)
+    data = {"fields": ["word", "ipa", "say", "guide", "stress", "zh", "examples"],
+            "books": books, "words": words}
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(words)} words in {len(books)} books -> {OUT.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

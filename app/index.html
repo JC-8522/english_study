@@ -95,7 +95,9 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .pager button{min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;padding:8px 14px;background:var(--card);border-radius:12px;font-size:14px;color:var(--tint)}
 .pager button:last-child{text-align:right;align-items:flex-end}
 .pager small{color:var(--mute);font-size:12px}
-#ch-chat{margin-left:8px}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 13px;border-radius:22px;background:var(--tint);color:#fff;font-weight:600;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#fab svg{width:20px;height:20px}
+main{padding-bottom:140px!important}
 .chat-title{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .chatlog{margin-top:6px}
 .src{display:flex;flex-direction:column;gap:4px;margin-top:8px;white-space:normal}
@@ -139,7 +141,7 @@ nav button[aria-current=true]{color:var(--tint)}
     <div id="toc"><p class="empty">正在载入目录…</p></div>
   </div>
   <div id="ch-view" hidden>
-    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ 目录</button><span class="sp"></span><span class="small" id="ch-n"></span><button class="chip" id="ch-chat">和 Claude 聊这一类</button></div>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ 目录</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
     <p class="small" id="ch-path"></p>
     <h2 id="ch-title" class="serif"></h2>
     <div id="entries"></div>
@@ -176,6 +178,7 @@ nav button[aria-current=true]{color:var(--tint)}
 </nav>
 
 <div id="toast" role="status" hidden></div>
+<button id="fab" aria-label="和 Claude 对话"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></svg><span>问 Claude</span></button>
 <template id="spk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></template>
 
 <script>
@@ -353,25 +356,44 @@ function closeSheet() { ctl?.abort(); cctl?.abort(); $("sheet").hidden = true; }
 $("sh-x").addEventListener("click", closeSheet);
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 /* ---------- chat about a category ---------- */
-const TOPIC_PRESETS = ["推荐几篇相关的英文文章", "用这一类的词写一段生活小短文", "这一类里美国人最常用的是哪些", "给我一个和这类相关的生活场景对话"];
 const wantsWeb = q => /文章|article|推荐|链接|新闻|博客|视频|播客|youtube|read|网站|书/i.test(q);
-let chat = { bi: -1, turns: [] }, cctl = null, canSearch = false;
-function topicContext(bi) {
-  const b = V.books[bi];
-  const list = b.w.slice(0, 150).map(i => V.words[i][0] + "（" + String(V.words[i][5]).slice(0, 18) + "）").join("、");
-  return `你是给中文母语成年人讲英语的老师，学习者英语中上水平，能自学，正在像看书一样浏览自己整理的分类词表。
-当前分类：《${b.t}》，共 ${b.w.length} 个词，包括：${list}${b.w.length > 150 ? " 等" : ""}。
-接下来学习者会就这一类提问。用中文回答，英文例子附中文，简洁实用。尽量用上这一类里的词。
+let chat = { key: "", turns: [] }, cctl = null, canSearch = false;
+const BASE = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，能自学，正在用自己整理的分类词汇书学英语。
+用中文回答，英文例子附中文，简洁实用。
 如果推荐文章、视频或播客，只推荐你通过搜索确认真实存在的英文内容，每条写标题、来源、为什么适合、难度，链接写完整的 https 地址。
 不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号。`;
+function chatContext() {
+  if (!views.book.hidden && cur >= 0 && !$("ch-view").hidden) {
+    const b = V.books[cur];
+    const list = b.w.slice(0, 150).map(i => V.words[i][0] + "（" + String(V.words[i][5]).slice(0, 18) + "）").join("、");
+    return { key: "book:" + b.f, title: b.t, label: "这一类",
+      presets: ["推荐几篇相关的英文文章", "用这一类的词写一段生活小短文", "这一类里美国人最常用的是哪些", "给我一个和这类相关的生活场景对话"],
+      ctx: BASE + `\n学习者正在看分类《${b.t}》，共 ${b.w.length} 个词，包括：${list}${b.w.length > 150 ? " 等" : ""}。尽量用上这一类里的词。` };
+  }
+  if (!views.say.hidden) return { key: "say", title: "怎么说", label: "表达",
+    presets: ["推荐一些练地道口语的文章或播客", "中国人最常说错的英文表达有哪些", "帮我练习：你出中文，我来翻译", "日常寒暄怎么说得更自然"],
+    ctx: BASE + "\n学习者正在练习“中文想法怎么用地道英语说”。" + (asks.filter(a => a.kind === "say").slice(0, 10).map(a => "问过：" + a.q + " → " + a.best).join("；")) };
+  if (!views.log.hidden) {
+    const recent = asks.slice(0, 30).map(a => (a.kind === "say" ? "怎么说：" + a.q : a.kind === "topic" ? "《" + (a.title || "") + "》：" + a.q : a.word + "：" + a.q)).join("\n");
+    const hard = [...prog.entries()].filter(([, p]) => !p.k && !(p.s >= 1) && p.l > 0).slice(0, 60).map(([k]) => k).join("、");
+    return { key: "log", title: "我的记录", label: "我的记录",
+      presets: ["总结一下我最近在学什么", "根据我标了不熟的词出一段练习", "推荐适合我现在水平的英文文章", "我接下来该重点学哪些"],
+      ctx: BASE + "\n学习者在看自己的学习记录。最近的提问：\n" + (recent || "（还没有）") + "\n标了不熟的词：" + (hard || "（还没有）") };
+  }
+  const groups = [...new Set(V.books.map(b => b.t.split(" / ")[0]))].join("、");
+  return { key: "toc", title: "整本词汇书", label: "整本书",
+    presets: ["推荐几篇适合我的英文文章", "这本词汇书该按什么顺序看", "哪些类别是日常生活最用得上的", "给我一个今天的学习小计划"],
+    ctx: BASE + `\n学习者在看词汇书目录：共 ${V.words.length} 个词、${V.books.length} 个分类，大类有：${groups}。` };
 }
+let cc = null;
 function openChat() {
-  const bi = cur; if (bi < 0) return;
-  if (chat.bi !== bi) chat = { bi, turns: [] };
+  if (!V) return;
+  cc = chatContext();
+  if (chat.key !== cc.key) chat = { key: cc.key, turns: [] };
   const b = $("sh-body"); b.textContent = "";
-  const h = el("div"); h.append(el("div", "small", "和 Claude 聊这一类")); h.append(el("div", "chat-title", V.books[bi].t)); b.append(h);
+  const h = el("div"); h.append(el("div", "small", "和 Claude 聊" + cc.label)); h.append(el("div", "chat-title", cc.title)); b.append(h);
   const chips = el("div", "row"); chips.style.margin = "10px 0";
-  for (const q of TOPIC_PRESETS) { const c = el("button", "chip", q); c.addEventListener("click", () => sendChat(q, log)); chips.append(c); }
+  for (const q of cc.presets) { const c = el("button", "chip", q); c.addEventListener("click", () => sendChat(q, log)); chips.append(c); }
   b.append(chips);
   const r = el("div", "row");
   const inp = el("input"); inp.id = "cq"; inp.placeholder = "比如：有没有适合我读的文章？"; inp.style.flex = "1 1 200px";
@@ -380,7 +402,7 @@ function openChat() {
   r.append(inp); r.append(go); b.append(r);
   const log = el("div", "chatlog"); b.append(log);
   for (let k = 1; k < chat.turns.length; k += 2) log.prepend(chatBubble(chat.turns[k - 1].q, chat.turns[k].content, chat.turns[k].sources));
-  if (!chat.turns.length) { const old = asks.filter(a => a.kind === "topic" && a.book === V.books[bi].f).slice(0, 5); for (const a of old) log.append(chatBubble(a.q, a.a, a.sources, a.at)); }
+  if (!chat.turns.length) { const old = asks.filter(a => a.kind === "topic" && (a.book === cc.key || "book:" + a.book === cc.key)).slice(0, 5); for (const a of old) log.append(chatBubble(a.q, a.a, a.sources, a.at)); }
   $("sheet").hidden = false;
 }
 function chatBubble(q, a, sources, at) {
@@ -400,18 +422,18 @@ function showSources(box, sources) {
 async function sendChat(q, log) {
   if (!sample) { log.prepend(el("p", "err", "这里暂时连不上 Claude。")); return; }
   cctl?.abort(); cctl = new AbortController();
-  const bi = chat.bi, d = chatBubble(q, ""), t = d.children[1]; t.className = "think";
+  const ctx = cc, d = chatBubble(q, ""), t = d.children[1]; t.className = "think";
   const web = canSearch && wantsWeb(q);
   t.textContent = web ? "Claude 正在联网找…" : "Claude 正在想…"; log.prepend(d);
   const hist = [];
   for (const x of chat.turns.slice(-8)) hist.push(x.role === "user" ? { role: "user", content: x.q } : { role: "assistant", content: x.content });
-  const input = [{ role: "user", content: topicContext(bi) }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
+  const input = [{ role: "user", content: ctx.ctx }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
   try {
     const res = await sample(input, { signal: cctl.signal, cache: false, ...(web ? { webSearch: true } : {}), onText: ({ text }) => { t.className = ""; t.textContent = text; } });
     t.className = ""; t.textContent = res.text; showSources(d.lastChild, res.sources);
     const sources = (res.sources || []).filter(x => /^https:\/\//.test(x?.url || "")).slice(0, 8).map(x => ({ url: String(x.url), title: String(x.title || "") }));
-    if (chat.bi === bi) { chat.turns.push({ role: "user", q }); chat.turns.push({ role: "assistant", content: res.text, sources }); }
-    const rec = { kind: "topic", book: V.books[bi].f, title: V.books[bi].t, q, a: res.text, sources, at: Date.now() };
+    if (chat.key === ctx.key) { chat.turns.push({ role: "user", q }); chat.turns.push({ role: "assistant", content: res.text, sources }); }
+    const rec = { kind: "topic", book: ctx.key, title: ctx.title, q, a: res.text, sources, at: Date.now() };
     asks.unshift(rec);
     if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "这次没能保存。")); }
   } catch (e) {
@@ -419,7 +441,7 @@ async function sendChat(q, log) {
     t.className = "err"; t.textContent = (e.text ? e.text + "\n" : "") + errText(e);
   }
 }
-$("ch-chat").addEventListener("click", openChat);
+$("fab").addEventListener("click", openChat);
 
 function openAsk(i) {
   const b = $("sh-body"); b.textContent = "";

@@ -32665,3 +32665,871 @@ overripe	1	Use the overripe bananas for banana bread.	authored	-	-	-	-
 overripe	2	These peaches are overripe and mushy.	authored	-	-	-	-
 in season	1	Strawberries are in season right now.	authored	-	-	-	-
 in season	2	Buy fruit that's in season, it's cheaper.	authored	-	-	-	-
+cauliflower	1	I roasted some cauliflower with olive oil.	authored	-	-	-	-
+cauliflower	2	Cauliflower rice is a low-carb option.	authored	-	-	-	-
+kale	1	I'll get the kale salad.	authored	-	-	-	-
+kale	2	Kale chips are surprisingly good.	authored	-	-	-	-
+celery	1	Can you chop the celery for the soup?	authored	-	-	-	-
+celery	2	I dip celery sticks in peanut butter.	authored	-	-	-	-
+zucchini	1	We grilled zucchini with the burgers.	authored	-	-	-	-
+zucchini	2	Zucchini bread is a great way to use extra zucchini.	authored	-	-	-	-
+eggplant	1	I ordered the eggplant parmesan.	authored	-	-	-	-
+eggplant	2	Eggplant soaks up a lot of oil.	authored	-	-	-	-
+bell pepper	1	Slice a red bell pepper for the stir-fry.	authored	-	-	-	-
+bell pepper	2	Green bell peppers are a bit bitter.	authored	-	-	-	-
+jalapeno	1	Can I get extra jalapenos on my nachos?	authored	-	-	-	-
+jalapeno	2	Take the seeds out of the jalapeno so it's less spicy.	authored	-	-	-	-
+green beans	1	We always have green beans at Thanksgiving.	authored	-	-	-	-
+green beans	2	Steam the green beans for five minutes.	authored	-	-	-	-
+black beans	1	Do you want black beans or pinto beans in your burrito?	authored	-	-	-	-
+black beans	2	I made a black bean soup.	authored	-	-	-	-
+chickpeas	1	Hummus is made from chickpeas.	authored	-	-	-	-
+chickpeas	2	Add a can of chickpeas to the salad.	authored	-	-	-	-
+lentils	1	Lentil soup is cheap and filling.	authored	-	-	-	-
+lentils	2	Lentils cook faster than other beans.	authored	-	-	-	-
+tofu	1	Can I swap the chicken for tofu?	authored	-	-	-	-
+tofu	2	Press the tofu before you fry it.	authored	-	-	-	-
+asparagus	1	Grilled asparagus is my favorite side.	authored	-	-	-	-
+asparagus	2	Snap off the woody ends of the asparagus.	authored	-	-	-	-
+artichoke	1	We got spinach artichoke dip.	authored	-	-	-	-
+artichoke	2	I've never cooked a whole artichoke.	authored	-	-	-	-
+beet	1	The salad has roasted beets and goat cheese.	authored	-	-	-	-
+beet	2	Beets will stain your hands.	authored	-	-	-	-
+radish	1	Slice a few radishes for the tacos.	authored	-	-	-	-
+radish	2	Radishes are a little spicy.	authored	-	-	-	-
+sweet potato	1	Can I get sweet potato fries instead?	authored	-	-	-	-
+sweet potato	2	I baked a sweet potato for lunch.	authored	-	-	-	-
+yam	1	My mom makes candied yams for the holidays.	authored	-	-	-	-
+yam	2	In the US, yams are often just sweet potatoes.	authored	-	-	-	-
+butternut squash	1	Butternut squash soup is perfect in the fall.	authored	-	-	-	-
+butternut squash	2	Peeling butternut squash takes forever.	authored	-	-	-	-
+leek	1	Potato leek soup is really creamy.	authored	-	-	-	-
+leek	2	Wash the leeks well, they're often sandy.	authored	-	-	-	-
+scallion	1	Top the noodles with chopped scallions.	authored	-	-	-	-
+scallion	2	Scallions and green onions are the same thing.	authored	-	-	-	-
+green onion	1	Sprinkle some green onion on top.	authored	-	-	-	-
+green onion	2	Can you pick up a bunch of green onions?	authored	-	-	-	-
+shallot	1	Mince a shallot for the dressing.	authored	-	-	-	-
+shallot	2	Shallots are milder than onions.	authored	-	-	-	-
+cilantro	1	No cilantro on mine, please.	authored	-	-	-	-
+cilantro	2	Some people think cilantro tastes like soap.	authored	-	-	-	-
+parsley	1	Garnish it with a little parsley.	authored	-	-	-	-
+parsley	2	Chop some fresh parsley for the pasta.	authored	-	-	-	-
+arugula	1	The pizza is topped with arugula.	authored	-	-	-	-
+arugula	2	Arugula has a peppery taste.	authored	-	-	-	-
+brussels sprouts	1	Roasted brussels sprouts are actually tasty.	authored	-	-	-	-
+brussels sprouts	2	I hated brussels sprouts as a kid.	authored	-	-	-	-
+bok choy	1	Stir-fry the bok choy with garlic.	authored	-	-	-	-
+bok choy	2	Baby bok choy cooks really fast.	authored	-	-	-	-
+okra	1	Fried okra is a Southern classic.	authored	-	-	-	-
+okra	2	Okra gets slimy if you overcook it.	authored	-	-	-	-
+turnip	1	We added turnips to the stew.	authored	-	-	-	-
+turnip	2	Turnips taste a bit like radishes.	authored	-	-	-	-
+edamame	1	Let's get an order of edamame to start.	authored	-	-	-	-
+edamame	2	Edamame is a good high-protein snack.	authored	-	-	-	-
+ground beef	1	We need a pound of ground beef for tacos.	authored	-	-	-	-
+ground beef	2	Brown the ground beef first.	authored	-	-	-	-
+chicken wings	1	Let's order chicken wings for the game.	authored	-	-	-	-
+chicken wings	2	Do you want your wings hot or mild?	authored	-	-	-	-
+chicken breast	1	Grilled chicken breast is pretty lean.	authored	-	-	-	-
+chicken breast	2	Don't overcook the chicken breast or it gets dry.	authored	-	-	-	-
+drumstick	1	The kids fought over the drumsticks.	authored	-	-	-	-
+drumstick	2	Bake the drumsticks for 40 minutes.	authored	-	-	-	-
+egg yolk	1	I like my egg yolk runny.	authored	-	-	-	-
+egg yolk	2	Separate the egg yolks from the whites.	authored	-	-	-	-
+egg white	1	Can I get an egg white omelet?	authored	-	-	-	-
+egg white	2	Whip the egg whites until stiff.	authored	-	-	-	-
+fish	1	I'll have the fish of the day.	authored	-	-	-	-
+fish	2	We're having fish for dinner tonight.	authored	-	-	-	-
+scallop	1	The seared scallops are amazing here.	authored	-	-	-	-
+scallop	2	Scallops cook in just two minutes.	authored	-	-	-	-
+tilapia	1	Tilapia is a cheap, mild fish.	authored	-	-	-	-
+tilapia	2	We baked tilapia with lemon.	authored	-	-	-	-
+deli meat	1	Pick up some deli meat for sandwiches.	authored	-	-	-	-
+deli meat	2	Turkey is my go-to deli meat.	authored	-	-	-	-
+salami	1	The charcuterie board had salami and cheese.	authored	-	-	-	-
+salami	2	I put salami on my sandwich.	authored	-	-	-	-
+pepperoni	1	Let's get a large pepperoni pizza.	authored	-	-	-	-
+pepperoni	2	Pepperoni is the most popular pizza topping.	authored	-	-	-	-
+hot dog	1	We grabbed hot dogs at the ballgame.	authored	-	-	-	-
+hot dog	2	Do you want ketchup or mustard on your hot dog?	authored	-	-	-	-
+meatball	1	Spaghetti and meatballs is a classic.	authored	-	-	-	-
+meatball	2	I'll have the meatball sub.	authored	-	-	-	-
+jerky	1	Beef jerky is a good road trip snack.	authored	-	-	-	-
+jerky	2	This jerky is a little too salty.	authored	-	-	-	-
+veal	1	Veal parmesan is on the menu tonight.	authored	-	-	-	-
+veal	2	Veal is more tender than beef.	authored	-	-	-	-
+venison	1	My uncle hunts, so we eat a lot of venison.	authored	-	-	-	-
+venison	2	Venison is very lean.	authored	-	-	-	-
+rare	1	I'd like my steak medium rare.	authored	-	-	-	-
+rare	2	Rare steak is still red in the middle.	authored	-	-	-	-
+well-done	1	I'll have it well-done, please.	authored	-	-	-	-
+well-done	2	Chefs hate cooking steak well-done.	authored	-	-	-	-
+marinated	1	The chicken is marinated in yogurt and spices.	authored	-	-	-	-
+marinated	2	Marinated meat is much more flavorful.	authored	-	-	-	-
+rice	1	Do you want white rice or fried rice?	authored	-	-	-	-
+rice	2	I made a big pot of rice.	authored	-	-	-	-
+brown rice	1	Can I substitute brown rice?	authored	-	-	-	-
+brown rice	2	Brown rice takes longer to cook.	authored	-	-	-	-
+oats	1	I make overnight oats for breakfast.	authored	-	-	-	-
+oats	2	Rolled oats are good in cookies.	authored	-	-	-	-
+oatmeal	1	I have oatmeal every morning.	authored	-	-	-	-
+oatmeal	2	Oatmeal raisin cookies are underrated.	authored	-	-	-	-
+granola	1	I eat yogurt with granola.	authored	-	-	-	-
+granola	2	This granola is too sweet.	authored	-	-	-	-
+quinoa	1	The bowl comes with quinoa and veggies.	authored	-	-	-	-
+quinoa	2	Rinse the quinoa before cooking it.	authored	-	-	-	-
+tortilla	1	Do you want corn or flour tortillas?	authored	-	-	-	-
+tortilla	2	Warm the tortillas in a pan.	authored	-	-	-	-
+cashew	1	Cashew chicken is my usual order.	authored	-	-	-	-
+cashew	2	I'm snacking on cashews.	authored	-	-	-	-
+pecan	1	Pecan pie is a Thanksgiving tradition.	authored	-	-	-	-
+pecan	2	Toast the pecans before adding them.	authored	-	-	-	-
+pistachio	1	Pistachio ice cream is my favorite.	authored	-	-	-	-
+pistachio	2	Cracking pistachios takes forever.	authored	-	-	-	-
+hazelnut	1	Can I get a hazelnut latte?	authored	-	-	-	-
+hazelnut	2	Hazelnut and chocolate go well together.	authored	-	-	-	-
+peanut butter	1	I'll make a peanut butter and jelly sandwich.	authored	-	-	-	-
+peanut butter	2	Do you like crunchy or creamy peanut butter?	authored	-	-	-	-
+sunflower seeds	1	Baseball players chew sunflower seeds.	authored	-	-	-	-
+sunflower seeds	2	I sprinkle sunflower seeds on my salad.	authored	-	-	-	-
+chia seeds	1	Add chia seeds to your smoothie.	authored	-	-	-	-
+chia seeds	2	Chia seeds get gooey in water.	authored	-	-	-	-
+whole grain	1	Whole grain bread keeps you full longer.	authored	-	-	-	-
+whole grain	2	Look for whole grain on the label.	authored	-	-	-	-
+breadcrumbs	1	Coat the chicken in breadcrumbs.	authored	-	-	-	-
+breadcrumbs	2	Panko breadcrumbs are extra crispy.	authored	-	-	-	-
+cornmeal	1	Cornbread is made with cornmeal.	authored	-	-	-	-
+cornmeal	2	Dust the pan with cornmeal.	authored	-	-	-	-
+sugar	1	Do you take sugar in your coffee?	authored	-	-	-	-
+sugar	2	This recipe has way too much sugar.	authored	-	-	-	-
+ketchup	1	Can I get some ketchup for my fries?	authored	-	-	-	-
+ketchup	2	Kids put ketchup on everything.	authored	-	-	-	-
+mayonnaise	1	Hold the mayonnaise, please.	authored	-	-	-	-
+mayonnaise	2	Mix the tuna with mayonnaise.	authored	-	-	-	-
+soy sauce	1	Can I get extra soy sauce?	authored	-	-	-	-
+soy sauce	2	Use low-sodium soy sauce if you can.	authored	-	-	-	-
+hot sauce	1	Pass the hot sauce, please.	authored	-	-	-	-
+hot sauce	2	I put hot sauce on my eggs.	authored	-	-	-	-
+salad dressing	1	What kind of salad dressing do you have?	authored	-	-	-	-
+salad dressing	2	I'll have the dressing on the side.	authored	-	-	-	-
+barbecue sauce	1	Brush the ribs with barbecue sauce.	authored	-	-	-	-
+barbecue sauce	2	This barbecue sauce is smoky and sweet.	authored	-	-	-	-
+guacamole	1	Guac is extra, is that OK?	authored	-	-	-	-
+guacamole	2	We made guacamole for the party.	authored	-	-	-	-
+hummus	1	I dip carrots in hummus.	authored	-	-	-	-
+hummus	2	This hummus has roasted red pepper in it.	authored	-	-	-	-
+maple syrup	1	Pour maple syrup on the pancakes.	authored	-	-	-	-
+maple syrup	2	Real maple syrup is expensive.	authored	-	-	-	-
+gravy	1	Do you want gravy on your mashed potatoes?	authored	-	-	-	-
+gravy	2	Biscuits and gravy is a Southern breakfast.	authored	-	-	-	-
+pesto	1	I'll have the pesto pasta.	authored	-	-	-	-
+pesto	2	Pesto is made with basil and pine nuts.	authored	-	-	-	-
+teriyaki	1	I'll get the chicken teriyaki bowl.	authored	-	-	-	-
+teriyaki	2	Teriyaki sauce is sweet and salty.	authored	-	-	-	-
+relish	1	Do you want relish on your hot dog?	authored	-	-	-	-
+relish	2	Sweet relish is made from pickles.	authored	-	-	-	-
+paprika	1	Sprinkle paprika on the deviled eggs.	authored	-	-	-	-
+paprika	2	Smoked paprika adds a lot of flavor.	authored	-	-	-	-
+cumin	1	Chili needs a lot of cumin.	authored	-	-	-	-
+cumin	2	Toast the cumin seeds first.	authored	-	-	-	-
+oregano	1	Add some oregano to the pizza sauce.	authored	-	-	-	-
+oregano	2	Dried oregano is stronger than fresh.	authored	-	-	-	-
+chili powder	1	Add a tablespoon of chili powder.	authored	-	-	-	-
+chili powder	2	This chili powder is pretty mild.	authored	-	-	-	-
+seasoning	1	Taste it and adjust the seasoning.	authored	-	-	-	-
+seasoning	2	This taco seasoning is too salty.	authored	-	-	-	-
+olive oil	1	Drizzle some olive oil on the bread.	authored	-	-	-	-
+olive oil	2	Use extra virgin olive oil for salads.	authored	-	-	-	-
+vegetable oil	1	Fry it in vegetable oil.	authored	-	-	-	-
+vegetable oil	2	We're out of vegetable oil.	authored	-	-	-	-
+canola oil	1	Canola oil is good for high heat.	authored	-	-	-	-
+canola oil	2	The recipe calls for canola oil.	authored	-	-	-	-
+coconut oil	1	I cook eggs in coconut oil.	authored	-	-	-	-
+coconut oil	2	Coconut oil is solid at room temperature.	authored	-	-	-	-
+cooking spray	1	Grease the pan with cooking spray.	authored	-	-	-	-
+cooking spray	2	Cooking spray keeps the muffins from sticking.	authored	-	-	-	-
+baking soda	1	Add a teaspoon of baking soda.	authored	-	-	-	-
+baking soda	2	Baking soda is great for cleaning too.	authored	-	-	-	-
+baking powder	1	Baking powder makes the pancakes fluffy.	authored	-	-	-	-
+baking powder	2	Don't confuse baking powder with baking soda.	authored	-	-	-	-
+cornstarch	1	Thicken the sauce with cornstarch.	authored	-	-	-	-
+cornstarch	2	Mix the cornstarch with cold water first.	authored	-	-	-	-
+vanilla extract	1	Add a teaspoon of vanilla extract.	authored	-	-	-	-
+vanilla extract	2	Real vanilla extract smells amazing.	authored	-	-	-	-
+food coloring	1	We used blue food coloring for the frosting.	authored	-	-	-	-
+food coloring	2	A few drops of food coloring is enough.	authored	-	-	-	-
+preservative	1	This bread has no preservatives.	authored	-	-	-	-
+preservative	2	Preservatives help food last longer.	authored	-	-	-	-
+artificial sweetener	1	Diet soda uses artificial sweeteners.	authored	-	-	-	-
+artificial sweetener	2	I don't like the taste of artificial sweetener.	authored	-	-	-	-
+bread	1	Can you pick up a loaf of bread?	authored	-	-	-	-
+bread	2	This bread is still warm.	authored	-	-	-	-
+loaf	1	She baked a loaf of banana bread.	authored	-	-	-	-
+loaf	2	I'll take a loaf of sourdough.	authored	-	-	-	-
+bagel	1	I'll have an everything bagel, toasted.	authored	-	-	-	-
+bagel	2	New York bagels are the best.	authored	-	-	-	-
+croissant	1	Can I get a chocolate croissant?	authored	-	-	-	-
+croissant	2	This croissant is so flaky.	authored	-	-	-	-
+muffin	1	I grabbed a blueberry muffin with my coffee.	authored	-	-	-	-
+muffin	2	These muffins are still warm.	authored	-	-	-	-
+bun	1	Toast the buns for the burgers.	authored	-	-	-	-
+bun	2	I'll take my burger without the bun.	authored	-	-	-	-
+baguette	1	She came home with a fresh baguette.	authored	-	-	-	-
+baguette	2	Slice the baguette for the dip.	authored	-	-	-	-
+sourdough	1	I'll have it on sourdough.	authored	-	-	-	-
+sourdough	2	Lots of people learned to bake sourdough during the pandemic.	authored	-	-	-	-
+pita	1	Dip the pita in hummus.	authored	-	-	-	-
+pita	2	I'll get the falafel in a pita.	authored	-	-	-	-
+burger	1	Let's grab burgers for lunch.	authored	-	-	-	-
+burger	2	How do you want your burger cooked?	authored	-	-	-	-
+cheeseburger	1	I'll have a cheeseburger and fries.	authored	-	-	-	-
+cheeseburger	2	A double cheeseburger, please.	authored	-	-	-	-
+grilled cheese	1	Grilled cheese and tomato soup is perfect on a rainy day.	authored	-	-	-	-
+grilled cheese	2	I make my kids grilled cheese.	authored	-	-	-	-
+panini	1	I'll have the turkey panini.	authored	-	-	-	-
+panini	2	They press the panini on a grill.	authored	-	-	-	-
+pizza	1	Let's order pizza tonight.	authored	-	-	-	-
+pizza	2	Do you want a slice of pizza?	authored	-	-	-	-
+lasagna	1	My mom makes lasagna every Sunday.	authored	-	-	-	-
+lasagna	2	There's leftover lasagna in the fridge.	authored	-	-	-	-
+macaroni	1	Macaroni salad is a picnic classic.	authored	-	-	-	-
+macaroni	2	Boil the macaroni for eight minutes.	authored	-	-	-	-
+mac and cheese	1	Kids love mac and cheese.	authored	-	-	-	-
+mac and cheese	2	The mac and cheese here is baked.	authored	-	-	-	-
+ramen	1	Let's get ramen tonight.	authored	-	-	-	-
+ramen	2	I lived on instant ramen in college.	authored	-	-	-	-
+dumpling	1	We made dumplings for Lunar New Year.	authored	-	-	-	-
+dumpling	2	Do you want them steamed or pan-fried dumplings?	authored	-	-	-	-
+burrito	1	I'll have a chicken burrito.	authored	-	-	-	-
+burrito	2	This burrito is huge.	authored	-	-	-	-
+quesadilla	1	I'll get a cheese quesadilla for my son.	authored	-	-	-	-
+quesadilla	2	Quesadillas are quick to make.	authored	-	-	-	-
+cupcake	1	She brought cupcakes for the class.	authored	-	-	-	-
+cupcake	2	These cupcakes have cream cheese frosting.	authored	-	-	-	-
+brownie	1	I like brownies a little gooey.	authored	-	-	-	-
+brownie	2	Can I get a brownie with ice cream?	authored	-	-	-	-
+cheesecake	1	The New York cheesecake is really rich.	authored	-	-	-	-
+cheesecake	2	Let's split a slice of cheesecake.	authored	-	-	-	-
+donut	1	I brought donuts for the office.	authored	-	-	-	-
+donut	2	Glazed donuts are the classic.	authored	-	-	-	-
+pancake	1	We have pancakes on Saturday mornings.	authored	-	-	-	-
+pancake	2	Can I get a short stack of pancakes?	authored	-	-	-	-
+waffle	1	I'll have the chicken and waffles.	authored	-	-	-	-
+waffle	2	The hotel has a waffle maker at breakfast.	authored	-	-	-	-
+candy	1	Kids get a lot of candy on Halloween.	authored	-	-	-	-
+candy	2	Don't eat too much candy.	authored	-	-	-	-
+chewing gum	1	Do you have any chewing gum?	authored	-	-	-	-
+chewing gum	2	No chewing gum in class.	authored	-	-	-	-
+lollipop	1	The doctor gave my son a lollipop.	authored	-	-	-	-
+lollipop	2	She was licking a lollipop.	authored	-	-	-	-
+chips	1	Do you want chips with your sandwich?	authored	-	-	-	-
+chips	2	We need chips and salsa for the party.	authored	-	-	-	-
+pretzel	1	I got a soft pretzel at the mall.	authored	-	-	-	-
+pretzel	2	Pretzels are a salty snack.	authored	-	-	-	-
+granola bar	1	I keep a granola bar in my bag.	authored	-	-	-	-
+granola bar	2	Granola bars are good for hiking.	authored	-	-	-	-
+cinnamon roll	1	The cinnamon rolls just came out of the oven.	authored	-	-	-	-
+cinnamon roll	2	I'll get a cinnamon roll and a coffee.	authored	-	-	-	-
+frosting	1	The kids licked the frosting off the cake.	authored	-	-	-	-
+frosting	2	This chocolate frosting is homemade.	authored	-	-	-	-
+sprinkles	1	Can I get sprinkles on top?	authored	-	-	-	-
+sprinkles	2	The cupcakes have rainbow sprinkles.	authored	-	-	-	-
+marshmallow	1	We roasted marshmallows over the fire.	authored	-	-	-	-
+marshmallow	2	Hot chocolate is better with marshmallows.	authored	-	-	-	-
+trail mix	1	Pack some trail mix for the hike.	authored	-	-	-	-
+trail mix	2	I pick the M&Ms out of the trail mix.	authored	-	-	-	-
+lunch	1	Do you want to grab lunch?	authored	-	-	-	-
+lunch	2	I'm on my lunch break.	authored	-	-	-	-
+entree	1	All entrees come with a side salad.	authored	-	-	-	-
+entree	2	I'll have the fish for my entree.	authored	-	-	-	-
+main course	1	What are you having for the main course?	authored	-	-	-	-
+main course	2	The main course was roast chicken.	authored	-	-	-	-
+side dish	1	Mashed potatoes are my favorite side dish.	authored	-	-	-	-
+side dish	2	Everyone brought a side dish to the potluck.	authored	-	-	-	-
+stir-fry	1	We had a veggie stir-fry for dinner.	authored	-	-	-	-
+stir-fry	2	Stir-fry the beef on high heat.	authored	-	-	-	-
+fried rice	1	I'll get the shrimp fried rice.	authored	-	-	-	-
+fried rice	2	Day-old rice is best for fried rice.	authored	-	-	-	-
+omelet	1	I'll have a ham and cheese omelet.	authored	-	-	-	-
+omelet	2	She makes a great omelet.	authored	-	-	-	-
+scrambled eggs	1	I'd like scrambled eggs and toast.	authored	-	-	-	-
+scrambled eggs	2	How do you want your eggs? Scrambled.	authored	-	-	-	-
+fried chicken	1	Let's get fried chicken for the picnic.	authored	-	-	-	-
+fried chicken	2	Southern fried chicken is crispy and juicy.	authored	-	-	-	-
+waiter	1	Let me ask the waiter for the check.	authored	-	-	-	-
+waiter	2	Our waiter was really friendly.	authored	-	-	-	-
+waitress	1	The waitress brought us more water.	authored	-	-	-	-
+waitress	2	She worked as a waitress in college.	authored	-	-	-	-
+server	1	Your server will be right with you.	authored	-	-	-	-
+server	2	Our server recommended the salmon.	authored	-	-	-	-
+check	1	Can we get the check, please?	authored	-	-	-	-
+check	2	I'll take care of the check.	authored	-	-	-	-
+tip	1	How much should we tip?	authored	-	-	-	-
+tip	2	The tip is already included.	authored	-	-	-	-
+table for two	1	Hi, a table for two, please.	authored	-	-	-	-
+table for two	2	Do you have a table for two by the window?	authored	-	-	-	-
+to go	1	For here or to go?	authored	-	-	-	-
+to go	2	Can I get this to go?	authored	-	-	-	-
+for here	1	I'll have it for here.	authored	-	-	-	-
+for here	2	For here or to go?	authored	-	-	-	-
+delivery	1	Let's just get delivery tonight.	authored	-	-	-	-
+delivery	2	Delivery takes about 40 minutes.	authored	-	-	-	-
+napkin	1	Can we get some more napkins?	authored	-	-	-	-
+napkin	2	Put the napkin on your lap.	authored	-	-	-	-
+doggy bag	1	Can I get a doggy bag for this?	authored	-	-	-	-
+doggy bag	2	I took the rest home in a doggy bag.	authored	-	-	-	-
+drive-thru	1	Let's just go through the drive-thru.	authored	-	-	-	-
+drive-thru	2	The drive-thru line is so long.	authored	-	-	-	-
+fry	1	Fry the onions until they're golden.	authored	-	-	-	-
+fry	2	I'll fry some eggs.	authored	-	-	-	-
+grate	1	Grate some cheese over the pasta.	authored	-	-	-	-
+grate	2	Grate the carrots for the salad.	authored	-	-	-	-
+marinate	1	Marinate the chicken overnight.	authored	-	-	-	-
+marinate	2	Let it marinate for at least an hour.	authored	-	-	-	-
+simmer	1	Let the sauce simmer for 20 minutes.	authored	-	-	-	-
+simmer	2	Bring it to a boil, then simmer.	authored	-	-	-	-
+saute	1	Saute the garlic in butter.	authored	-	-	-	-
+saute	2	Saute the spinach until it wilts.	authored	-	-	-	-
+preheat	1	Preheat the oven to 350 degrees.	authored	-	-	-	-
+preheat	2	Don't forget to preheat the pan.	authored	-	-	-	-
+defrost	1	Defrost the chicken in the fridge.	authored	-	-	-	-
+defrost	2	I forgot to defrost the meat.	authored	-	-	-	-
+recipe	1	Can you send me the recipe?	authored	-	-	-	-
+recipe	2	This is my grandma's recipe.	authored	-	-	-	-
+coffee	1	Let's grab a coffee.	authored	-	-	-	-
+coffee	2	I can't function without coffee.	authored	-	-	-	-
+latte	1	Can I get an oat milk latte?	authored	-	-	-	-
+latte	2	A large vanilla latte, please.	authored	-	-	-	-
+cappuccino	1	I'll have a cappuccino.	authored	-	-	-	-
+cappuccino	2	A cappuccino has more foam than a latte.	authored	-	-	-	-
+americano	1	An iced americano, please.	authored	-	-	-	-
+americano	2	An americano is espresso with hot water.	authored	-	-	-	-
+mocha	1	I'll get a white chocolate mocha.	authored	-	-	-	-
+mocha	2	A mocha is like a latte with chocolate.	authored	-	-	-	-
+decaf	1	Do you have decaf?	authored	-	-	-	-
+decaf	2	I switch to decaf after 3 p.m.	authored	-	-	-	-
+iced coffee	1	I drink iced coffee even in winter.	authored	-	-	-	-
+iced coffee	2	A large iced coffee with milk, please.	authored	-	-	-	-
+cold brew	1	Cold brew is smoother than iced coffee.	authored	-	-	-	-
+cold brew	2	I'll take a cold brew with a splash of cream.	authored	-	-	-	-
+green tea	1	I drink green tea in the afternoon.	authored	-	-	-	-
+green tea	2	Green tea has less caffeine than coffee.	authored	-	-	-	-
+black tea	1	Earl Grey is a type of black tea.	authored	-	-	-	-
+black tea	2	I like black tea with milk.	authored	-	-	-	-
+herbal tea	1	I have herbal tea before bed.	authored	-	-	-	-
+herbal tea	2	Chamomile is a popular herbal tea.	authored	-	-	-	-
+iced tea	1	Sweet iced tea is huge in the South.	authored	-	-	-	-
+iced tea	2	Can I get an unsweetened iced tea?	authored	-	-	-	-
+chai	1	I'll have a chai latte.	authored	-	-	-	-
+chai	2	Chai has cinnamon and cardamom in it.	authored	-	-	-	-
+matcha	1	Can I get an iced matcha latte?	authored	-	-	-	-
+matcha	2	Matcha is powdered green tea.	authored	-	-	-	-
+milk tea	1	Let's get milk tea after lunch.	authored	-	-	-	-
+milk tea	2	I like my milk tea less sweet.	authored	-	-	-	-
+boba	1	Do you want to get boba?	authored	-	-	-	-
+boba	2	Can I get extra boba?	authored	-	-	-	-
+creamer	1	Is there any creamer for the coffee?	authored	-	-	-	-
+creamer	2	I use oat milk creamer.	authored	-	-	-	-
+water	1	Can I just get a glass of water?	authored	-	-	-	-
+water	2	Drink more water.	authored	-	-	-	-
+orange juice	1	I'll have a small orange juice.	authored	-	-	-	-
+orange juice	2	Do you want pulp in your orange juice?	authored	-	-	-	-
+apple juice	1	The kids want apple juice.	authored	-	-	-	-
+apple juice	2	Apple juice boxes are in the fridge.	authored	-	-	-	-
+lemonade	1	The kids set up a lemonade stand.	authored	-	-	-	-
+lemonade	2	I'll have a strawberry lemonade.	authored	-	-	-	-
+sparkling water	1	Still or sparkling water?	authored	-	-	-	-
+sparkling water	2	I drink sparkling water instead of soda.	authored	-	-	-	-
+smoothie	1	I had a banana smoothie for breakfast.	authored	-	-	-	-
+smoothie	2	Can you add protein to the smoothie?	authored	-	-	-	-
+milkshake	1	I'll have a chocolate milkshake.	authored	-	-	-	-
+milkshake	2	Burgers and milkshakes are the classic combo.	authored	-	-	-	-
+hot chocolate	1	Let's get hot chocolate after skating.	authored	-	-	-	-
+hot chocolate	2	I make hot chocolate with marshmallows.	authored	-	-	-	-
+energy drink	1	Too many energy drinks aren't good for you.	authored	-	-	-	-
+energy drink	2	He drinks energy drinks before the gym.	authored	-	-	-	-
+sports drink	1	Grab a sports drink after the game.	authored	-	-	-	-
+sports drink	2	Sports drinks replace electrolytes.	authored	-	-	-	-
+bottled water	1	Buy some bottled water for the trip.	authored	-	-	-	-
+bottled water	2	Is bottled water better than tap?	authored	-	-	-	-
+tap water	1	Is the tap water safe to drink here?	authored	-	-	-	-
+tap water	2	Tap water is fine, thanks.	authored	-	-	-	-
+margarita	1	I'll have a margarita on the rocks.	authored	-	-	-	-
+margarita	2	Do you want salt on the rim of your margarita?	authored	-	-	-	-
+mojito	1	A mojito is perfect for summer.	authored	-	-	-	-
+mojito	2	Mojitos have rum, mint, and lime.	authored	-	-	-	-
+mimosa	1	Bottomless mimosas at brunch!	authored	-	-	-	-
+mimosa	2	I'll have a mimosa.	authored	-	-	-	-
+sangria	1	Let's get a pitcher of sangria.	authored	-	-	-	-
+sangria	2	Sangria has fruit soaked in wine.	authored	-	-	-	-
+on the rocks	1	Whiskey on the rocks, please.	authored	-	-	-	-
+on the rocks	2	I'll have it on the rocks.	authored	-	-	-	-
+bartender	1	Ask the bartender what he recommends.	authored	-	-	-	-
+bartender	2	She works as a bartender on weekends.	authored	-	-	-	-
+garnish	1	Add a lime wedge as a garnish.	authored	-	-	-	-
+garnish	2	The garnish is just for looks.	authored	-	-	-	-
+bourbon	1	Kentucky is famous for bourbon.	authored	-	-	-	-
+bourbon	2	I'll have a bourbon, neat.	authored	-	-	-	-
+tequila	1	Let's do a round of tequila shots.	authored	-	-	-	-
+tequila	2	Margaritas are made with tequila.	authored	-	-	-	-
+red wine	1	Red wine goes well with steak.	authored	-	-	-	-
+red wine	2	Can I get a glass of red wine?	authored	-	-	-	-
+white wine	1	I'll have a glass of white wine.	authored	-	-	-	-
+white wine	2	White wine is served chilled.	authored	-	-	-	-
+prosecco	1	Let's open a bottle of prosecco.	authored	-	-	-	-
+prosecco	2	Prosecco is cheaper than champagne.	authored	-	-	-	-
+lager	1	I'll have a light lager.	authored	-	-	-	-
+lager	2	Most American beers are lagers.	authored	-	-	-	-
+draft beer	1	What do you have on draft?	authored	-	-	-	-
+draft beer	2	Draft beer tastes fresher.	authored	-	-	-	-
+craft beer	1	This bar has a lot of craft beers.	authored	-	-	-	-
+craft beer	2	Craft beer is big in Portland.	authored	-	-	-	-
+sweet	1	This cake is too sweet for me.	authored	-	-	-	-
+sweet	2	That's so sweet of you.	authored	-	-	-	-
+crispy	1	I like my bacon crispy.	authored	-	-	-	-
+crispy	2	The fries are nice and crispy.	authored	-	-	-	-
+crunchy	1	Crunchy or creamy peanut butter?	authored	-	-	-	-
+crunchy	2	This salad is fresh and crunchy.	authored	-	-	-	-
+chewy	1	I like my cookies soft and chewy.	authored	-	-	-	-
+chewy	2	The steak was a bit chewy.	authored	-	-	-	-
+greasy	1	The pizza was too greasy.	authored	-	-	-	-
+greasy	2	I'm craving greasy food.	authored	-	-	-	-
+fresh	1	Is the fish fresh?	authored	-	-	-	-
+fresh	2	Fresh bread smells amazing.	authored	-	-	-	-
+stale	1	The chips are stale.	authored	-	-	-	-
+stale	2	Stale bread is good for croutons.	authored	-	-	-	-
+protein	1	I try to eat more protein.	authored	-	-	-	-
+protein	2	Add a protein to any salad for three dollars.	authored	-	-	-	-
+gluten-free	1	Do you have any gluten-free options?	authored	-	-	-	-
+gluten-free	2	She's gluten-free for health reasons.	authored	-	-	-	-
+keto	1	He's on keto, so no bread.	authored	-	-	-	-
+keto	2	Is this keto-friendly?	authored	-	-	-	-
+organic	1	Organic produce costs more.	authored	-	-	-	-
+organic	2	I try to buy organic eggs.	authored	-	-	-	-
+healthy	1	I'm trying to eat healthy.	authored	-	-	-	-
+healthy	2	Is this a healthy snack?	authored	-	-	-	-
+junk food	1	I need to cut back on junk food.	authored	-	-	-	-
+junk food	2	Road trips are all about junk food.	authored	-	-	-	-
+frying pan	1	Heat the frying pan first.	authored	-	-	-	-
+frying pan	2	Use the nonstick frying pan for eggs.	authored	-	-	-	-
+chopsticks	1	Can I get a pair of chopsticks?	authored	-	-	-	-
+chopsticks	2	I'm not good with chopsticks.	authored	-	-	-	-
+plate	1	Put the plates in the dishwasher.	authored	-	-	-	-
+plate	2	I'll get a plate of nachos.	authored	-	-	-	-
+cutting board	1	Use a separate cutting board for raw meat.	authored	-	-	-	-
+cutting board	2	Wash the cutting board with hot water.	authored	-	-	-	-
+strainer	1	Drain the pasta in the strainer.	authored	-	-	-	-
+strainer	2	Pour the tea through a strainer.	authored	-	-	-	-
+coffee maker	1	Can you turn on the coffee maker?	authored	-	-	-	-
+coffee maker	2	Our coffee maker has a timer.	authored	-	-	-	-
+can opener	1	Where's the can opener?	authored	-	-	-	-
+can opener	2	I need a can opener for the beans.	authored	-	-	-	-
+peeler	1	Use the peeler for the carrots.	authored	-	-	-	-
+peeler	2	This peeler is really sharp.	authored	-	-	-	-
+measuring cup	1	Fill the measuring cup to one cup.	authored	-	-	-	-
+measuring cup	2	We need a measuring cup for baking.	authored	-	-	-	-
+tongs	1	Flip the steak with tongs.	authored	-	-	-	-
+tongs	2	Hand me the tongs, please.	authored	-	-	-	-
+baking sheet	1	Line the baking sheet with foil.	authored	-	-	-	-
+baking sheet	2	Spread the vegetables on a baking sheet.	authored	-	-	-	-
+plastic wrap	1	Cover the bowl with plastic wrap.	authored	-	-	-	-
+plastic wrap	2	Plastic wrap always sticks to itself.	authored	-	-	-	-
+vacuum	1	I need to vacuum the living room.	authored	-	-	-	-
+vacuum	2	The vacuum is in the closet.	authored	-	-	-	-
+broom	1	Grab the broom and sweep the kitchen.	authored	-	-	-	-
+broom	2	The broom is behind the door.	authored	-	-	-	-
+dustpan	1	Sweep it into the dustpan.	authored	-	-	-	-
+dustpan	2	Where's the dustpan?	authored	-	-	-	-
+dust	1	There's dust everywhere.	authored	-	-	-	-
+dust	2	I need to dust the shelves.	authored	-	-	-	-
+detergent	1	We're out of laundry detergent.	authored	-	-	-	-
+detergent	2	Use less detergent for small loads.	authored	-	-	-	-
+dish soap	1	Add a little dish soap to the sponge.	authored	-	-	-	-
+dish soap	2	This dish soap smells like lemon.	authored	-	-	-	-
+trash can	1	Throw it in the trash can.	authored	-	-	-	-
+trash can	2	The trash can is full.	authored	-	-	-	-
+do the dishes	1	I'll do the dishes tonight.	authored	-	-	-	-
+do the dishes	2	Whose turn is it to do the dishes?	authored	-	-	-	-
+chores	1	The kids have to do their chores first.	authored	-	-	-	-
+chores	2	I spent Saturday doing chores.	authored	-	-	-	-
+tidy up	1	Let's tidy up before the guests come.	authored	-	-	-	-
+tidy up	2	Tidy up your room, please.	authored	-	-	-	-
+phone	1	I left my phone at home.	authored	-	-	-	-
+phone	2	My phone is about to die.	authored	-	-	-	-
+water bottle	1	Don't forget your water bottle.	authored	-	-	-	-
+water bottle	2	I refill my water bottle at work.	authored	-	-	-	-
+id	1	Can I see your ID, please?	authored	-	-	-	-
+id	2	I forgot my ID at home.	authored	-	-	-	-
+earbuds	1	I lost one of my earbuds.	authored	-	-	-	-
+earbuds	2	She always has her earbuds in.	authored	-	-	-	-
+lip balm	1	I always carry lip balm in winter.	authored	-	-	-	-
+lip balm	2	Do you have any lip balm?	authored	-	-	-	-
+light bulb	1	The light bulb in the bathroom burned out.	authored	-	-	-	-
+light bulb	2	Switch to LED light bulbs.	authored	-	-	-	-
+vacuum cleaner	1	Our vacuum cleaner is so loud.	authored	-	-	-	-
+vacuum cleaner	2	I bought a cordless vacuum cleaner.	authored	-	-	-	-
+extension cord	1	We need an extension cord to reach the outlet.	authored	-	-	-	-
+extension cord	2	Don't overload the extension cord.	authored	-	-	-	-
+battery	1	My battery is at five percent.	authored	-	-	-	-
+battery	2	The remote needs new batteries.	authored	-	-	-	-
+thermostat	1	Can you turn the thermostat down?	authored	-	-	-	-
+thermostat	2	We keep the thermostat at 68.	authored	-	-	-	-
+smoke detector	1	The smoke detector is beeping.	authored	-	-	-	-
+smoke detector	2	Test the smoke detector every month.	authored	-	-	-	-
+sheets	1	I need to wash the sheets.	authored	-	-	-	-
+sheets	2	We got new flannel sheets.	authored	-	-	-	-
+duvet	1	I'm changing the duvet cover.	authored	-	-	-	-
+duvet	2	This duvet is really warm.	authored	-	-	-	-
+pillowcase	1	Change your pillowcase every week.	authored	-	-	-	-
+pillowcase	2	The pillowcases match the sheets.	authored	-	-	-	-
+bath mat	1	Step on the bath mat when you get out.	authored	-	-	-	-
+bath mat	2	The bath mat needs washing.	authored	-	-	-	-
+eraser	1	Can I borrow your eraser?	authored	-	-	-	-
+eraser	2	The eraser on my pencil is worn down.	authored	-	-	-	-
+notebook	1	I write everything in a notebook.	authored	-	-	-	-
+notebook	2	Buy a notebook for each class.	authored	-	-	-	-
+paper	1	The printer is out of paper.	authored	-	-	-	-
+paper	2	I have a paper due Friday.	authored	-	-	-	-
+stapler	1	Can I use your stapler?	authored	-	-	-	-
+stapler	2	The stapler is out of staples.	authored	-	-	-	-
+highlighter	1	I used a yellow highlighter.	authored	-	-	-	-
+highlighter	2	This highlighter is running dry.	authored	-	-	-	-
+sticky note	1	I left a sticky note on your desk.	authored	-	-	-	-
+sticky note	2	Her monitor is covered in sticky notes.	authored	-	-	-	-
+bedroom	1	It's a two-bedroom apartment.	authored	-	-	-	-
+bedroom	2	My bedroom gets a lot of light.	authored	-	-	-	-
+living room	1	Let's watch a movie in the living room.	authored	-	-	-	-
+living room	2	The living room is pretty small.	authored	-	-	-	-
+dining room	1	We only use the dining room for holidays.	authored	-	-	-	-
+dining room	2	The dining room table seats eight.	authored	-	-	-	-
+laundry room	1	The washer is in the laundry room.	authored	-	-	-	-
+laundry room	2	The building has a shared laundry room.	authored	-	-	-	-
+front yard	1	The kids are playing in the front yard.	authored	-	-	-	-
+front yard	2	We planted flowers in the front yard.	authored	-	-	-	-
+shirt	1	I spilled coffee on my shirt.	authored	-	-	-	-
+shirt	2	That's a nice shirt.	authored	-	-	-	-
+t-shirt	1	I'll just wear jeans and a T-shirt.	authored	-	-	-	-
+t-shirt	2	They gave out free T-shirts.	authored	-	-	-	-
+blouse	1	She wore a silk blouse to work.	authored	-	-	-	-
+blouse	2	This blouse needs ironing.	authored	-	-	-	-
+dress	1	She looks great in that dress.	authored	-	-	-	-
+dress	2	Hurry up and get dressed.	authored	-	-	-	-
+tank top	1	It's hot, so I'm wearing a tank top.	authored	-	-	-	-
+tank top	2	Tank tops aren't allowed at this office.	authored	-	-	-	-
+cardigan	1	Bring a cardigan, it gets cold inside.	authored	-	-	-	-
+cardigan	2	She buttoned up her cardigan.	authored	-	-	-	-
+polo	1	He always wears a polo to golf.	authored	-	-	-	-
+polo	2	Our work uniform is a blue polo.	authored	-	-	-	-
+raincoat	1	Take your raincoat, it's going to rain.	authored	-	-	-	-
+raincoat	2	The kids wore yellow raincoats.	authored	-	-	-	-
+leggings	1	I wear leggings to yoga.	authored	-	-	-	-
+leggings	2	Are leggings pants?	authored	-	-	-	-
+sweatpants	1	I spent the whole day in sweatpants.	authored	-	-	-	-
+sweatpants	2	These sweatpants are so comfy.	authored	-	-	-	-
+pajamas	1	Put your pajamas on, it's bedtime.	authored	-	-	-	-
+pajamas	2	I worked from home in my pajamas.	authored	-	-	-	-
+shoes	1	Take your shoes off at the door.	authored	-	-	-	-
+shoes	2	These shoes are killing my feet.	authored	-	-	-	-
+sneakers	1	I wear sneakers every day.	authored	-	-	-	-
+sneakers	2	He has a huge sneaker collection.	authored	-	-	-	-
+boots	1	Wear boots, it's snowing.	authored	-	-	-	-
+boots	2	I got new hiking boots.	authored	-	-	-	-
+flip-flops	1	I live in flip-flops all summer.	authored	-	-	-	-
+flip-flops	2	You can't wear flip-flops on the hike.	authored	-	-	-	-
+button	1	A button fell off my shirt.	authored	-	-	-	-
+button	2	Press the red button.	authored	-	-	-	-
+watch	1	I got a new watch for my birthday.	authored	-	-	-	-
+watch	2	My watch is five minutes fast.	authored	-	-	-	-
+mascara	1	Her mascara ran when she cried.	authored	-	-	-	-
+mascara	2	This mascara is waterproof.	authored	-	-	-	-
+nail polish	1	I like your nail polish color.	authored	-	-	-	-
+nail polish	2	Let the nail polish dry.	authored	-	-	-	-
+sunscreen	1	Put on sunscreen before you go out.	authored	-	-	-	-
+sunscreen	2	Reapply sunscreen every two hours.	authored	-	-	-	-
+toothbrush	1	I forgot my toothbrush.	authored	-	-	-	-
+toothbrush	2	Replace your toothbrush every few months.	authored	-	-	-	-
+toothpaste	1	We're out of toothpaste.	authored	-	-	-	-
+toothpaste	2	Squeeze the toothpaste from the bottom.	authored	-	-	-	-
+face	1	Wash your face before bed.	authored	-	-	-	-
+face	2	We need to face the problem.	authored	-	-	-	-
+leg	1	My legs are sore from running.	authored	-	-	-	-
+leg	2	He broke his leg skiing.	authored	-	-	-	-
+intestine	1	The small intestine absorbs nutrients.	authored	-	-	-	-
+intestine	2	The doctor found a problem in his intestine.	authored	-	-	-	-
+vomit	1	The baby vomited after eating.	authored	-	-	-	-
+vomit	2	If you vomit, call the doctor.	authored	-	-	-	-
+throw up	1	I think I'm going to throw up.	authored	-	-	-	-
+throw up	2	He threw up after the roller coaster.	authored	-	-	-	-
+covid	1	I tested positive for COVID.	authored	-	-	-	-
+covid	2	Everything changed during COVID.	authored	-	-	-	-
+virus	1	It's just a virus, it'll pass.	authored	-	-	-	-
+virus	2	My computer got a virus.	authored	-	-	-	-
+pharmacy	1	I need to pick up my prescription at the pharmacy.	authored	-	-	-	-
+pharmacy	2	The pharmacy closes at nine.	authored	-	-	-	-
+side effect	1	Does this medicine have any side effects?	authored	-	-	-	-
+side effect	2	Drowsiness is a common side effect.	authored	-	-	-	-
+over the counter	1	You can get it over the counter.	authored	-	-	-	-
+over the counter	2	Try an over-the-counter allergy pill first.	authored	-	-	-	-
+painkiller	1	Take a painkiller for the headache.	authored	-	-	-	-
+painkiller	2	I don't like taking painkillers.	authored	-	-	-	-
+ibuprofen	1	Take two ibuprofen with food.	authored	-	-	-	-
+ibuprofen	2	Ibuprofen helps with swelling.	authored	-	-	-	-
+cough drops	1	I've been sucking on cough drops all day.	authored	-	-	-	-
+cough drops	2	Do you have any cough drops?	authored	-	-	-	-
+emergency room	1	We spent the night in the emergency room.	authored	-	-	-	-
+emergency room	2	Go to the emergency room if it gets worse.	authored	-	-	-	-
+urgent care	1	Urgent care is cheaper than the ER.	authored	-	-	-	-
+urgent care	2	I went to urgent care for my sprained ankle.	authored	-	-	-	-
+doctor's office	1	The doctor's office called to confirm.	authored	-	-	-	-
+doctor's office	2	I waited an hour at the doctor's office.	authored	-	-	-	-
+checkup	1	I have my annual checkup next week.	authored	-	-	-	-
+checkup	2	Take your dog in for a checkup.	authored	-	-	-	-
+band-aid	1	Put a band-aid on that cut.	authored	-	-	-	-
+band-aid	2	That's just a band-aid solution.	authored	-	-	-	-
+stitches	1	He needed six stitches.	authored	-	-	-	-
+stitches	2	The stitches come out next week.	authored	-	-	-	-
+x-ray	1	The x-ray showed a broken wrist.	authored	-	-	-	-
+x-ray	2	You need to get an x-ray.	authored	-	-	-	-
+check in	1	What time can we check in?	authored	-	-	-	-
+check in	2	You can check in online the day before.	authored	-	-	-	-
+check out	1	Checkout is at 11 a.m.	authored	-	-	-	-
+check out	2	Check out this video.	authored	-	-	-	-
+front desk	1	Call the front desk if you need anything.	authored	-	-	-	-
+front desk	2	Leave your bags at the front desk.	authored	-	-	-	-
+key card	1	My key card stopped working.	authored	-	-	-	-
+key card	2	Can I get a second key card?	authored	-	-	-	-
+room service	1	Let's just order room service.	authored	-	-	-	-
+room service	2	Room service is so expensive.	authored	-	-	-	-
+suite	1	We got upgraded to a suite.	authored	-	-	-	-
+suite	2	The honeymoon suite has a view.	authored	-	-	-	-
+king bed	1	I booked a room with a king bed.	authored	-	-	-	-
+king bed	2	Do you want one king bed or two queens?	authored	-	-	-	-
+queen bed	1	The room has two queen beds.	authored	-	-	-	-
+queen bed	2	A queen bed is fine for us.	authored	-	-	-	-
+wake-up call	1	Can I get a wake-up call at 6?	authored	-	-	-	-
+wake-up call	2	The diagnosis was a wake-up call.	authored	-	-	-	-
+camping	1	We're going camping this weekend.	authored	-	-	-	-
+camping	2	Have you ever been camping?	authored	-	-	-	-
+sleeping bag	1	Bring a warm sleeping bag.	authored	-	-	-	-
+sleeping bag	2	I zipped myself into my sleeping bag.	authored	-	-	-	-
+campfire	1	We told stories around the campfire.	authored	-	-	-	-
+campfire	2	Put out the campfire before bed.	authored	-	-	-	-
+campsite	1	We reserved a campsite by the lake.	authored	-	-	-	-
+campsite	2	The campsite has showers.	authored	-	-	-	-
+bug spray	1	Don't forget the bug spray.	authored	-	-	-	-
+bug spray	2	The mosquitoes ignored my bug spray.	authored	-	-	-	-
+trip	1	How was your trip?	authored	-	-	-	-
+trip	2	I'm going on a business trip next week.	authored	-	-	-	-
+vacation	1	We're going on vacation in July.	authored	-	-	-	-
+vacation	2	I need a vacation.	authored	-	-	-	-
+tour	1	We took a walking tour of the city.	authored	-	-	-	-
+tour	2	The band is on tour.	authored	-	-	-	-
+road trip	1	We did a road trip down the coast.	authored	-	-	-	-
+road trip	2	Road trip snacks are the best part.	authored	-	-	-	-
+carry-on	1	I only brought a carry-on.	authored	-	-	-	-
+carry-on	2	Your carry-on has to fit in the overhead bin.	authored	-	-	-	-
+security	1	The security line was really long.	authored	-	-	-	-
+security	2	Take your laptop out at security.	authored	-	-	-	-
+layover	1	I have a three-hour layover in Denver.	authored	-	-	-	-
+layover	2	We had a short layover.	authored	-	-	-	-
+window seat	1	Can I get a window seat?	authored	-	-	-	-
+window seat	2	I always book the window seat.	authored	-	-	-	-
+aisle seat	1	I prefer an aisle seat on long flights.	authored	-	-	-	-
+aisle seat	2	Is there an aisle seat available?	authored	-	-	-	-
+bus stop	1	I'll meet you at the bus stop.	authored	-	-	-	-
+bus stop	2	The bus stop is right outside.	authored	-	-	-	-
+round trip	1	A round trip ticket is cheaper.	authored	-	-	-	-
+round trip	2	It's a two-hour round trip.	authored	-	-	-	-
+one-way	1	I just need a one-way ticket.	authored	-	-	-	-
+one-way	2	This is a one-way street.	authored	-	-	-	-
+traffic light	1	Turn left at the second traffic light.	authored	-	-	-	-
+traffic light	2	The traffic light is out.	authored	-	-	-	-
+stop sign	1	He rolled through the stop sign.	authored	-	-	-	-
+stop sign	2	Make a full stop at the stop sign.	authored	-	-	-	-
+parking spot	1	I can't find a parking spot.	authored	-	-	-	-
+parking spot	2	Someone took my parking spot.	authored	-	-	-	-
+gas station	1	Let's stop at the next gas station.	authored	-	-	-	-
+gas station	2	The gas station has a convenience store.	authored	-	-	-	-
+crosswalk	1	Always cross at the crosswalk.	authored	-	-	-	-
+crosswalk	2	Cars have to stop for people in the crosswalk.	authored	-	-	-	-
+speed limit	1	The speed limit here is 25.	authored	-	-	-	-
+speed limit	2	He was going way over the speed limit.	authored	-	-	-	-
+toll	1	There's a toll on the bridge.	authored	-	-	-	-
+toll	2	We took the toll road to save time.	authored	-	-	-	-
+detour	1	There's a detour because of construction.	authored	-	-	-	-
+detour	2	We took a detour through town.	authored	-	-	-	-
+shipping	1	Is shipping free?	authored	-	-	-	-
+shipping	2	Shipping takes three to five days.	authored	-	-	-	-
+package	1	A package came for you.	authored	-	-	-	-
+package	2	My package was stolen from the porch.	authored	-	-	-	-
+tracking number	1	Can you send me the tracking number?	authored	-	-	-	-
+tracking number	2	The tracking number isn't working.	authored	-	-	-	-
+pet	1	Do you have any pets?	authored	-	-	-	-
+pet	2	No pets allowed in this building.	authored	-	-	-	-
+hamster	1	My son wants a hamster.	authored	-	-	-	-
+hamster	2	The hamster runs on its wheel all night.	authored	-	-	-	-
+bug	1	There's a bug on your shirt.	authored	-	-	-	-
+bug	2	We found a bug in the app.	authored	-	-	-	-
+cockroach	1	I saw a cockroach in the kitchen.	authored	-	-	-	-
+cockroach	2	Cockroaches can survive anything.	authored	-	-	-	-
+snail	1	Snails ate my lettuce.	authored	-	-	-	-
+snail	2	The line moved at a snail's pace.	authored	-	-	-	-
+toad	1	A toad was sitting by the porch light.	authored	-	-	-	-
+toad	2	Toads have bumpy skin.	authored	-	-	-	-
+alligator	1	We saw an alligator in Florida.	authored	-	-	-	-
+alligator	2	Don't swim there, there are alligators.	authored	-	-	-	-
+tortoise	1	Tortoises can live over a hundred years.	authored	-	-	-	-
+tortoise	2	The tortoise and the hare.	authored	-	-	-	-
+bird	1	The birds wake me up every morning.	authored	-	-	-	-
+bird	2	We put out a bird feeder.	authored	-	-	-	-
+flower	1	He brought her flowers.	authored	-	-	-	-
+flower	2	The flowers are blooming.	authored	-	-	-	-
+tree	1	We planted a tree in the backyard.	authored	-	-	-	-
+tree	2	Let's put up the Christmas tree.	authored	-	-	-	-
+palm tree	1	Los Angeles is full of palm trees.	authored	-	-	-	-
+palm tree	2	We relaxed under a palm tree.	authored	-	-	-	-
+branch	1	A branch fell on the car.	authored	-	-	-	-
+branch	2	Which branch do you bank at?	authored	-	-	-	-
+fungus	1	Mushrooms are a type of fungus.	authored	-	-	-	-
+fungus	2	He has a fungus on his toenail.	authored	-	-	-	-
+germ	1	Wash your hands to get rid of germs.	authored	-	-	-	-
+germ	2	Kids bring home germs from school.	authored	-	-	-	-
+snow	1	It's supposed to snow tomorrow.	authored	-	-	-	-
+snow	2	The kids played in the snow.	authored	-	-	-	-
+sleet	1	The rain turned to sleet.	authored	-	-	-	-
+sleet	2	Driving in sleet is dangerous.	authored	-	-	-	-
+drizzle	1	It's just a light drizzle.	authored	-	-	-	-
+drizzle	2	Drizzle olive oil on top.	authored	-	-	-	-
+thunderstorm	1	There's a thunderstorm warning tonight.	authored	-	-	-	-
+thunderstorm	2	The thunderstorm knocked out the power.	authored	-	-	-	-
+weather	1	How's the weather today?	authored	-	-	-	-
+weather	2	I'm feeling under the weather.	authored	-	-	-	-
+degrees	1	It's 90 degrees outside.	authored	-	-	-	-
+degrees	2	Set the oven to 400 degrees.	authored	-	-	-	-
+january	1	My birthday is in January.	authored	-	-	-	-
+january	2	January is the coldest month.	authored	-	-	-	-
+february	1	Valentine's Day is in February.	authored	-	-	-	-
+february	2	February only has 28 days.	authored	-	-	-	-
+april	1	Taxes are due in April.	authored	-	-	-	-
+april	2	April showers bring May flowers.	authored	-	-	-	-
+may	1	We're graduating in May.	authored	-	-	-	-
+may	2	Memorial Day is at the end of May.	authored	-	-	-	-
+june	1	They're getting married in June.	authored	-	-	-	-
+june	2	School gets out in June.	authored	-	-	-	-
+july	1	We watch fireworks on the Fourth of July.	authored	-	-	-	-
+july	2	July is really hot here.	authored	-	-	-	-
+august	1	We go on vacation in August.	authored	-	-	-	-
+august	2	School starts in late August.	authored	-	-	-	-
+september	1	Labor Day is the first Monday in September.	authored	-	-	-	-
+september	2	The weather is nice in September.	authored	-	-	-	-
+october	1	Halloween is at the end of October.	authored	-	-	-	-
+october	2	The leaves change in October.	authored	-	-	-	-
+november	1	Thanksgiving is in November.	authored	-	-	-	-
+november	2	It gets dark early in November.	authored	-	-	-	-
+december	1	December is busy with the holidays.	authored	-	-	-	-
+december	2	We fly home in December.	authored	-	-	-	-
+holiday	1	Happy holidays!	authored	-	-	-	-
+holiday	2	Monday is a federal holiday.	authored	-	-	-	-
+christmas	1	What are you doing for Christmas?	authored	-	-	-	-
+christmas	2	Merry Christmas!	authored	-	-	-	-
+afternoon	1	Good afternoon!	authored	-	-	-	-
+afternoon	2	I'm free in the afternoon.	authored	-	-	-	-
+night	1	Good night!	authored	-	-	-	-
+night	2	I didn't sleep well last night.	authored	-	-	-	-
+spring	1	Spring is my favorite season.	authored	-	-	-	-
+spring	2	We're going to Japan in the spring.	authored	-	-	-	-
+summer	1	What are you doing this summer?	authored	-	-	-	-
+summer	2	Summer in Texas is brutal.	authored	-	-	-	-
+fall	1	Fall is the best time to visit New England.	authored	-	-	-	-
+fall	2	Be careful not to fall.	authored	-	-	-	-
+parents	1	I'm visiting my parents this weekend.	authored	-	-	-	-
+parents	2	My parents live in Ohio.	authored	-	-	-	-
+brother	1	I have an older brother.	authored	-	-	-	-
+brother	2	My little brother is in college.	authored	-	-	-	-
+wife	1	This is my wife, Sarah.	authored	-	-	-	-
+wife	2	His wife is a nurse.	authored	-	-	-	-
+grandpa	1	My grandpa taught me to fish.	authored	-	-	-	-
+grandpa	2	Grandpa tells the best stories.	authored	-	-	-	-
+niece	1	My niece just turned five.	authored	-	-	-	-
+niece	2	I'm babysitting my niece tonight.	authored	-	-	-	-
+baby	1	They just had a baby.	authored	-	-	-	-
+baby	2	The baby is finally asleep.	authored	-	-	-	-
+doctor	1	You should see a doctor.	authored	-	-	-	-
+doctor	2	I have a doctor's appointment at 3.	authored	-	-	-	-
+paramedic	1	The paramedics arrived in minutes.	authored	-	-	-	-
+paramedic	2	She works as a paramedic.	authored	-	-	-	-
+bank account	1	I opened a new bank account.	authored	-	-	-	-
+bank account	2	The money went straight into my bank account.	authored	-	-	-	-
+checking account	1	My paycheck goes into my checking account.	authored	-	-	-	-
+checking account	2	Is there a fee for the checking account?	authored	-	-	-	-
+savings account	1	Move some money to your savings account.	authored	-	-	-	-
+savings account	2	This savings account has a good interest rate.	authored	-	-	-	-
+bill	1	I need to pay the electric bill.	authored	-	-	-	-
+bill	2	Do you have change for a twenty-dollar bill?	authored	-	-	-	-
+debit card	1	Can I pay with my debit card?	authored	-	-	-	-
+debit card	2	My debit card got declined.	authored	-	-	-	-
+credit card	1	Do you take credit cards?	authored	-	-	-	-
+credit card	2	I pay off my credit card every month.	authored	-	-	-	-
+cash	1	Do you have any cash on you?	authored	-	-	-	-
+cash	2	Cash or card?	authored	-	-	-	-
+insurance	1	Does your insurance cover this?	authored	-	-	-	-
+insurance	2	Car insurance is so expensive.	authored	-	-	-	-
+claim	1	I filed a claim with my insurance.	authored	-	-	-	-
+claim	2	He claims he didn't see it.	authored	-	-	-	-
+copay	1	My copay is twenty dollars per visit.	authored	-	-	-	-
+copay	2	Is there a copay for this test?	authored	-	-	-	-
+coverage	1	What does your coverage include?	authored	-	-	-	-
+coverage	2	The news coverage was nonstop.	authored	-	-	-	-
+bank	1	I need to go to the bank.	authored	-	-	-	-
+bank	2	Which bank do you use?	authored	-	-	-	-
+credit union	1	Credit unions often have lower fees.	authored	-	-	-	-
+credit union	2	I bank with a local credit union.	authored	-	-	-	-
+piano	1	She's been playing piano since she was five.	authored	-	-	-	-
+piano	2	Can you play the piano?	authored	-	-	-	-
+bass	1	He plays bass in a band.	authored	-	-	-	-
+bass	2	Turn up the bass.	authored	-	-	-	-
+ukulele	1	The ukulele is easy to learn.	authored	-	-	-	-
+ukulele	2	She played a song on her ukulele.	authored	-	-	-	-
+basketball	1	Do you want to play basketball?	authored	-	-	-	-
+basketball	2	We watched the basketball game.	authored	-	-	-	-
+football	1	Football season starts in September.	authored	-	-	-	-
+football	2	Are you watching the football game Sunday?	authored	-	-	-	-
+soccer	1	My kids play soccer on Saturdays.	authored	-	-	-	-
+soccer	2	Soccer is getting more popular in the US.	authored	-	-	-	-
+baseball	1	Let's go to a baseball game.	authored	-	-	-	-
+baseball	2	Baseball is America's pastime.	authored	-	-	-	-
+tennis	1	Do you want to play tennis this weekend?	authored	-	-	-	-
+tennis	2	She plays tennis every morning.	authored	-	-	-	-
+golf	1	My boss loves golf.	authored	-	-	-	-
+golf	2	We played nine holes of golf.	authored	-	-	-	-
+swimming	1	Swimming is great exercise.	authored	-	-	-	-
+swimming	2	Let's go swimming.	authored	-	-	-	-
+running	1	I go running every morning.	authored	-	-	-	-
+running	2	Running is hard on your knees.	authored	-	-	-	-
+yoga	1	I do yoga twice a week.	authored	-	-	-	-
+yoga	2	She teaches yoga.	authored	-	-	-	-
+class	1	I have class at nine.	authored	-	-	-	-
+class	2	The class was canceled.	authored	-	-	-	-
+teacher	1	My teacher gave us a lot of homework.	authored	-	-	-	-
+teacher	2	She's a third grade teacher.	authored	-	-	-	-
+student	1	He's a college student.	authored	-	-	-	-
+student	2	Do you have a student discount?	authored	-	-	-	-
+test	1	I have a math test tomorrow.	authored	-	-	-	-
+test	2	I tested negative.	authored	-	-	-	-
+grade	1	I got a good grade on the essay.	authored	-	-	-	-
+grade	2	She's in fifth grade.	authored	-	-	-	-
+semester	1	I'm taking five classes this semester.	authored	-	-	-	-
+semester	2	The semester ends in May.	authored	-	-	-	-
+college	1	Where did you go to college?	authored	-	-	-	-
+college	2	She's in college now.	authored	-	-	-	-
+university	1	He teaches at a university.	authored	-	-	-	-
+university	2	The university has a huge campus.	authored	-	-	-	-
+barista	1	The barista spelled my name wrong.	authored	-	-	-	-
+barista	2	She works as a barista on weekends.	authored	-	-	-	-
+hairdresser	1	I have an appointment with my hairdresser.	authored	-	-	-	-
+hairdresser	2	My hairdresser talked me into bangs.	authored	-	-	-	-
+barber	1	I go to the same barber every month.	authored	-	-	-	-
+barber	2	The barber shop is around the corner.	authored	-	-	-	-
+babysitter	1	We need a babysitter for Saturday.	authored	-	-	-	-
+babysitter	2	Our babysitter is a college student.	authored	-	-	-	-

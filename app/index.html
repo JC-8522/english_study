@@ -260,6 +260,7 @@ function setMark(w, m) {
   }
   saveProg(k);
   document.querySelectorAll(".marks").forEach(x => { if (x.dataset.k === k) paintMarks(x, w); });
+  refreshReview();
 }
 function marksView(w) {
   const box = el("div", "marks"); box.dataset.k = keyOf(w);
@@ -282,8 +283,8 @@ const openGroups = new Set();
 function renderToc() {
   const box = $("toc"); box.textContent = "";
   const groups = new Map();
-  const order = V.books.map((b, bi) => bi).sort((a, b) => (V.books[b].mine ? 1 : 0) - (V.books[a].mine ? 1 : 0));
-  for (const bi of order) { const b = V.books[bi]; if (b.mine && !b.w.length) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
+  const order = V.books.map((b, bi) => bi).sort((a, b) => (V.books[b].mine || 0) - (V.books[a].mine || 0));
+  for (const bi of order) { const b = V.books[bi]; if (b.mine === 1 && !b.w.length) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
   for (const [g, bis] of groups) {
     const det = el("details", "grp"); det.open = openGroups.has(g);
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
@@ -330,6 +331,7 @@ function entryView(i, inSheet) {
   return e;
 }
 function openBook(bi, focus) {
+  if (V.books[bi]?.f === "__review" && (cur !== bi || $("ch-view").hidden)) refreshReview(true);
   cur = bi; const b = V.books[bi];
   $("toc-view").hidden = true; $("ch-view").hidden = false;
   const parts = b.t.split(" / ");
@@ -338,7 +340,7 @@ function openBook(bi, focus) {
   $("ch-n").textContent = b.w.length + (b.w.length === 1 ? " entry" : " entries");
   const box = $("entries"); box.textContent = "";
   for (const i of b.w) box.append(entryView(i));
-  if (!b.w.length) box.append(el("p", "empty", "Nothing here yet."));
+  if (!b.w.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : "Nothing here yet."));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];
   $("prev").hidden = !pv; $("next").hidden = !nx;
   if (pv) $("prev").lastChild.textContent = pv.t.split(" / ").pop();
@@ -347,7 +349,7 @@ function openBook(bi, focus) {
   else scrollTo(0, 0);
   if (lastRead !== b.f) { lastRead = b.f; try { localStorage.setItem("vb-last", b.f); } catch {} if (db) db.doc("meta/reading").set({ book: b.f, at: Date.now() }).catch(() => {}); }
 }
-function backToToc() { $("ch-view").hidden = true; $("toc-view").hidden = false; renderResume(); scrollTo(0, 0); }
+function backToToc() { $("ch-view").hidden = true; refreshReview(); $("toc-view").hidden = false; renderToc(); scrollTo(0, 0); }
 $("ch-back").addEventListener("click", backToToc);
 $("prev").addEventListener("click", () => openBook(cur - 1));
 $("next").addEventListener("click", () => openBook(cur + 1));
@@ -614,12 +616,12 @@ async function loadVocab() {
   else txt = await r.text();
   V = JSON.parse(txt);
   BASE_N = V.words.length; BASE_W = V.books.map(b => b.w.slice());
-  V.books.push({ t: "My additions / Words", f: "__mine_words", w: [], mine: 1 }, { t: "My additions / Sentences", f: "__mine_sent", w: [], mine: 1 });
+  V.books.push({ t: "My additions / Words", f: "__mine_words", w: [], mine: 1 }, { t: "My additions / Sentences", f: "__mine_sent", w: [], mine: 1 }, { t: "Review / Not sure", f: "__review", w: [], mine: 2 });
   reindex();
 }
 let BASE_N = 0, BASE_W = [], mineList = [];
 const mineDoc = new Map(), sentIdx = new Set();
-function reindex() { bookOf = new Array(V.words.length); V.books.forEach((b, bi) => b.w.forEach(i => { if (bookOf[i] == null || b.mine) bookOf[i] = bi; })); V.books.forEach((b, bi) => b.w.forEach(i => { if (!b.mine && mineDoc.has(i)) bookOf[i] = bi; })); }
+function reindex() { bookOf = new Array(V.words.length); V.books.forEach((b, bi) => b.w.forEach(i => { if (bookOf[i] == null) bookOf[i] = bi; })); V.books.forEach((b, bi) => b.w.forEach(i => { if (!b.mine && mineDoc.has(i)) bookOf[i] = bi; })); }
 function applyMine() {
   V.words.length = BASE_N; BASE_W.forEach((w, bi) => { V.books[bi].w = w.slice(); });
   const mw = V.books.find(b => b.f === "__mine_words"), ms = V.books.find(b => b.f === "__mine_sent"); mw.w = []; ms.w = [];
@@ -634,10 +636,22 @@ function applyMine() {
     if (m.type === "sentence") { sentIdx.add(i); ms.w.push(i); } else mw.w.push(i);
     const bi = V.books.findIndex(b => !b.mine && b.t === m.topic); if (bi >= 0) V.books[bi].w.push(i);
   }
+  refreshReview();
   reindex();
-  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 2) + " topics";
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 3) + " topics";
   if (!$("toc-view").hidden) renderToc();
   else if (cur >= 0) { const y = scrollY; openBook(cur); scrollTo(0, y); }
+}
+function refreshReview(force) {
+  if (!V) return;
+  const rb = V.books.find(b => b.f === "__review"); if (!rb) return;
+  const viewing = !$("ch-view").hidden && V.books[cur] === rb;
+  if (viewing && !force) return;
+  const seen = new Set(), list = [];
+  for (let i = 0; i < V.words.length; i++) { const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); if (markOf(V.words[i][0]) === "again") list.push(i); }
+  list.sort((a, b) => (prog.get(keyOf(V.words[b][0]))?.x || 0) - (prog.get(keyOf(V.words[a][0]))?.x || 0));
+  rb.w = list;
+  for (const i of list) if (bookOf[i] == null) bookOf[i] = V.books.indexOf(rb);
 }
 async function removeMine(i, btn) {
   const id = mineDoc.get(i); if (!id || !db) return;
@@ -688,7 +702,7 @@ $("add-btn").addEventListener("click", openAdd);
   try { lastRead = localStorage.getItem("vb-last"); } catch {}
   try { speechSynthesis.getVoices(); speechSynthesis.addEventListener("voiceschanged", () => {}); } catch {}
   try { await loadVocab(); } catch { $("status").textContent = "Couldn’t load the library. Try refreshing."; return; }
-  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 2) + " topics";
+  $("status").textContent = V.words.length.toLocaleString() + " words · " + (V.books.length - 3) + " topics";
   renderToc();
   [sample, tts, db] = await cap;
   $("say-lang").append(langPicker());
@@ -701,6 +715,7 @@ $("add-btn").addEventListener("click", openAdd);
     prog.clear();
     for (const d of snap.docs) { bucketExists.add(d.id); const m = d.data().m || {}; for (const id in m) { const v = m[id]; if (v?.w) prog.set(v.w, { s: v.s, d: v.d, f: v.f, l: v.l, k: v.k, x: v.x }); } }
     document.querySelectorAll(".marks").forEach(x => paintMarks(x, x.dataset.k));
+    refreshReview();
     if (!$("toc-view").hidden) renderToc();
     if (!views.log.hidden) renderLog();
   }, () => {});

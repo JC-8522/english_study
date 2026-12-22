@@ -106,7 +106,11 @@ main{padding-bottom:140px!important}
 .askbox{margin-top:12px}
 .askbox>.row:first-child b{font-size:15px}
 .ans{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px}
-.ans .q{font-weight:600;margin-bottom:4px}
+.ans .q{font-weight:600;margin-bottom:4px;display:flex;gap:8px;align-items:flex-start}
+.ans .q>span:first-child{flex:1 1 auto}
+.ans .copy{flex:none;min-height:30px;font-size:12px;padding:0 10px}
+.ans,.ans *,.zh,.ex,.guide{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.atext a{color:var(--tint);text-decoration:underline;overflow-wrap:anywhere}
 #sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);max-height:88vh;overflow:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 #sheet::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--sep);margin:0 auto 4px}
 #sheet .in{max-width:720px;margin:0 auto}
@@ -405,10 +409,24 @@ function openChat() {
   if (!chat.turns.length) { const old = asks.filter(a => a.kind === "topic" && (a.book === cc.key || "book:" + a.book === cc.key)).slice(0, 5); for (const a of old) log.append(chatBubble(a.q, a.a, a.sources, a.at)); }
   $("sheet").hidden = false;
 }
+function setRich(node, text) {
+  node.textContent = "";
+  const parts = String(text || "").split(/(https?:\/\/[^\s，。、；）)\]>"'“”]+)/);
+  for (const p of parts) {
+    if (/^https:\/\//.test(p)) { const u = p.replace(/[.,;:!?]+$/, ""); const a = el("a", null, u); a.href = u; a.target = "_blank"; a.rel = "noopener"; node.append(a); if (u.length < p.length) node.append(p.slice(u.length)); }
+    else node.append(p);
+  }
+}
+function copyBtn(get) {
+  const b = el("button", "chip copy", "Copy");
+  b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(get()); b.textContent = "Copied"; } catch { b.textContent = "Can’t copy"; } setTimeout(() => { b.textContent = "Copy"; }, 1500); });
+  return b;
+}
 function chatBubble(q, a, sources, at) {
   const d = el("div", "ans");
-  const head = el("div", "q", q); if (at) head.append(el("span", "small", "  " + day(at))); d.append(head);
-  const t = el("div", null, a); d.append(t);
+  const head = el("div", "q"); head.append(el("span", null, q)); if (at) head.append(el("span", "small", day(at)));
+  const t = el("div", "atext"); setRich(t, a);
+  head.append(copyBtn(() => t.textContent)); d.append(head); d.append(t);
   const src = el("div", "src"); d.append(src); showSources(src, sources);
   return d;
 }
@@ -429,8 +447,8 @@ async function sendChat(q, log) {
   for (const x of chat.turns.slice(-8)) hist.push(x.role === "user" ? { role: "user", content: x.q } : { role: "assistant", content: x.content });
   const input = [{ role: "user", content: ctx.ctx }, { role: "assistant", content: "好的，请问。" }, ...hist, { role: "user", content: q }];
   try {
-    const res = await sample(input, { signal: cctl.signal, cache: false, ...(web ? { webSearch: true } : {}), onText: ({ text }) => { t.className = ""; t.textContent = text; } });
-    t.className = ""; t.textContent = res.text; showSources(d.lastChild, res.sources);
+    const res = await sample(input, { signal: cctl.signal, cache: false, ...(web ? { webSearch: true } : {}), onText: ({ text }) => { t.className = "atext"; setRich(t, text); } });
+    t.className = "atext"; setRich(t, res.text); showSources(d.lastChild, res.sources);
     const sources = (res.sources || []).filter(x => /^https:\/\//.test(x?.url || "")).slice(0, 8).map(x => ({ url: String(x.url), title: String(x.title || "") }));
     if (chat.key === ctx.key) { chat.turns.push({ role: "user", q }); chat.turns.push({ role: "assistant", content: res.text, sources }); }
     const rec = { kind: "topic", book: ctx.key, title: ctx.title, q, a: res.text, sources, at: Date.now() };
@@ -466,7 +484,7 @@ function askBox(i) {
   for (const a of asks.filter(a => a.kind === "word" && keyOf(a.word || "") === keyOf(word)).slice(0, 5)) out.append(ansView(a.q, a.a));
   return box;
 }
-function ansView(q, a) { const d = el("div", "ans"); d.append(el("div", "q", q)); const t = el("div", null, a); d.append(t); return d; }
+function ansView(q, a) { const d = el("div", "ans"); const head = el("div", "q"); head.append(el("span", null, q)); const t = el("div", "atext"); setRich(t, a); head.append(copyBtn(() => t.textContent)); d.append(head); d.append(t); return d; }
 async function ask(i, q, out) {
   if (!sample) { out.prepend(el("p", "err", "Can’t reach Claude here right now.")); return; }
   const [word, ipa, say, , , zh, ex] = V.words[i];
@@ -477,8 +495,8 @@ async function ask(i, q, out) {
 学习者的问题：${JSON.stringify(q)}
 用中文回答，简洁实用，例句用美国日常口语英文并附中文。不要用 Markdown 符号（不要 #、*、表格），用短段落和 1. 2. 编号即可。控制在 200 字以内，除非问题需要更多。`;
   try {
-    const { text } = await sample(prompt, { signal: ctl.signal, cache: false, onText: ({ text }) => { t.className = ""; t.textContent = text; } });
-    t.className = ""; t.textContent = text;
+    const { text } = await sample(prompt, { signal: ctl.signal, cache: false, onText: ({ text }) => { t.className = "atext"; setRich(t, text); } });
+    t.className = "atext"; setRich(t, text);
     const rec = { kind: "word", word, q, a: text, at: Date.now() };
     asks.unshift(rec);
     if (db) try { await db.collection("asks").add(rec); } catch { d.append(el("p", "err", "This one wasn’t saved.")); }

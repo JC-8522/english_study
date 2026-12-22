@@ -14,6 +14,7 @@ OUT = ROOT / "app" / "vocab.json"
 
 ENTRY = re.compile(r"^\d+\.\s+\*\*(.+?)\*\*，(.*)$")
 LABELS = ["读音", "美式易读", "读法理解", "重音", "中文", "口语"]
+SENT = re.compile(r"^- \*\*(.+?)\*\* — (.*)$")
 EXAMPLE = re.compile(r"[①②③]\s*\[(.+?)\]\((https?://[^)\s]+)\)")
 
 
@@ -51,11 +52,28 @@ def main():
         title = lines[0].lstrip("# ").strip() if lines else name[:-3]
         idx = []
         for line in lines:
+            sm = SENT.match(line)
+            if sm:
+                rest, alts = sm.group(2), []
+                if "；也可以说：" in rest:
+                    rest, a = rest.split("；也可以说：", 1)
+                    alts = [x.strip() for x in a.split(" / ") if x.strip()]
+                notes = ""
+                nm = re.match(r"^(.*)（([^（）]*)）$", rest)
+                if nm:
+                    rest, notes = nm.group(1), nm.group(2)
+                words.append([sm.group(1).strip(), "", "", notes, "", rest.strip(), alts, "s"])
+                idx.append(len(words) - 1)
+                continue
             m = ENTRY.match(line)
             if not m:
                 continue
             f = fields(m.group(2))
             ex = [s for s, _ in EXAMPLE.findall(f.get("口语", ""))][:2]
+            if not ex and f.get("口语"):
+                ex = [x.strip() for x in re.split(r"[①②③]", f["口语"]) if x.strip()][:2]
+                if len(ex) == 2 and ex[0] == ex[1]:
+                    ex = ex[:1]
             words.append([m.group(1).strip(), f.get("读音", ""), f.get("美式易读", ""),
                           f.get("读法理解", ""), f.get("重音", ""), f.get("中文", ""), ex])
             idx.append(len(words) - 1)

@@ -321,7 +321,7 @@ function entryView(i, inSheet) {
   e.append(hw);
   const side = el("div", "side"); side.append(spk(word));
   if (!inSheet) { const a = el("button", "chip", "Ask Claude"); a.addEventListener("click", () => openAsk(i)); side.append(a); }
-  if (mineDoc.has(i)) { hw.append(el("span", "added", "Added")); if (!inSheet) { const x = el("button", "chip rm", "Remove"); x.addEventListener("click", () => removeMine(i, x)); side.append(x); } }
+  if (mineDoc.has(i)) { hw.append(el("span", "added", "Added")); if (!inSheet && i >= BASE_N) { const x = el("button", "chip rm", "Remove"); x.addEventListener("click", () => removeMine(i, x)); side.append(x); } }
   e.append(side);
   e.append(el("div", "zh", zh || "(no Chinese meaning in the library)"));
   for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); e.append(r); }
@@ -624,7 +624,11 @@ function applyMine() {
   V.words.length = BASE_N; BASE_W.forEach((w, bi) => { V.books[bi].w = w.slice(); });
   const mw = V.books.find(b => b.f === "__mine_words"), ms = V.books.find(b => b.f === "__mine_sent"); mw.w = []; ms.w = [];
   mineDoc.clear(); sentIdx.clear();
+  for (let i = 0; i < BASE_N; i++) if (V.words[i][7] === "s") sentIdx.add(i);
+  const baseKey = new Map(); for (let i = 0; i < BASE_N; i++) { const k = keyOf(V.words[i][0]); if (!baseKey.has(k)) baseKey.set(k, i); }
   for (const m of mineList) {
+    const bi0 = baseKey.get(keyOf(m.word));
+    if (bi0 != null) { mineDoc.set(bi0, m.id); (V.words[bi0][7] === "s" || m.type === "sentence" ? ms : mw).w.push(bi0); continue; }
     const i = V.words.push([m.word, m.ipa || "", m.say || "", m.notes || "", "", m.zh || "", Array.isArray(m.examples) ? m.examples.slice(0, 3) : []]) - 1;
     mineDoc.set(i, m.id);
     if (m.type === "sentence") { sentIdx.add(i); ms.w.push(i); } else mw.w.push(i);

@@ -2,7 +2,7 @@
   "base_commit": "4ff1f00ed39248d934e4f0443ac09b23edd38b78",
   "source_documents": 37,
   "source_table_and_heading_rows": 18351,
-  "entries": 16266,
+  "entries": 16267,
   "categories": 373,
   "new_keys_from_other_files": 2359,
   "original_files": [
@@ -5698,7 +5698,7 @@
   ],
   "american_reading_guides": {
     "scheme": "american-respelling-v1",
-    "entries": 16266,
+    "entries": 16267,
     "reference_entries": 1019,
     "letter_spelling_entries": 806,
     "guide": "分类词库/美式易读说明.md"

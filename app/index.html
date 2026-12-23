@@ -141,6 +141,9 @@ nav button{border-radius:0;min-height:50px;background:none;font-size:10px;font-w
 nav button svg{width:24px;height:24px}
 nav button[aria-current=true]{color:var(--tint)}
 @media(prefers-reduced-motion:no-preference){#sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+.rv-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;margin:0;padding:18px 16px 7px;background:var(--bg);border:0;font:600 12.5px/1.35 -apple-system,system-ui,sans-serif;letter-spacing:.01em;color:var(--mute);text-align:left;cursor:pointer}
+.rv-h:first-child{padding-top:10px}.rv-h .n{font-weight:500}.rv-h:active{opacity:.6}
+#entries .rv-h+.entry{border-top:0}
 </style>
 </head>
 <body>
@@ -339,7 +342,20 @@ function openBook(bi, focus) {
   $("ch-title").textContent = parts[parts.length - 1];
   $("ch-n").textContent = b.w.length + (b.w.length === 1 ? " entry" : " entries");
   const box = $("entries"); box.textContent = "";
-  for (const i of b.w) box.append(entryView(i));
+  let lastHome = -1;
+  for (const i of b.w) {
+    if (b.f === "__review") {
+      const h = bookOf[i];
+      if (h !== lastHome && h != null && V.books[h] && !V.books[h].mine) {
+        lastHome = h;
+        const n = b.w.filter(j => bookOf[j] === h).length;
+        const hd = el("button", "rv-h"); hd.append(el("span", null, V.books[h].t), el("span", "n", String(n)));
+        hd.addEventListener("click", () => openBook(h, i));
+        box.append(hd);
+      }
+    }
+    box.append(entryView(i));
+  }
   if (!b.w.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : "Nothing here yet."));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];
   $("prev").hidden = !pv; $("next").hidden = !nx;
@@ -649,7 +665,8 @@ function refreshReview(force) {
   if (viewing && !force) return;
   const seen = new Set(), list = [];
   for (let i = 0; i < V.words.length; i++) { const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); if (markOf(V.words[i][0]) === "again") list.push(i); }
-  list.sort((a, b) => (prog.get(keyOf(V.words[b][0]))?.x || 0) - (prog.get(keyOf(V.words[a][0]))?.x || 0));
+  const home = i => { const bi = bookOf[i]; return bi == null || V.books[bi].mine ? 1e9 : bi; };
+  list.sort((a, b) => home(a) - home(b) || (prog.get(keyOf(V.words[b][0]))?.x || 0) - (prog.get(keyOf(V.words[a][0]))?.x || 0));
   rb.w = list;
   for (const i of list) if (bookOf[i] == null) bookOf[i] = V.books.indexOf(rb);
 }

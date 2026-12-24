@@ -33543,6 +33543,48 @@ evade	1	The thief evaded the guards for days.	authored	-	-	-	-
 evade	2	She evaded the attack with a quick step.	authored	-	-	-	-
 feint	1	He feinted left and struck right.	authored	-	-	-	-
 feint	2	The feint drew the enemy out of position.	authored	-	-	-	-
+grapple	1	The two warriors grappled in the mud.	authored	-	-	-	-
+grapple	2	We're still grappling with the problem.	authored	-	-	-	-
+wrestle	1	He wrestled the bandit to the ground.	authored	-	-	-	-
+wrestle	2	She wrestled with the decision all night.	authored	-	-	-	-
+overpower	1	The guards overpowered the intruder.	authored	-	-	-	-
+overpower	2	The smell was overpowering.	authored	-	-	-	-
+subdue	1	It took three men to subdue him.	authored	-	-	-	-
+subdue	2	The empire subdued the rebel tribes.	authored	-	-	-	-
+restrain	1	Two guards restrained the prisoner.	authored	-	-	-	-
+restrain	2	She restrained herself from laughing.	authored	-	-	-	-
+choke	1	He choked on a bone.	authored	-	-	-	-
+choke	2	She choked back tears.	authored	-	-	-	-
+strangle	1	He tried to strangle her.	authored	-	-	-	-
+strangle	2	The new tax strangled small businesses.	authored	-	-	-	-
+repel	1	The defenders repelled the attack.	authored	-	-	-	-
+repel	2	This spray repels mosquitoes.	authored	-	-	-	-
+repulse	1	They repulsed the invaders at the river.	authored	-	-	-	-
+repulse	2	I was repulsed by the smell.	authored	-	-	-	-
+block	1	He blocked the strike with his staff.	authored	-	-	-	-
+block	2	The road is blocked.	authored	-	-	-	-
+retaliate	1	If you attack, they will retaliate.	authored	-	-	-	-
+retaliate	2	The clan retaliated by burning the village.	authored	-	-	-	-
+avenge	1	He swore to avenge his father.	authored	-	-	-	-
+avenge	2	She avenged her master's death.	authored	-	-	-	-
+slay	1	The knight slew the dragon.	authored	-	-	-	-
+slay	2	She slayed that performance.	authored	-	-	-	-
+vanquish	1	The hero vanquished the demon lord.	authored	-	-	-	-
+vanquish	2	He vanquished his fears.	authored	-	-	-	-
+annihilate	1	The army was annihilated.	authored	-	-	-	-
+annihilate	2	We annihilated them in the finals.	authored	-	-	-	-
+foe	1	Friend or foe?	authored	-	-	-	-
+foe	2	A deadly foe.	authored	-	-	-	-
+enemy	1	The enemy attacked at dawn.	authored	-	-	-	-
+enemy	2	He has many enemies.	authored	-	-	-	-
+nemesis	1	He finally faced his nemesis.	authored	-	-	-	-
+nemesis	2	Math is my nemesis.	authored	-	-	-	-
+adversary	1	A worthy adversary.	authored	-	-	-	-
+adversary	2	Political adversaries.	authored	-	-	-	-
+carnage	1	The battlefield was a scene of carnage.	authored	-	-	-	-
+carnage	2	Carnage on the roads.	authored	-	-	-	-
+bloodshed	1	They wanted to avoid bloodshed.	authored	-	-	-	-
+bloodshed	2	Years of bloodshed.	authored	-	-	-	-
 impale	1	The spear impaled the wolf.	authored	-	-	-	-
 impale	2	He was impaled on an iron spike.	authored	-	-	-	-
 cleave	1	One stroke of the axe cleaved the shield in two.	authored	-	-	-	-
@@ -33553,6 +33595,8 @@ behead	1	The king ordered the traitor beheaded.	authored	-	-	-	-
 behead	2	He beheaded the serpent with one swing.	authored	-	-	-	-
 decapitate	1	The blade decapitated the statue.	authored	-	-	-	-
 decapitate	2	In the legend, the hero decapitates the monster.	authored	-	-	-	-
+rupture	1	The pipe ruptured under pressure.	authored	-	-	-	-
+rupture	2	The battle caused a rupture between the clans.	authored	-	-	-	-
 smite	1	The gods will smite you for this.	authored	-	-	-	-
 smite	2	He smote the giant with his hammer.	authored	-	-	-	-
 pummel	1	He pummeled the bag until his arms ached.	authored	-	-	-	-
@@ -33563,16 +33607,18 @@ thrash	1	The dragon thrashed its tail.	authored	-	-	-	-
 thrash	2	Our team got thrashed last night.	authored	-	-	-	-
 flail	1	He flailed his arms in the water.	authored	-	-	-	-
 flail	2	The knight swung a spiked flail.	authored	-	-	-	-
-grapple	1	The two warriors grappled in the mud.	authored	-	-	-	-
-grapple	2	We're still grappling with the problem.	authored	-	-	-	-
-wrestle	1	He wrestled the bandit to the ground.	authored	-	-	-	-
-wrestle	2	She wrestled with the decision all night.	authored	-	-	-	-
-shove	1	He shoved me out of the way.	authored	-	-	-	-
-shove	2	She shoved the letter into her pocket.	authored	-	-	-	-
 hurl	1	He hurled a fireball at the gate.	authored	-	-	-	-
 hurl	2	They hurled insults at each other.	authored	-	-	-	-
 fling	1	She flung the door open.	authored	-	-	-	-
 fling	2	He flung himself onto the bed.	authored	-	-	-	-
+maul	1	The hunter was mauled by a bear.	authored	-	-	-	-
+maul	2	The critics mauled the movie.	authored	-	-	-	-
+gore	1	He was gored by a bull.	authored	-	-	-	-
+gore	2	The movie had too much gore.	authored	-	-	-	-
+trample	1	The horses trampled the crops.	authored	-	-	-	-
+trample	2	Don't trample on people's feelings.	authored	-	-	-	-
+shove	1	He shoved me out of the way.	authored	-	-	-	-
+shove	2	She shoved the letter into her pocket.	authored	-	-	-	-
 heave	1	They heaved the boulder aside.	authored	-	-	-	-
 heave	2	His chest heaved as he caught his breath.	authored	-	-	-	-
 brandish	1	He brandished a sword at the crowd.	authored	-	-	-	-
@@ -33587,6 +33633,36 @@ nock	1	She nocked an arrow and drew the bow.	authored	-	-	-	-
 nock	2	Nock, draw, and release.	authored	-	-	-	-
 volley	1	A volley of arrows darkened the sky.	authored	-	-	-	-
 volley	2	He faced a volley of questions.	authored	-	-	-	-
+besiege	1	The army besieged the city for months.	authored	-	-	-	-
+besiege	2	She was besieged by reporters.	authored	-	-	-	-
+outflank	1	The cavalry outflanked the enemy.	authored	-	-	-	-
+outflank	2	They outflanked their rivals with a better offer.	authored	-	-	-	-
+outmaneuver	1	She outmaneuvered every rival at court.	authored	-	-	-	-
+outmaneuver	2	We were outmaneuvered.	authored	-	-	-	-
+decimate	1	The plague decimated the population.	authored	-	-	-	-
+decimate	2	The storm decimated the crops.	authored	-	-	-	-
+eradicate	1	They vowed to eradicate the demon sect.	authored	-	-	-	-
+eradicate	2	The disease has been eradicated.	authored	-	-	-	-
+exterminate	1	The emperor ordered the clan exterminated.	authored	-	-	-	-
+exterminate	2	We had to exterminate the termites.	authored	-	-	-	-
+mutiny	1	The crew staged a mutiny.	authored	-	-	-	-
+mutiny	2	Mutiny on the ship.	authored	-	-	-	-
+mercenary	1	They hired mercenaries to fight.	authored	-	-	-	-
+mercenary	2	A mercenary attitude.	authored	-	-	-	-
+sentry	1	A sentry stood at the gate.	authored	-	-	-	-
+sentry	2	Sentries were posted.	authored	-	-	-	-
+army	1	The army marched north.	authored	-	-	-	-
+army	2	An army of fans.	authored	-	-	-	-
+troops	1	Troops surrounded the city.	authored	-	-	-	-
+troops	2	Send in the troops.	authored	-	-	-	-
+rearguard	1	The rearguard held off the enemy.	authored	-	-	-	-
+rearguard	2	A rearguard action.	authored	-	-	-	-
+war	1	War broke out between the clans.	authored	-	-	-	-
+war	2	The war lasted ten years.	authored	-	-	-	-
+skirmish	1	A skirmish at the border.	authored	-	-	-	-
+skirmish	2	A brief skirmish.	authored	-	-	-	-
+truce	1	They agreed to a truce.	authored	-	-	-	-
+truce	2	Let's call a truce.	authored	-	-	-	-
 pounce	1	The tiger pounced on its prey.	authored	-	-	-	-
 pounce	2	She pounced on the chance.	authored	-	-	-	-
 somersault	1	He somersaulted over the wall.	authored	-	-	-	-
@@ -33603,10 +33679,32 @@ stumble	1	She stumbled over a root.	authored	-	-	-	-
 stumble	2	They stumbled upon a hidden cave.	authored	-	-	-	-
 totter	1	The old man tottered down the steps.	authored	-	-	-	-
 totter	2	The empire was tottering on the brink.	authored	-	-	-	-
-sway	1	The trees swayed in the wind.	authored	-	-	-	-
-sway	2	His speech swayed the council.	authored	-	-	-	-
 teeter	1	He teetered on the edge of the cliff.	authored	-	-	-	-
 teeter	2	The kingdom teetered on the brink of war.	authored	-	-	-	-
+swoop	1	The eagle swooped down on its prey.	authored	-	-	-	-
+swoop	2	Police swooped in at dawn.	authored	-	-	-	-
+hurtle	1	A boulder hurtled down the mountain.	authored	-	-	-	-
+hurtle	2	We were hurtling toward disaster.	authored	-	-	-	-
+careen	1	The cart careened down the hill.	authored	-	-	-	-
+careen	2	The car careened off the road.	authored	-	-	-	-
+skid	1	The horse skidded on the ice.	authored	-	-	-	-
+skid	2	The car skidded off the road.	authored	-	-	-	-
+slither	1	A snake slithered across the path.	authored	-	-	-	-
+slither	2	He slithered down the rope.	authored	-	-	-	-
+prowl	1	Wolves prowl these woods at night.	authored	-	-	-	-
+prowl	2	He prowled the halls, unable to sleep.	authored	-	-	-	-
+skulk	1	He skulked in the shadows.	authored	-	-	-	-
+skulk	2	Stop skulking around and come in.	authored	-	-	-	-
+tiptoe	1	She tiptoed past the sleeping guard.	authored	-	-	-	-
+tiptoe	2	We tiptoed out of the room.	authored	-	-	-	-
+flit	1	A shadow flitted across the window.	authored	-	-	-	-
+flit	2	Fireflies flitted over the grass.	authored	-	-	-	-
+whirl	1	She whirled around to face him.	authored	-	-	-	-
+whirl	2	My head is in a whirl.	authored	-	-	-	-
+twirl	1	She twirled her staff with ease.	authored	-	-	-	-
+twirl	2	He twirled his mustache.	authored	-	-	-	-
+sway	1	The trees swayed in the wind.	authored	-	-	-	-
+sway	2	His speech swayed the council.	authored	-	-	-	-
 topple	1	The statue toppled over.	authored	-	-	-	-
 topple	2	The rebels toppled the emperor.	authored	-	-	-	-
 crumple	1	He crumpled to the ground.	authored	-	-	-	-
@@ -33633,52 +33731,6 @@ cringe	1	He cringed at the blow.	authored	-	-	-	-
 cringe	2	That video made me cringe.	authored	-	-	-	-
 scatter	1	The soldiers scattered in all directions.	authored	-	-	-	-
 scatter	2	Scatter the seeds evenly.	authored	-	-	-	-
-besiege	1	The army besieged the city for months.	authored	-	-	-	-
-besiege	2	She was besieged by reporters.	authored	-	-	-	-
-outflank	1	The cavalry outflanked the enemy.	authored	-	-	-	-
-outflank	2	They outflanked their rivals with a better offer.	authored	-	-	-	-
-outmaneuver	1	She outmaneuvered every rival at court.	authored	-	-	-	-
-outmaneuver	2	We were outmaneuvered.	authored	-	-	-	-
-overpower	1	The guards overpowered the intruder.	authored	-	-	-	-
-overpower	2	The smell was overpowering.	authored	-	-	-	-
-subdue	1	It took three men to subdue him.	authored	-	-	-	-
-subdue	2	The empire subdued the rebel tribes.	authored	-	-	-	-
-restrain	1	Two guards restrained the prisoner.	authored	-	-	-	-
-restrain	2	She restrained herself from laughing.	authored	-	-	-	-
-choke	1	He choked on a bone.	authored	-	-	-	-
-choke	2	She choked back tears.	authored	-	-	-	-
-strangle	1	He tried to strangle her.	authored	-	-	-	-
-strangle	2	The new tax strangled small businesses.	authored	-	-	-	-
-maul	1	The hunter was mauled by a bear.	authored	-	-	-	-
-maul	2	The critics mauled the movie.	authored	-	-	-	-
-gore	1	He was gored by a bull.	authored	-	-	-	-
-gore	2	The movie had too much gore.	authored	-	-	-	-
-trample	1	The horses trampled the crops.	authored	-	-	-	-
-trample	2	Don't trample on people's feelings.	authored	-	-	-	-
-rupture	1	The pipe ruptured under pressure.	authored	-	-	-	-
-rupture	2	The battle caused a rupture between the clans.	authored	-	-	-	-
-repel	1	The defenders repelled the attack.	authored	-	-	-	-
-repel	2	This spray repels mosquitoes.	authored	-	-	-	-
-repulse	1	They repulsed the invaders at the river.	authored	-	-	-	-
-repulse	2	I was repulsed by the smell.	authored	-	-	-	-
-block	1	He blocked the strike with his staff.	authored	-	-	-	-
-block	2	The road is blocked.	authored	-	-	-	-
-retaliate	1	If you attack, they will retaliate.	authored	-	-	-	-
-retaliate	2	The clan retaliated by burning the village.	authored	-	-	-	-
-avenge	1	He swore to avenge his father.	authored	-	-	-	-
-avenge	2	She avenged her master's death.	authored	-	-	-	-
-slay	1	The knight slew the dragon.	authored	-	-	-	-
-slay	2	She slayed that performance.	authored	-	-	-	-
-vanquish	1	The hero vanquished the demon lord.	authored	-	-	-	-
-vanquish	2	He vanquished his fears.	authored	-	-	-	-
-annihilate	1	The army was annihilated.	authored	-	-	-	-
-annihilate	2	We annihilated them in the finals.	authored	-	-	-	-
-decimate	1	The plague decimated the population.	authored	-	-	-	-
-decimate	2	The storm decimated the crops.	authored	-	-	-	-
-eradicate	1	They vowed to eradicate the demon sect.	authored	-	-	-	-
-eradicate	2	The disease has been eradicated.	authored	-	-	-	-
-exterminate	1	The emperor ordered the clan exterminated.	authored	-	-	-	-
-exterminate	2	We had to exterminate the termites.	authored	-	-	-	-
 engulf	1	Flames engulfed the palace.	authored	-	-	-	-
 engulf	2	Panic engulfed the crowd.	authored	-	-	-	-
 incinerate	1	The dragon's breath incinerated the bridge.	authored	-	-	-	-
@@ -33693,38 +33745,32 @@ detonate	1	The talisman detonated in a flash of light.	authored	-	-	-	-
 detonate	2	They detonated the bomb safely.	authored	-	-	-	-
 erupt	1	The volcano erupted without warning.	authored	-	-	-	-
 erupt	2	The crowd erupted in cheers.	authored	-	-	-	-
-swoop	1	The eagle swooped down on its prey.	authored	-	-	-	-
-swoop	2	Police swooped in at dawn.	authored	-	-	-	-
+ricochet	1	The arrow ricocheted off his armor.	authored	-	-	-	-
+ricochet	2	The bullet ricocheted off the wall.	authored	-	-	-	-
+unleash	1	He unleashed a storm of fire.	authored	-	-	-	-
+unleash	2	She unleashed her anger.	authored	-	-	-	-
+siphon	1	The demon siphoned his life force.	authored	-	-	-	-
+siphon	2	He siphoned money from the company.	authored	-	-	-	-
+imbue	1	The blade was imbued with lightning.	authored	-	-	-	-
+imbue	2	Imbued with courage.	authored	-	-	-	-
+infuse	1	She infused the pill with spiritual energy.	authored	-	-	-	-
+infuse	2	Infuse the tea for five minutes.	authored	-	-	-	-
+smelt	1	They smelted the ore into iron.	authored	-	-	-	-
+smelt	2	Smelting copper.	authored	-	-	-	-
+purify	1	The priest purified the temple.	authored	-	-	-	-
+purify	2	Purify the water before drinking.	authored	-	-	-	-
+cleanse	1	She cleansed the wound.	authored	-	-	-	-
+cleanse	2	Cleanse your mind.	authored	-	-	-	-
+taint	1	The water was tainted with poison.	authored	-	-	-	-
+taint	2	The taint of corruption.	authored	-	-	-	-
 hover	1	A strange light hovered above the lake.	authored	-	-	-	-
 hover	2	Stop hovering over me.	authored	-	-	-	-
 levitate	1	The monk levitated above the floor.	authored	-	-	-	-
 levitate	2	She levitated the stone with her mind.	authored	-	-	-	-
-hurtle	1	A boulder hurtled down the mountain.	authored	-	-	-	-
-hurtle	2	We were hurtling toward disaster.	authored	-	-	-	-
-careen	1	The cart careened down the hill.	authored	-	-	-	-
-careen	2	The car careened off the road.	authored	-	-	-	-
-ricochet	1	The arrow ricocheted off his armor.	authored	-	-	-	-
-ricochet	2	The bullet ricocheted off the wall.	authored	-	-	-	-
-skid	1	The horse skidded on the ice.	authored	-	-	-	-
-skid	2	The car skidded off the road.	authored	-	-	-	-
-slither	1	A snake slithered across the path.	authored	-	-	-	-
-slither	2	He slithered down the rope.	authored	-	-	-	-
-prowl	1	Wolves prowl these woods at night.	authored	-	-	-	-
-prowl	2	He prowled the halls, unable to sleep.	authored	-	-	-	-
 lurk	1	Danger lurks in the dark forest.	authored	-	-	-	-
 lurk	2	Something was lurking behind the door.	authored	-	-	-	-
-skulk	1	He skulked in the shadows.	authored	-	-	-	-
-skulk	2	Stop skulking around and come in.	authored	-	-	-	-
-tiptoe	1	She tiptoed past the sleeping guard.	authored	-	-	-	-
-tiptoe	2	We tiptoed out of the room.	authored	-	-	-	-
 loom	1	A dark castle loomed ahead.	authored	-	-	-	-
 loom	2	Exams are looming.	authored	-	-	-	-
-flit	1	A shadow flitted across the window.	authored	-	-	-	-
-flit	2	Fireflies flitted over the grass.	authored	-	-	-	-
-whirl	1	She whirled around to face him.	authored	-	-	-	-
-whirl	2	My head is in a whirl.	authored	-	-	-	-
-twirl	1	She twirled her staff with ease.	authored	-	-	-	-
-twirl	2	He twirled his mustache.	authored	-	-	-	-
 sneer	1	He sneered at the young disciple.	authored	-	-	-	-
 sneer	2	"""You call that a sword?"" she sneered."	authored	-	-	-	-
 scoff	1	The elders scoffed at his claim.	authored	-	-	-	-
@@ -33791,18 +33837,6 @@ chant	1	The monks chanted in the temple.	authored	-	-	-	-
 chant	2	The crowd chanted his name.	authored	-	-	-	-
 intone	1	The priest intoned a prayer.	authored	-	-	-	-
 intone	2	"""Kneel,"" the elder intoned."	authored	-	-	-	-
-quip	1	"""Nice hat,"" she quipped."	authored	-	-	-	-
-quip	2	He's always ready with a quip.	authored	-	-	-	-
-jeer	1	The crowd jeered at the losing fighter.	authored	-	-	-	-
-jeer	2	He was greeted with jeers.	authored	-	-	-	-
-deride	1	His ideas were derided as foolish.	authored	-	-	-	-
-deride	2	They derided him as a coward.	authored	-	-	-	-
-belittle	1	Don't belittle her achievements.	authored	-	-	-	-
-belittle	2	He always belittles others.	authored	-	-	-	-
-scorn	1	She looked at him with scorn.	authored	-	-	-	-
-scorn	2	He scorned their offer.	authored	-	-	-	-
-disdain	1	She regarded the servants with disdain.	authored	-	-	-	-
-disdain	2	He disdained to answer.	authored	-	-	-	-
 glower	1	He glowered at the intruder.	authored	-	-	-	-
 glower	2	She sat glowering in the corner.	authored	-	-	-	-
 scowl	1	He scowled at the noise.	authored	-	-	-	-
@@ -33829,10 +33863,84 @@ shudder	1	She shuddered at the thought.	authored	-	-	-	-
 shudder	2	The ground shuddered beneath us.	authored	-	-	-	-
 bristle	1	The cat's fur bristled.	authored	-	-	-	-
 bristle	2	He bristled at the insult.	authored	-	-	-	-
+quip	1	"""Nice hat,"" she quipped."	authored	-	-	-	-
+quip	2	He's always ready with a quip.	authored	-	-	-	-
+jeer	1	The crowd jeered at the losing fighter.	authored	-	-	-	-
+jeer	2	He was greeted with jeers.	authored	-	-	-	-
+deride	1	His ideas were derided as foolish.	authored	-	-	-	-
+deride	2	They derided him as a coward.	authored	-	-	-	-
+belittle	1	Don't belittle her achievements.	authored	-	-	-	-
+belittle	2	He always belittles others.	authored	-	-	-	-
+scorn	1	She looked at him with scorn.	authored	-	-	-	-
+scorn	2	He scorned their offer.	authored	-	-	-	-
+disdain	1	She regarded the servants with disdain.	authored	-	-	-	-
+disdain	2	He disdained to answer.	authored	-	-	-	-
 seethe	1	He seethed with rage.	authored	-	-	-	-
 seethe	2	The city was seething with unrest.	authored	-	-	-	-
 fume	1	She was fuming after the meeting.	authored	-	-	-	-
 fume	2	Toxic fumes filled the cave.	authored	-	-	-	-
+coldly	1	"""Leave,"" she said coldly."	authored	-	-	-	-
+coldly	2	He smiled coldly.	authored	-	-	-	-
+icily	1	She stared at him icily.	authored	-	-	-	-
+icily	2	"""No,"" he said icily."	authored	-	-	-	-
+indifferently	1	He shrugged indifferently.	authored	-	-	-	-
+indifferently	2	She glanced at him indifferently.	authored	-	-	-	-
+casually	1	He casually mentioned it.	authored	-	-	-	-
+casually	2	Dress casually.	authored	-	-	-	-
+calmly	1	She calmly drew her sword.	authored	-	-	-	-
+calmly	2	Speak calmly.	authored	-	-	-	-
+serenely	1	She smiled serenely.	authored	-	-	-	-
+serenely	2	The lake lay serenely.	authored	-	-	-	-
+tenderly	1	He kissed her tenderly.	authored	-	-	-	-
+tenderly	2	She tenderly held the baby.	authored	-	-	-	-
+warmly	1	They greeted us warmly.	authored	-	-	-	-
+warmly	2	Dress warmly.	authored	-	-	-	-
+fondly	1	I remember him fondly.	authored	-	-	-	-
+fondly	2	She smiled fondly.	authored	-	-	-	-
+bitterly	1	She wept bitterly.	authored	-	-	-	-
+bitterly	2	Bitterly cold.	authored	-	-	-	-
+sorrowfully	1	He shook his head sorrowfully.	authored	-	-	-	-
+sorrowfully	2	She looked at him sorrowfully.	authored	-	-	-	-
+mournfully	1	The wolf howled mournfully.	authored	-	-	-	-
+mournfully	2	She sighed mournfully.	authored	-	-	-	-
+wistfully	1	She gazed wistfully at the sea.	authored	-	-	-	-
+wistfully	2	He smiled wistfully.	authored	-	-	-	-
+eagerly	1	The disciples listened eagerly.	authored	-	-	-	-
+eagerly	2	Eagerly awaited.	authored	-	-	-	-
+anxiously	1	She waited anxiously.	authored	-	-	-	-
+anxiously	2	He glanced anxiously at the door.	authored	-	-	-	-
+nervously	1	He laughed nervously.	authored	-	-	-	-
+nervously	2	She nervously bit her lip.	authored	-	-	-	-
+solemnly	1	He solemnly swore to protect her.	authored	-	-	-	-
+solemnly	2	They bowed solemnly.	authored	-	-	-	-
+gravely	1	"""This is serious,"" he said gravely."	authored	-	-	-	-
+gravely	2	Gravely injured.	authored	-	-	-	-
+harshly	1	He was harshly punished.	authored	-	-	-	-
+harshly	2	She laughed harshly.	authored	-	-	-	-
+coolly	1	She coolly replied.	authored	-	-	-	-
+coolly	2	He coolly ignored them.	authored	-	-	-	-
+dryly	1	"""How original,"" she said dryly."	authored	-	-	-	-
+dryly	2	He smiled dryly.	authored	-	-	-	-
+wryly	1	He smiled wryly.	authored	-	-	-	-
+wryly	2	"""Of course,"" she said wryly."	authored	-	-	-	-
+sarcastically	1	"""Great job,"" he said sarcastically."	authored	-	-	-	-
+sarcastically	2	She laughed sarcastically.	authored	-	-	-	-
+mockingly	1	He bowed mockingly.	authored	-	-	-	-
+mockingly	2	She smiled mockingly.	authored	-	-	-	-
+scornfully	1	She laughed scornfully.	authored	-	-	-	-
+scornfully	2	He looked at them scornfully.	authored	-	-	-	-
+contemptuously	1	He tossed the coin contemptuously.	authored	-	-	-	-
+contemptuously	2	She glanced at him contemptuously.	authored	-	-	-	-
+disdainfully	1	She sniffed disdainfully.	authored	-	-	-	-
+disdainfully	2	He looked down disdainfully.	authored	-	-	-	-
+haughtily	1	She turned away haughtily.	authored	-	-	-	-
+haughtily	2	"""I'm the young master,"" he said haughtily."	authored	-	-	-	-
+arrogantly	1	He arrogantly dismissed their concerns.	authored	-	-	-	-
+arrogantly	2	She smiled arrogantly.	authored	-	-	-	-
+smugly	1	He smiled smugly.	authored	-	-	-	-
+smugly	2	She smugly crossed her arms.	authored	-	-	-	-
+victoriously	1	He raised his sword victoriously.	authored	-	-	-	-
+victoriously	2	They returned victoriously.	authored	-	-	-	-
 beseech	1	I beseech you, spare my son.	authored	-	-	-	-
 beseech	2	She beseeched the gods for mercy.	authored	-	-	-	-
 implore	1	He implored her to stay.	authored	-	-	-	-
@@ -33897,18 +34005,6 @@ imperious	1	She waved her hand in an imperious gesture.	authored	-	-	-	-
 imperious	2	"""Leave us,"" he said in an imperious tone."	authored	-	-	-	-
 bossy	1	My older sister is so bossy.	authored	-	-	-	-
 bossy	2	Don't be bossy with your friends.	authored	-	-	-	-
-merciless	1	The merciless general spared no one.	authored	-	-	-	-
-merciless	2	The sun was merciless.	authored	-	-	-	-
-pitiless	1	He stared at her with pitiless eyes.	authored	-	-	-	-
-pitiless	2	It was a pitiless winter.	authored	-	-	-	-
-heartless	1	How could you be so heartless?	authored	-	-	-	-
-heartless	2	It was a heartless decision.	authored	-	-	-	-
-cold-blooded	1	He's a cold-blooded killer.	authored	-	-	-	-
-cold-blooded	2	Snakes are cold-blooded animals.	authored	-	-	-	-
-sadistic	1	The sadistic jailer enjoyed their pain.	authored	-	-	-	-
-sadistic	2	That was a sadistic joke.	authored	-	-	-	-
-malevolent	1	A malevolent spirit haunted the house.	authored	-	-	-	-
-malevolent	2	She gave him a malevolent glare.	authored	-	-	-	-
 treacherous	1	The treacherous advisor betrayed the king.	authored	-	-	-	-
 treacherous	2	The mountain path is treacherous in winter.	authored	-	-	-	-
 deceitful	1	He's a deceitful little snake.	authored	-	-	-	-
@@ -33925,12 +34021,84 @@ avaricious	1	The avaricious merchant cheated everyone.	authored	-	-	-	-
 avaricious	2	He was avaricious and cruel.	authored	-	-	-	-
 covetous	1	He cast a covetous glance at the sword.	authored	-	-	-	-
 covetous	2	Covetous eyes followed the treasure.	authored	-	-	-	-
-ravenous	1	I'm ravenous after that hike.	authored	-	-	-	-
-ravenous	2	The ravenous wolves circled the camp.	authored	-	-	-	-
 insatiable	1	He had an insatiable thirst for power.	authored	-	-	-	-
 insatiable	2	Her curiosity is insatiable.	authored	-	-	-	-
 lustful	1	He gave her a lustful look.	authored	-	-	-	-
 lustful	2	The lustful lord was hated by all.	authored	-	-	-	-
+coerce	1	He was coerced into signing.	authored	-	-	-	-
+coerce	2	Don't coerce people.	authored	-	-	-	-
+compel	1	The law compels us to pay taxes.	authored	-	-	-	-
+compel	2	I felt compelled to help.	authored	-	-	-	-
+subjugate	1	The empire subjugated its neighbors.	authored	-	-	-	-
+subjugate	2	Subjugated peoples.	authored	-	-	-	-
+enslave	1	The demon enslaved the villagers.	authored	-	-	-	-
+enslave	2	Enslaved by addiction.	authored	-	-	-	-
+persecute	1	They were persecuted for their faith.	authored	-	-	-	-
+persecute	2	Stop persecuting him.	authored	-	-	-	-
+ostracize	1	He was ostracized by the sect.	authored	-	-	-	-
+ostracize	2	She felt ostracized at school.	authored	-	-	-	-
+shun	1	The villagers shunned the witch.	authored	-	-	-	-
+shun	2	Shun bad company.	authored	-	-	-	-
+forsake	1	He forsook his family for power.	authored	-	-	-	-
+forsake	2	Never forsake your friends.	authored	-	-	-	-
+betray	1	He betrayed his master.	authored	-	-	-	-
+betray	2	Her voice betrayed her fear.	authored	-	-	-	-
+deceive	1	Appearances can deceive.	authored	-	-	-	-
+deceive	2	He deceived everyone.	authored	-	-	-	-
+delude	1	Don't delude yourself.	authored	-	-	-	-
+delude	2	He deluded the crowd.	authored	-	-	-	-
+beguile	1	She beguiled him with her charm.	authored	-	-	-	-
+beguile	2	A beguiling smile.	authored	-	-	-	-
+ensnare	1	The spider ensnared the fly.	authored	-	-	-	-
+ensnare	2	Ensnared in a trap.	authored	-	-	-	-
+entrap	1	They tried to entrap him.	authored	-	-	-	-
+entrap	2	Entrapped by lies.	authored	-	-	-	-
+entice	1	They enticed him with gold.	authored	-	-	-	-
+entice	2	An enticing offer.	authored	-	-	-	-
+tempt	1	Don't tempt me.	authored	-	-	-	-
+tempt	2	I'm tempted to quit.	authored	-	-	-	-
+seduce	1	She tried to seduce the prince.	authored	-	-	-	-
+seduce	2	Seduced by power.	authored	-	-	-	-
+merciless	1	The merciless general spared no one.	authored	-	-	-	-
+merciless	2	The sun was merciless.	authored	-	-	-	-
+pitiless	1	He stared at her with pitiless eyes.	authored	-	-	-	-
+pitiless	2	It was a pitiless winter.	authored	-	-	-	-
+heartless	1	How could you be so heartless?	authored	-	-	-	-
+heartless	2	It was a heartless decision.	authored	-	-	-	-
+cold-blooded	1	He's a cold-blooded killer.	authored	-	-	-	-
+cold-blooded	2	Snakes are cold-blooded animals.	authored	-	-	-	-
+sadistic	1	The sadistic jailer enjoyed their pain.	authored	-	-	-	-
+sadistic	2	That was a sadistic joke.	authored	-	-	-	-
+malevolent	1	A malevolent spirit haunted the house.	authored	-	-	-	-
+malevolent	2	She gave him a malevolent glare.	authored	-	-	-	-
+ravenous	1	I'm ravenous after that hike.	authored	-	-	-	-
+ravenous	2	The ravenous wolves circled the camp.	authored	-	-	-	-
+formidable	1	She is a formidable opponent.	authored	-	-	-	-
+formidable	2	The task ahead is formidable.	authored	-	-	-	-
+fearsome	1	The fearsome beast guarded the cave.	authored	-	-	-	-
+fearsome	2	He has a fearsome reputation.	authored	-	-	-	-
+dreadful	1	A dreadful silence fell over the hall.	authored	-	-	-	-
+dreadful	2	The food was dreadful.	authored	-	-	-	-
+baleful	1	The demon fixed him with a baleful stare.	authored	-	-	-	-
+baleful	2	A baleful influence.	authored	-	-	-	-
+hellish	1	A hellish landscape of fire.	authored	-	-	-	-
+hellish	2	The commute was hellish.	authored	-	-	-	-
+infernal	1	The infernal flames of the underworld.	authored	-	-	-	-
+infernal	2	Turn off that infernal noise!	authored	-	-	-	-
+forsaken	1	A forsaken village.	authored	-	-	-	-
+forsaken	2	He felt forsaken by the gods.	authored	-	-	-	-
+godforsaken	1	What are we doing in this godforsaken place?	authored	-	-	-	-
+godforsaken	2	A godforsaken town.	authored	-	-	-	-
+turbulent	1	Turbulent waters.	authored	-	-	-	-
+turbulent	2	A turbulent period in history.	authored	-	-	-	-
+grisly	1	A grisly discovery.	authored	-	-	-	-
+grisly	2	A grisly murder.	authored	-	-	-	-
+gory	1	A gory battle scene.	authored	-	-	-	-
+gory	2	Spare me the gory details.	authored	-	-	-	-
+macabre	1	A macabre sense of humor.	authored	-	-	-	-
+macabre	2	Macabre stories.	authored	-	-	-	-
+ghastly	1	A ghastly sight.	authored	-	-	-	-
+ghastly	2	He looked ghastly.	authored	-	-	-	-
 sulky	1	The prince was sulky all day.	authored	-	-	-	-
 sulky	2	Don't be so sulky.	authored	-	-	-	-
 brooding	1	He's the brooding, silent type.	authored	-	-	-	-
@@ -33957,6 +34125,24 @@ cheeky	1	Don't be cheeky with me.	authored	-	-	-	-
 cheeky	2	She gave him a cheeky grin.	authored	-	-	-	-
 brash	1	The brash young officer ignored orders.	authored	-	-	-	-
 brash	2	His brash style annoyed the elders.	authored	-	-	-	-
+aloof	1	She seems aloof, but she's just shy.	authored	-	-	-	-
+aloof	2	He stood aloof from the crowd.	authored	-	-	-	-
+indifferent	1	He was indifferent to their suffering.	authored	-	-	-	-
+indifferent	2	The food was indifferent.	authored	-	-	-	-
+apathetic	1	Young voters are often apathetic.	authored	-	-	-	-
+apathetic	2	She was apathetic about the whole thing.	authored	-	-	-	-
+austere	1	The austere master never smiled.	authored	-	-	-	-
+austere	2	They lived in an austere stone room.	authored	-	-	-	-
+solemn	1	He made a solemn vow.	authored	-	-	-	-
+solemn	2	The funeral was solemn and quiet.	authored	-	-	-	-
+taciturn	1	The taciturn guard rarely spoke.	authored	-	-	-	-
+taciturn	2	He was taciturn by nature.	authored	-	-	-	-
+reticent	1	She was reticent about her past.	authored	-	-	-	-
+reticent	2	He's reticent with strangers.	authored	-	-	-	-
+introverted	1	He's introverted but kind.	authored	-	-	-	-
+introverted	2	Introverted people need time alone.	authored	-	-	-	-
+inscrutable	1	His face was inscrutable.	authored	-	-	-	-
+inscrutable	2	The inscrutable smile of the old master.	authored	-	-	-	-
 reckless	1	That was a reckless move.	authored	-	-	-	-
 reckless	2	He's a reckless driver.	authored	-	-	-	-
 impulsive	1	Don't make impulsive decisions.	authored	-	-	-	-
@@ -33973,22 +34159,6 @@ unruly	1	The unruly crowd broke through the gate.	authored	-	-	-	-
 unruly	2	He has unruly hair.	authored	-	-	-	-
 defiant	1	She raised her chin in a defiant gesture.	authored	-	-	-	-
 defiant	2	He remained defiant to the end.	authored	-	-	-	-
-aloof	1	She seems aloof, but she's just shy.	authored	-	-	-	-
-aloof	2	He stood aloof from the crowd.	authored	-	-	-	-
-indifferent	1	He was indifferent to their suffering.	authored	-	-	-	-
-indifferent	2	The food was indifferent.	authored	-	-	-	-
-apathetic	1	Young voters are often apathetic.	authored	-	-	-	-
-apathetic	2	She was apathetic about the whole thing.	authored	-	-	-	-
-austere	1	The austere master never smiled.	authored	-	-	-	-
-austere	2	They lived in an austere stone room.	authored	-	-	-	-
-solemn	1	He made a solemn vow.	authored	-	-	-	-
-solemn	2	The funeral was solemn and quiet.	authored	-	-	-	-
-formidable	1	She is a formidable opponent.	authored	-	-	-	-
-formidable	2	The task ahead is formidable.	authored	-	-	-	-
-fearsome	1	The fearsome beast guarded the cave.	authored	-	-	-	-
-fearsome	2	He has a fearsome reputation.	authored	-	-	-	-
-dreadful	1	A dreadful silence fell over the hall.	authored	-	-	-	-
-dreadful	2	The food was dreadful.	authored	-	-	-	-
 valiant	1	The valiant knight defended the gate alone.	authored	-	-	-	-
 valiant	2	They made a valiant effort.	authored	-	-	-	-
 gallant	1	A gallant young swordsman came to her rescue.	authored	-	-	-	-
@@ -34051,14 +34221,6 @@ revered	1	He was a revered master of the sword.	authored	-	-	-	-
 revered	2	The revered founder of the sect.	authored	-	-	-	-
 esteemed	1	Our esteemed guests have arrived.	authored	-	-	-	-
 esteemed	2	She's an esteemed scholar.	authored	-	-	-	-
-taciturn	1	The taciturn guard rarely spoke.	authored	-	-	-	-
-taciturn	2	He was taciturn by nature.	authored	-	-	-	-
-reticent	1	She was reticent about her past.	authored	-	-	-	-
-reticent	2	He's reticent with strangers.	authored	-	-	-	-
-introverted	1	He's introverted but kind.	authored	-	-	-	-
-introverted	2	Introverted people need time alone.	authored	-	-	-	-
-inscrutable	1	His face was inscrutable.	authored	-	-	-	-
-inscrutable	2	The inscrutable smile of the old master.	authored	-	-	-	-
 horror	1	She watched in horror as the tower fell.	authored	-	-	-	-
 horror	2	I love horror movies.	authored	-	-	-	-
 fright	1	You gave me a fright!	authored	-	-	-	-
@@ -34069,6 +34231,18 @@ apprehension	1	He felt a growing apprehension.	authored	-	-	-	-
 apprehension	2	The apprehension of the thief.	authored	-	-	-	-
 unease	1	A sense of unease filled the camp.	authored	-	-	-	-
 unease	2	I felt a vague unease.	authored	-	-	-	-
+bewilderment	1	He stared in bewilderment.	authored	-	-	-	-
+bewilderment	2	To my bewilderment, the door was open.	authored	-	-	-	-
+perplexity	1	She frowned in perplexity.	authored	-	-	-	-
+perplexity	2	The perplexities of life.	authored	-	-	-	-
+astonishment	1	To everyone's astonishment, he won.	authored	-	-	-	-
+astonishment	2	She gasped in astonishment.	authored	-	-	-	-
+amazement	1	They watched in amazement.	authored	-	-	-	-
+amazement	2	Much to my amazement, it worked.	authored	-	-	-	-
+disbelief	1	He shook his head in disbelief.	authored	-	-	-	-
+disbelief	2	She stared in disbelief.	authored	-	-	-	-
+dismay	1	To her dismay, the gate was locked.	authored	-	-	-	-
+dismay	2	The news filled him with dismay.	authored	-	-	-	-
 agony	1	He screamed in agony.	authored	-	-	-	-
 agony	2	The waiting was agony.	authored	-	-	-	-
 loneliness	1	Years of loneliness on the mountain changed him.	authored	-	-	-	-
@@ -34081,6 +34255,12 @@ embarrassment	1	His face turned red with embarrassment.	authored	-	-	-	-
 embarrassment	2	He's an embarrassment to the family.	authored	-	-	-	-
 mortification	1	To his mortification, he tripped in front of the court.	authored	-	-	-	-
 mortification	2	She felt utter mortification.	authored	-	-	-	-
+apathy	1	Voter apathy is a big problem.	authored	-	-	-	-
+apathy	2	He watched with apathy.	authored	-	-	-	-
+exhaustion	1	He collapsed from exhaustion.	authored	-	-	-	-
+exhaustion	2	The exhaustion of resources.	authored	-	-	-	-
+weariness	1	A deep weariness settled over him.	authored	-	-	-	-
+weariness	2	She felt the weariness of years.	authored	-	-	-	-
 indignation	1	She trembled with indignation.	authored	-	-	-	-
 indignation	2	His words drew cries of indignation.	authored	-	-	-	-
 outrage	1	The massacre caused public outrage.	authored	-	-	-	-
@@ -34097,6 +34277,10 @@ abhorrence	1	She has an abhorrence of violence.	authored	-	-	-	-
 abhorrence	2	His abhorrence of lies.	authored	-	-	-	-
 jealousy	1	Jealousy turned him against his brother.	authored	-	-	-	-
 jealousy	2	She couldn't hide her jealousy.	authored	-	-	-	-
+exasperation	1	She sighed in exasperation.	authored	-	-	-	-
+exasperation	2	He threw up his hands in exasperation.	authored	-	-	-	-
+impatience	1	He tapped his foot with impatience.	authored	-	-	-	-
+impatience	2	Her impatience was obvious.	authored	-	-	-	-
 reverence	1	The disciples bowed with reverence.	authored	-	-	-	-
 reverence	2	They spoke of him with reverence.	authored	-	-	-	-
 admiration	1	She looked at him with admiration.	authored	-	-	-	-
@@ -34129,34 +34313,56 @@ hubris	1	The emperor's hubris destroyed the empire.	authored	-	-	-	-
 hubris	2	Pure hubris.	authored	-	-	-	-
 smugness	1	There was smugness in his smile.	authored	-	-	-	-
 smugness	2	Her smugness annoyed everyone.	authored	-	-	-	-
-bewilderment	1	He stared in bewilderment.	authored	-	-	-	-
-bewilderment	2	To my bewilderment, the door was open.	authored	-	-	-	-
-perplexity	1	She frowned in perplexity.	authored	-	-	-	-
-perplexity	2	The perplexities of life.	authored	-	-	-	-
-astonishment	1	To everyone's astonishment, he won.	authored	-	-	-	-
-astonishment	2	She gasped in astonishment.	authored	-	-	-	-
-amazement	1	They watched in amazement.	authored	-	-	-	-
-amazement	2	Much to my amazement, it worked.	authored	-	-	-	-
-disbelief	1	He shook his head in disbelief.	authored	-	-	-	-
-disbelief	2	She stared in disbelief.	authored	-	-	-	-
-dismay	1	To her dismay, the gate was locked.	authored	-	-	-	-
-dismay	2	The news filled him with dismay.	authored	-	-	-	-
-exasperation	1	She sighed in exasperation.	authored	-	-	-	-
-exasperation	2	He threw up his hands in exasperation.	authored	-	-	-	-
-impatience	1	He tapped his foot with impatience.	authored	-	-	-	-
-impatience	2	Her impatience was obvious.	authored	-	-	-	-
-apathy	1	Voter apathy is a big problem.	authored	-	-	-	-
-apathy	2	He watched with apathy.	authored	-	-	-	-
-exhaustion	1	He collapsed from exhaustion.	authored	-	-	-	-
-exhaustion	2	The exhaustion of resources.	authored	-	-	-	-
-weariness	1	A deep weariness settled over him.	authored	-	-	-	-
-weariness	2	She felt the weariness of years.	authored	-	-	-	-
 magic	1	She used magic to heal the wound.	authored	-	-	-	-
 magic	2	The view was pure magic.	authored	-	-	-	-
 sorcery	1	He was accused of sorcery.	authored	-	-	-	-
 sorcery	2	Dark sorcery protected the tower.	authored	-	-	-	-
 witchcraft	1	She was burned for witchcraft.	authored	-	-	-	-
 witchcraft	2	It felt like witchcraft.	authored	-	-	-	-
+wraith	1	A pale wraith drifted through the ruins.	authored	-	-	-	-
+wraith	2	She looked like a wraith.	authored	-	-	-	-
+specter	1	A specter haunted the castle.	authored	-	-	-	-
+specter	2	The specter of war hung over the land.	authored	-	-	-	-
+apparition	1	A ghostly apparition appeared at the window.	authored	-	-	-	-
+apparition	2	She thought she saw an apparition.	authored	-	-	-	-
+devil	1	He made a deal with the devil.	authored	-	-	-	-
+devil	2	You lucky devil!	authored	-	-	-	-
+fiend	1	A fiend from the underworld.	authored	-	-	-	-
+fiend	2	He's a fitness fiend.	authored	-	-	-	-
+ogre	1	An ogre lived under the bridge.	authored	-	-	-	-
+ogre	2	My boss is an ogre.	authored	-	-	-	-
+goblin	1	Goblins raided the village at night.	authored	-	-	-	-
+goblin	2	A sneaky little goblin.	authored	-	-	-	-
+wyvern	1	A wyvern circled above the mountains.	authored	-	-	-	-
+wyvern	2	The knight's shield showed a wyvern.	authored	-	-	-	-
+phoenix	1	The phoenix rose from the ashes.	authored	-	-	-	-
+phoenix	2	The city rose like a phoenix.	authored	-	-	-	-
+unicorn	1	A white unicorn appeared in the glade.	authored	-	-	-	-
+unicorn	2	The startup became a unicorn.	authored	-	-	-	-
+leviathan	1	A leviathan rose from the deep.	authored	-	-	-	-
+leviathan	2	The company is a corporate leviathan.	authored	-	-	-	-
+behemoth	1	A behemoth crashed through the forest.	authored	-	-	-	-
+behemoth	2	The new stadium is a behemoth.	authored	-	-	-	-
+abomination	1	The creature was an abomination.	authored	-	-	-	-
+abomination	2	This building is an abomination.	authored	-	-	-	-
+undead	1	An army of the undead marched on the city.	authored	-	-	-	-
+undead	2	Undead warriors rose from the graves.	authored	-	-	-	-
+werewolf	1	He turns into a werewolf at the full moon.	authored	-	-	-	-
+werewolf	2	A werewolf howled in the forest.	authored	-	-	-	-
+oracle	1	The oracle foretold his death.	authored	-	-	-	-
+oracle	2	She's the oracle of fashion.	authored	-	-	-	-
+seer	1	The old seer saw the future in the flames.	authored	-	-	-	-
+seer	2	A blind seer.	authored	-	-	-	-
+omen	1	A black crow is a bad omen.	authored	-	-	-	-
+omen	2	The comet was taken as an omen.	authored	-	-	-	-
+portent	1	The eclipse was a portent of doom.	authored	-	-	-	-
+portent	2	Portents of disaster.	authored	-	-	-	-
+rift	1	A rift opened between the worlds.	authored	-	-	-	-
+rift	2	A rift between the two brothers.	authored	-	-	-	-
+deity	1	The temple was dedicated to an ancient deity.	authored	-	-	-	-
+deity	2	Each village worships its own deity.	authored	-	-	-	-
+immortality	1	He spent his life seeking immortality.	authored	-	-	-	-
+immortality	2	The poems gave her immortality.	authored	-	-	-	-
 wizardry	1	A school of wizardry.	authored	-	-	-	-
 wizardry	2	Technical wizardry.	authored	-	-	-	-
 enchantment	1	The sword bore an ancient enchantment.	authored	-	-	-	-
@@ -34191,48 +34397,8 @@ totem	1	The wolf is the tribe's totem.	authored	-	-	-	-
 totem	2	A carved totem pole.	authored	-	-	-	-
 relic	1	An ancient relic of immense power.	authored	-	-	-	-
 relic	2	The typewriter is a relic of the past.	authored	-	-	-	-
-elixir	1	He searched for the elixir of life.	authored	-	-	-	-
-elixir	2	This pill is said to be an elixir of youth.	authored	-	-	-	-
-potion	1	She drank the healing potion.	authored	-	-	-	-
-potion	2	A love potion.	authored	-	-	-	-
-tonic	1	An herbal tonic for strength.	authored	-	-	-	-
-tonic	2	Gin and tonic.	authored	-	-	-	-
-draught	1	He drank the sleeping draught.	authored	-	-	-	-
-draught	2	A bitter draught.	authored	-	-	-	-
-antidote	1	Is there an antidote to this poison?	authored	-	-	-	-
-antidote	2	Laughter is the best antidote to stress.	authored	-	-	-	-
 qi	1	He circulated his qi to heal the wound.	authored	-	-	-	-
 qi	2	Practicing qigong improves the flow of qi.	authored	-	-	-	-
-wraith	1	A pale wraith drifted through the ruins.	authored	-	-	-	-
-wraith	2	She looked like a wraith.	authored	-	-	-	-
-specter	1	A specter haunted the castle.	authored	-	-	-	-
-specter	2	The specter of war hung over the land.	authored	-	-	-	-
-apparition	1	A ghostly apparition appeared at the window.	authored	-	-	-	-
-apparition	2	She thought she saw an apparition.	authored	-	-	-	-
-devil	1	He made a deal with the devil.	authored	-	-	-	-
-devil	2	You lucky devil!	authored	-	-	-	-
-fiend	1	A fiend from the underworld.	authored	-	-	-	-
-fiend	2	He's a fitness fiend.	authored	-	-	-	-
-ogre	1	An ogre lived under the bridge.	authored	-	-	-	-
-ogre	2	My boss is an ogre.	authored	-	-	-	-
-goblin	1	Goblins raided the village at night.	authored	-	-	-	-
-goblin	2	A sneaky little goblin.	authored	-	-	-	-
-wyvern	1	A wyvern circled above the mountains.	authored	-	-	-	-
-wyvern	2	The knight's shield showed a wyvern.	authored	-	-	-	-
-phoenix	1	The phoenix rose from the ashes.	authored	-	-	-	-
-phoenix	2	The city rose like a phoenix.	authored	-	-	-	-
-unicorn	1	A white unicorn appeared in the glade.	authored	-	-	-	-
-unicorn	2	The startup became a unicorn.	authored	-	-	-	-
-leviathan	1	A leviathan rose from the deep.	authored	-	-	-	-
-leviathan	2	The company is a corporate leviathan.	authored	-	-	-	-
-behemoth	1	A behemoth crashed through the forest.	authored	-	-	-	-
-behemoth	2	The new stadium is a behemoth.	authored	-	-	-	-
-abomination	1	The creature was an abomination.	authored	-	-	-	-
-abomination	2	This building is an abomination.	authored	-	-	-	-
-undead	1	An army of the undead marched on the city.	authored	-	-	-	-
-undead	2	Undead warriors rose from the graves.	authored	-	-	-	-
-werewolf	1	He turns into a werewolf at the full moon.	authored	-	-	-	-
-werewolf	2	A werewolf howled in the forest.	authored	-	-	-	-
 necromancer	1	The necromancer raised the dead.	authored	-	-	-	-
 necromancer	2	A powerful necromancer ruled the land.	authored	-	-	-	-
 necromancy	1	Necromancy is forbidden in the empire.	authored	-	-	-	-
@@ -34245,20 +34411,6 @@ warlock	1	The warlock summoned a demon.	authored	-	-	-	-
 warlock	2	A warlock in a black robe.	authored	-	-	-	-
 shaman	1	The tribe's shaman read the stars.	authored	-	-	-	-
 shaman	2	The shaman performed a healing ritual.	authored	-	-	-	-
-oracle	1	The oracle foretold his death.	authored	-	-	-	-
-oracle	2	She's the oracle of fashion.	authored	-	-	-	-
-seer	1	The old seer saw the future in the flames.	authored	-	-	-	-
-seer	2	A blind seer.	authored	-	-	-	-
-omen	1	A black crow is a bad omen.	authored	-	-	-	-
-omen	2	The comet was taken as an omen.	authored	-	-	-	-
-portent	1	The eclipse was a portent of doom.	authored	-	-	-	-
-portent	2	Portents of disaster.	authored	-	-	-	-
-rift	1	A rift opened between the worlds.	authored	-	-	-	-
-rift	2	A rift between the two brothers.	authored	-	-	-	-
-deity	1	The temple was dedicated to an ancient deity.	authored	-	-	-	-
-deity	2	Each village worships its own deity.	authored	-	-	-	-
-immortality	1	He spent his life seeking immortality.	authored	-	-	-	-
-immortality	2	The poems gave her immortality.	authored	-	-	-	-
 ascend	1	He ascended to the heavens.	authored	-	-	-	-
 ascend	2	She ascended the throne.	authored	-	-	-	-
 meditate	1	He meditated in the cave for a hundred days.	authored	-	-	-	-
@@ -34267,6 +34419,34 @@ order	1	The knights belonged to a secret order.	authored	-	-	-	-
 order	2	Keep the books in order.	authored	-	-	-	-
 grimoire	1	She found an old grimoire in the attic.	authored	-	-	-	-
 grimoire	2	The grimoire was bound in black leather.	authored	-	-	-	-
+unholy	1	An unholy alliance.	authored	-	-	-	-
+unholy	2	An unholy scream.	authored	-	-	-	-
+hallowed	1	Hallowed ground.	authored	-	-	-	-
+hallowed	2	The hallowed halls of the academy.	authored	-	-	-	-
+holy	1	A holy relic.	authored	-	-	-	-
+holy	2	Holy water.	authored	-	-	-	-
+defile	1	They defiled the sacred altar.	authored	-	-	-	-
+defile	2	Defiled by greed.	authored	-	-	-	-
+desecrate	1	Invaders desecrated the tombs.	authored	-	-	-	-
+desecrate	2	Desecrating a grave.	authored	-	-	-	-
+consecrate	1	The bishop consecrated the church.	authored	-	-	-	-
+consecrate	2	Consecrated ground.	authored	-	-	-	-
+sanctify	1	The ritual sanctified the sword.	authored	-	-	-	-
+sanctify	2	Sanctified by tradition.	authored	-	-	-	-
+anoint	1	The priest anointed the new king.	authored	-	-	-	-
+anoint	2	She was anointed as his successor.	authored	-	-	-	-
+ordain	1	He was ordained as a priest.	authored	-	-	-	-
+ordain	2	Fate had ordained their meeting.	authored	-	-	-	-
+elixir	1	He searched for the elixir of life.	authored	-	-	-	-
+elixir	2	This pill is said to be an elixir of youth.	authored	-	-	-	-
+potion	1	She drank the healing potion.	authored	-	-	-	-
+potion	2	A love potion.	authored	-	-	-	-
+tonic	1	An herbal tonic for strength.	authored	-	-	-	-
+tonic	2	Gin and tonic.	authored	-	-	-	-
+draught	1	He drank the sleeping draught.	authored	-	-	-	-
+draught	2	A bitter draught.	authored	-	-	-	-
+antidote	1	Is there an antidote to this poison?	authored	-	-	-	-
+antidote	2	Laughter is the best antidote to stress.	authored	-	-	-	-
 bloodline	1	He carries an ancient dragon bloodline.	authored	-	-	-	-
 bloodline	2	The royal bloodline ended with her.	authored	-	-	-	-
 heir	1	He is the heir to the throne.	authored	-	-	-	-
@@ -34295,22 +34475,6 @@ cavern	1	They explored a vast underground cavern.	authored	-	-	-	-
 cavern	2	The dragon slept in a cavern.	authored	-	-	-	-
 grotto	1	A hidden grotto behind the waterfall.	authored	-	-	-	-
 grotto	2	The grotto glowed with crystals.	authored	-	-	-	-
-lair	1	They entered the dragon's lair.	authored	-	-	-	-
-lair	2	The villain's secret lair.	authored	-	-	-	-
-den	1	The wolves returned to their den.	authored	-	-	-	-
-den	2	A den of thieves.	authored	-	-	-	-
-burrow	1	A rabbit's burrow.	authored	-	-	-	-
-burrow	2	She burrowed under the blankets.	authored	-	-	-	-
-labyrinth	1	The palace was a labyrinth of corridors.	authored	-	-	-	-
-labyrinth	2	A labyrinth of rules.	authored	-	-	-	-
-catacomb	1	They hid in the catacombs beneath the city.	authored	-	-	-	-
-catacomb	2	The catacombs of Paris.	authored	-	-	-	-
-sepulcher	1	The king lay in a stone sepulcher.	authored	-	-	-	-
-sepulcher	2	An ancient sepulcher.	authored	-	-	-	-
-rubble	1	The city was reduced to rubble.	authored	-	-	-	-
-rubble	2	They dug through the rubble.	authored	-	-	-	-
-wreckage	1	They searched the wreckage for survivors.	authored	-	-	-	-
-wreckage	2	The wreckage of the ship.	authored	-	-	-	-
 precipice	1	He stood at the edge of the precipice.	authored	-	-	-	-
 precipice	2	The nation was on the precipice of war.	authored	-	-	-	-
 ledge	1	She clung to a narrow ledge.	authored	-	-	-	-
@@ -34321,6 +34485,60 @@ summit	1	They reached the summit at dawn.	authored	-	-	-	-
 summit	2	A world leaders' summit.	authored	-	-	-	-
 ridge	1	We hiked along the ridge.	authored	-	-	-	-
 ridge	2	A ridge of high pressure.	authored	-	-	-	-
+tundra	1	Reindeer roam the frozen tundra.	authored	-	-	-	-
+tundra	2	The tundra stretches for miles.	authored	-	-	-	-
+wasteland	1	The war left a wasteland behind.	authored	-	-	-	-
+wasteland	2	A cultural wasteland.	authored	-	-	-	-
+desert	1	They crossed the desert on camels.	authored	-	-	-	-
+desert	2	The Sahara Desert.	authored	-	-	-	-
+badlands	1	Outlaws hid in the badlands.	authored	-	-	-	-
+badlands	2	The Dakota badlands.	authored	-	-	-	-
+magma	1	Magma rose from deep below.	authored	-	-	-	-
+magma	2	Magma cools into rock.	authored	-	-	-	-
+geyser	1	The geyser erupted every hour.	authored	-	-	-	-
+geyser	2	Old Faithful is a famous geyser.	authored	-	-	-	-
+lair	1	They entered the dragon's lair.	authored	-	-	-	-
+lair	2	The villain's secret lair.	authored	-	-	-	-
+den	1	The wolves returned to their den.	authored	-	-	-	-
+den	2	A den of thieves.	authored	-	-	-	-
+burrow	1	A rabbit's burrow.	authored	-	-	-	-
+burrow	2	She burrowed under the blankets.	authored	-	-	-	-
+clawed	1	A clawed beast.	authored	-	-	-	-
+clawed	2	The cat clawed the sofa.	authored	-	-	-	-
+fanged	1	A fanged serpent.	authored	-	-	-	-
+fanged	2	Fanged creatures.	authored	-	-	-	-
+scaly	1	Scaly skin.	authored	-	-	-	-
+scaly	2	A scaly dragon.	authored	-	-	-	-
+feathered	1	Feathered wings.	authored	-	-	-	-
+feathered	2	Our feathered friends.	authored	-	-	-	-
+labyrinth	1	The palace was a labyrinth of corridors.	authored	-	-	-	-
+labyrinth	2	A labyrinth of rules.	authored	-	-	-	-
+catacomb	1	They hid in the catacombs beneath the city.	authored	-	-	-	-
+catacomb	2	The catacombs of Paris.	authored	-	-	-	-
+sepulcher	1	The king lay in a stone sepulcher.	authored	-	-	-	-
+sepulcher	2	An ancient sepulcher.	authored	-	-	-	-
+rubble	1	The city was reduced to rubble.	authored	-	-	-	-
+rubble	2	They dug through the rubble.	authored	-	-	-	-
+wreckage	1	They searched the wreckage for survivors.	authored	-	-	-	-
+wreckage	2	The wreckage of the ship.	authored	-	-	-	-
+citadel	1	The citadel stood on the hill.	authored	-	-	-	-
+citadel	2	The last citadel of the old faith.	authored	-	-	-	-
+stronghold	1	The rebels' mountain stronghold.	authored	-	-	-	-
+stronghold	2	A stronghold of support.	authored	-	-	-	-
+bastion	1	The last bastion of the empire.	authored	-	-	-	-
+bastion	2	A bastion of freedom.	authored	-	-	-	-
+rampart	1	Archers lined the ramparts.	authored	-	-	-	-
+rampart	2	The ramparts of the city.	authored	-	-	-	-
+battlement	1	Soldiers stood on the battlements.	authored	-	-	-	-
+battlement	2	The castle's battlements.	authored	-	-	-	-
+palisade	1	They built a palisade around the camp.	authored	-	-	-	-
+palisade	2	A wooden palisade.	authored	-	-	-	-
+moat	1	The castle was surrounded by a moat.	authored	-	-	-	-
+moat	2	They crossed the moat.	authored	-	-	-	-
+barracks	1	The soldiers returned to the barracks.	authored	-	-	-	-
+barracks	2	Army barracks.	authored	-	-	-	-
+armory	1	The armory was full of swords.	authored	-	-	-	-
+armory	2	They raided the armory.	authored	-	-	-	-
 glade	1	Deer grazed in a sunlit glade.	authored	-	-	-	-
 glade	2	A quiet glade in the forest.	authored	-	-	-	-
 thicket	1	He hid in a thicket.	authored	-	-	-	-
@@ -34335,18 +34553,6 @@ fen	1	Mist rose over the fens.	authored	-	-	-	-
 fen	2	The fen was full of reeds.	authored	-	-	-	-
 moor	1	Wind swept across the moor.	authored	-	-	-	-
 moor	2	They moored the boat.	authored	-	-	-	-
-tundra	1	Reindeer roam the frozen tundra.	authored	-	-	-	-
-tundra	2	The tundra stretches for miles.	authored	-	-	-	-
-wasteland	1	The war left a wasteland behind.	authored	-	-	-	-
-wasteland	2	A cultural wasteland.	authored	-	-	-	-
-desert	1	They crossed the desert on camels.	authored	-	-	-	-
-desert	2	The Sahara Desert.	authored	-	-	-	-
-badlands	1	Outlaws hid in the badlands.	authored	-	-	-	-
-badlands	2	The Dakota badlands.	authored	-	-	-	-
-magma	1	Magma rose from deep below.	authored	-	-	-	-
-magma	2	Magma cools into rock.	authored	-	-	-	-
-geyser	1	The geyser erupted every hour.	authored	-	-	-	-
-geyser	2	Old Faithful is a famous geyser.	authored	-	-	-	-
 creek	1	We waded across the creek.	authored	-	-	-	-
 creek	2	Up the creek without a paddle.	authored	-	-	-	-
 river	1	We camped by the river.	authored	-	-	-	-
@@ -34385,24 +34591,18 @@ antiquated	1	An antiquated system.	authored	-	-	-	-
 antiquated	2	Antiquated ideas about women.	authored	-	-	-	-
 ageless	1	An ageless beauty.	authored	-	-	-	-
 ageless	2	The ageless mountains.	authored	-	-	-	-
+derelict	1	A derelict temple.	authored	-	-	-	-
+derelict	2	A derelict building.	authored	-	-	-	-
+decrepit	1	A decrepit old castle.	authored	-	-	-	-
+decrepit	2	The decrepit old beggar.	authored	-	-	-	-
+crumbling	1	Crumbling stone walls.	authored	-	-	-	-
+crumbling	2	A crumbling empire.	authored	-	-	-	-
+untouched	1	Untouched wilderness.	authored	-	-	-	-
+untouched	2	He left his food untouched.	authored	-	-	-	-
 mythical	1	A mythical beast.	authored	-	-	-	-
 mythical	2	The mythical city of gold.	authored	-	-	-	-
 fabled	1	The fabled sword of the first emperor.	authored	-	-	-	-
 fabled	2	A fabled city.	authored	-	-	-	-
-uncanny	1	An uncanny silence.	authored	-	-	-	-
-uncanny	2	She has an uncanny ability to read minds.	authored	-	-	-	-
-baleful	1	The demon fixed him with a baleful stare.	authored	-	-	-	-
-baleful	2	A baleful influence.	authored	-	-	-	-
-hellish	1	A hellish landscape of fire.	authored	-	-	-	-
-hellish	2	The commute was hellish.	authored	-	-	-	-
-infernal	1	The infernal flames of the underworld.	authored	-	-	-	-
-infernal	2	Turn off that infernal noise!	authored	-	-	-	-
-unholy	1	An unholy alliance.	authored	-	-	-	-
-unholy	2	An unholy scream.	authored	-	-	-	-
-hallowed	1	Hallowed ground.	authored	-	-	-	-
-hallowed	2	The hallowed halls of the academy.	authored	-	-	-	-
-holy	1	A holy relic.	authored	-	-	-	-
-holy	2	Holy water.	authored	-	-	-	-
 otherworldly	1	An otherworldly glow.	authored	-	-	-	-
 otherworldly	2	Her otherworldly beauty.	authored	-	-	-	-
 ghostly	1	A ghostly figure in white.	authored	-	-	-	-
@@ -34411,24 +34611,6 @@ phantasmal	1	Phantasmal shapes moved in the fog.	authored	-	-	-	-
 phantasmal	2	A phantasmal light.	authored	-	-	-	-
 dreamlike	1	A dreamlike landscape.	authored	-	-	-	-
 dreamlike	2	The music had a dreamlike quality.	authored	-	-	-	-
-forsaken	1	A forsaken village.	authored	-	-	-	-
-forsaken	2	He felt forsaken by the gods.	authored	-	-	-	-
-godforsaken	1	What are we doing in this godforsaken place?	authored	-	-	-	-
-godforsaken	2	A godforsaken town.	authored	-	-	-	-
-derelict	1	A derelict temple.	authored	-	-	-	-
-derelict	2	A derelict building.	authored	-	-	-	-
-decrepit	1	A decrepit old castle.	authored	-	-	-	-
-decrepit	2	The decrepit old beggar.	authored	-	-	-	-
-crumbling	1	Crumbling stone walls.	authored	-	-	-	-
-crumbling	2	A crumbling empire.	authored	-	-	-	-
-murky	1	The murky depths of the lake.	authored	-	-	-	-
-murky	2	His murky past.	authored	-	-	-	-
-shadowy	1	A shadowy figure at the door.	authored	-	-	-	-
-shadowy	2	A shadowy organization.	authored	-	-	-	-
-shrouded	1	The peak was shrouded in mist.	authored	-	-	-	-
-shrouded	2	Shrouded in mystery.	authored	-	-	-	-
-dusky	1	The dusky light of evening.	authored	-	-	-	-
-dusky	2	A dusky sky.	authored	-	-	-	-
 luminous	1	Luminous mushrooms lit the cave.	authored	-	-	-	-
 luminous	2	Her luminous eyes.	authored	-	-	-	-
 incandescent	1	An incandescent flame.	authored	-	-	-	-
@@ -34443,6 +34625,52 @@ gleaming	1	A gleaming blade.	authored	-	-	-	-
 gleaming	2	Gleaming white teeth.	authored	-	-	-	-
 glistening	1	Glistening dew on the grass.	authored	-	-	-	-
 glistening	2	His glistening forehead.	authored	-	-	-	-
+sublime	1	Sublime beauty.	authored	-	-	-	-
+sublime	2	The food was sublime.	authored	-	-	-	-
+waft	1	The smell of bread wafted from the kitchen.	authored	-	-	-	-
+waft	2	Music wafted through the air.	authored	-	-	-	-
+reek	1	The room reeked of smoke.	authored	-	-	-	-
+reek	2	The reek of death.	authored	-	-	-	-
+stench	1	The stench of rotting flesh.	authored	-	-	-	-
+stench	2	An unbearable stench.	authored	-	-	-	-
+stink	1	This place stinks.	authored	-	-	-	-
+stink	2	Don't make a stink about it.	authored	-	-	-	-
+acrid	1	Acrid smoke filled the air.	authored	-	-	-	-
+acrid	2	An acrid smell.	authored	-	-	-	-
+rancid	1	Rancid butter.	authored	-	-	-	-
+rancid	2	The oil smells rancid.	authored	-	-	-	-
+putrid	1	A putrid smell.	authored	-	-	-	-
+putrid	2	Putrid water.	authored	-	-	-	-
+fetid	1	A fetid swamp.	authored	-	-	-	-
+fetid	2	Fetid air.	authored	-	-	-	-
+sweet-smelling	1	Sweet-smelling flowers.	authored	-	-	-	-
+sweet-smelling	2	A sweet-smelling breeze.	authored	-	-	-	-
+coppery	1	The coppery taste of blood.	authored	-	-	-	-
+coppery	2	Coppery hair.	authored	-	-	-	-
+slimy	1	Slimy creatures.	authored	-	-	-	-
+slimy	2	A slimy politician.	authored	-	-	-	-
+gritty	1	Gritty sand.	authored	-	-	-	-
+gritty	2	A gritty crime drama.	authored	-	-	-	-
+velvety	1	Velvety petals.	authored	-	-	-	-
+velvety	2	A velvety voice.	authored	-	-	-	-
+translucent	1	Translucent wings.	authored	-	-	-	-
+translucent	2	Translucent skin.	authored	-	-	-	-
+iridescent	1	Iridescent scales.	authored	-	-	-	-
+iridescent	2	An iridescent bubble.	authored	-	-	-	-
+uncanny	1	An uncanny silence.	authored	-	-	-	-
+uncanny	2	She has an uncanny ability to read minds.	authored	-	-	-	-
+murky	1	The murky depths of the lake.	authored	-	-	-	-
+murky	2	His murky past.	authored	-	-	-	-
+shadowy	1	A shadowy figure at the door.	authored	-	-	-	-
+shadowy	2	A shadowy organization.	authored	-	-	-	-
+shrouded	1	The peak was shrouded in mist.	authored	-	-	-	-
+shrouded	2	Shrouded in mystery.	authored	-	-	-	-
+dusky	1	The dusky light of evening.	authored	-	-	-	-
+dusky	2	A dusky sky.	authored	-	-	-	-
+furtively	1	He glanced furtively around.	authored	-	-	-	-
+furtively	2	She furtively wiped her eyes.	authored	-	-	-	-
+covertly	1	They met covertly.	authored	-	-	-	-
+covertly	2	Covertly recorded.	authored	-	-	-	-
 grand	1	A grand hall.	authored	-	-	-	-
 grand	2	It cost five grand.	authored	-	-	-	-
 colossal	1	A colossal statue.	authored	-	-	-	-
@@ -34455,26 +34683,22 @@ fathomless	1	Fathomless depths.	authored	-	-	-	-
 fathomless	2	Her fathomless eyes.	authored	-	-	-	-
 bottomless	1	A bottomless pit.	authored	-	-	-	-
 bottomless	2	Bottomless mimosas.	authored	-	-	-	-
-sublime	1	Sublime beauty.	authored	-	-	-	-
-sublime	2	The food was sublime.	authored	-	-	-	-
-untouched	1	Untouched wilderness.	authored	-	-	-	-
-untouched	2	He left his food untouched.	authored	-	-	-	-
-turbulent	1	Turbulent waters.	authored	-	-	-	-
-turbulent	2	A turbulent period in history.	authored	-	-	-	-
-grisly	1	A grisly discovery.	authored	-	-	-	-
-grisly	2	A grisly murder.	authored	-	-	-	-
-gory	1	A gory battle scene.	authored	-	-	-	-
-gory	2	Spare me the gory details.	authored	-	-	-	-
-macabre	1	A macabre sense of humor.	authored	-	-	-	-
-macabre	2	Macabre stories.	authored	-	-	-	-
-ghastly	1	A ghastly sight.	authored	-	-	-	-
-ghastly	2	He looked ghastly.	authored	-	-	-	-
 kingdom	1	The kingdom fell into chaos.	authored	-	-	-	-
 kingdom	2	The animal kingdom.	authored	-	-	-	-
 crown	1	The crown passed to his son.	authored	-	-	-	-
 crown	2	She wore a golden crown.	authored	-	-	-	-
 scepter	1	The king raised his scepter.	authored	-	-	-	-
 scepter	2	A jeweled scepter.	authored	-	-	-	-
+usurp	1	He usurped his brother's throne.	authored	-	-	-	-
+usurp	2	They usurped her authority.	authored	-	-	-	-
+overthrow	1	The rebels overthrew the government.	authored	-	-	-	-
+overthrow	2	The overthrow of the dynasty.	authored	-	-	-	-
+uprising	1	The uprising was crushed.	authored	-	-	-	-
+uprising	2	A peasant uprising.	authored	-	-	-	-
+insurrection	1	An armed insurrection.	authored	-	-	-	-
+insurrection	2	He led the insurrection.	authored	-	-	-	-
+treason	1	He was executed for treason.	authored	-	-	-	-
+treason	2	High treason.	authored	-	-	-	-
 empress	1	The empress ruled for forty years.	authored	-	-	-	-
 empress	2	The empress dowager.	authored	-	-	-	-
 king	1	The king was murdered in his sleep.	authored	-	-	-	-
@@ -34491,40 +34715,12 @@ nobility	1	The nobility lived in luxury.	authored	-	-	-	-
 nobility	2	The nobility of her actions.	authored	-	-	-	-
 aristocrat	1	A wealthy aristocrat.	authored	-	-	-	-
 aristocrat	2	He has the manners of an aristocrat.	authored	-	-	-	-
-peasant	1	The peasants revolted.	authored	-	-	-	-
-peasant	2	A peasant girl.	authored	-	-	-	-
-serf	1	Serfs worked the lord's land.	authored	-	-	-	-
-serf	2	He was born a serf.	authored	-	-	-	-
-commoner	1	The prince married a commoner.	authored	-	-	-	-
-commoner	2	Commoners were not allowed in the palace.	authored	-	-	-	-
-subject	1	The king's loyal subjects.	authored	-	-	-	-
-subject	2	What's the subject of the book?	authored	-	-	-	-
 vassal	1	The vassals swore loyalty to the king.	authored	-	-	-	-
 vassal	2	A vassal state.	authored	-	-	-	-
 tyrant	1	The people rose against the tyrant.	authored	-	-	-	-
 tyrant	2	My boss is a tyrant.	authored	-	-	-	-
 usurper	1	The usurper seized the throne.	authored	-	-	-	-
 usurper	2	The rightful heir fought the usurper.	authored	-	-	-	-
-usurp	1	He usurped his brother's throne.	authored	-	-	-	-
-usurp	2	They usurped her authority.	authored	-	-	-	-
-overthrow	1	The rebels overthrew the government.	authored	-	-	-	-
-overthrow	2	The overthrow of the dynasty.	authored	-	-	-	-
-uprising	1	The uprising was crushed.	authored	-	-	-	-
-uprising	2	A peasant uprising.	authored	-	-	-	-
-insurrection	1	An armed insurrection.	authored	-	-	-	-
-insurrection	2	He led the insurrection.	authored	-	-	-	-
-mutiny	1	The crew staged a mutiny.	authored	-	-	-	-
-mutiny	2	Mutiny on the ship.	authored	-	-	-	-
-treason	1	He was executed for treason.	authored	-	-	-	-
-treason	2	High treason.	authored	-	-	-	-
-traitor	1	He was branded a traitor.	authored	-	-	-	-
-traitor	2	There's a traitor among us.	authored	-	-	-	-
-assassin	1	An assassin crept into the palace.	authored	-	-	-	-
-assassin	2	A hired assassin.	authored	-	-	-	-
-assassinate	1	The emperor was assassinated.	authored	-	-	-	-
-assassinate	2	They plotted to assassinate the king.	authored	-	-	-	-
-spy	1	The spy was caught at the border.	authored	-	-	-	-
-spy	2	Stop spying on me.	authored	-	-	-	-
 envoy	1	The emperor sent an envoy to the north.	authored	-	-	-	-
 envoy	2	A peace envoy.	authored	-	-	-	-
 emissary	1	An emissary of the demon king.	authored	-	-	-	-
@@ -34533,64 +34729,16 @@ captain	1	The captain of the guard.	authored	-	-	-	-
 captain	2	The ship's captain.	authored	-	-	-	-
 squire	1	The knight's squire carried his shield.	authored	-	-	-	-
 squire	2	The local squire.	authored	-	-	-	-
-mercenary	1	They hired mercenaries to fight.	authored	-	-	-	-
-mercenary	2	A mercenary attitude.	authored	-	-	-	-
-sentry	1	A sentry stood at the gate.	authored	-	-	-	-
-sentry	2	Sentries were posted.	authored	-	-	-	-
-army	1	The army marched north.	authored	-	-	-	-
-army	2	An army of fans.	authored	-	-	-	-
-troops	1	Troops surrounded the city.	authored	-	-	-	-
-troops	2	Send in the troops.	authored	-	-	-	-
-rearguard	1	The rearguard held off the enemy.	authored	-	-	-	-
-rearguard	2	A rearguard action.	authored	-	-	-	-
-citadel	1	The citadel stood on the hill.	authored	-	-	-	-
-citadel	2	The last citadel of the old faith.	authored	-	-	-	-
-stronghold	1	The rebels' mountain stronghold.	authored	-	-	-	-
-stronghold	2	A stronghold of support.	authored	-	-	-	-
-bastion	1	The last bastion of the empire.	authored	-	-	-	-
-bastion	2	A bastion of freedom.	authored	-	-	-	-
-rampart	1	Archers lined the ramparts.	authored	-	-	-	-
-rampart	2	The ramparts of the city.	authored	-	-	-	-
-battlement	1	Soldiers stood on the battlements.	authored	-	-	-	-
-battlement	2	The castle's battlements.	authored	-	-	-	-
-palisade	1	They built a palisade around the camp.	authored	-	-	-	-
-palisade	2	A wooden palisade.	authored	-	-	-	-
-moat	1	The castle was surrounded by a moat.	authored	-	-	-	-
-moat	2	They crossed the moat.	authored	-	-	-	-
-barracks	1	The soldiers returned to the barracks.	authored	-	-	-	-
-barracks	2	Army barracks.	authored	-	-	-	-
-armory	1	The armory was full of swords.	authored	-	-	-	-
-armory	2	They raided the armory.	authored	-	-	-	-
-war	1	War broke out between the clans.	authored	-	-	-	-
-war	2	The war lasted ten years.	authored	-	-	-	-
-skirmish	1	A skirmish at the border.	authored	-	-	-	-
-skirmish	2	A brief skirmish.	authored	-	-	-	-
-truce	1	They agreed to a truce.	authored	-	-	-	-
-truce	2	Let's call a truce.	authored	-	-	-	-
-foe	1	Friend or foe?	authored	-	-	-	-
-foe	2	A deadly foe.	authored	-	-	-	-
-enemy	1	The enemy attacked at dawn.	authored	-	-	-	-
-enemy	2	He has many enemies.	authored	-	-	-	-
-nemesis	1	He finally faced his nemesis.	authored	-	-	-	-
-nemesis	2	Math is my nemesis.	authored	-	-	-	-
-adversary	1	A worthy adversary.	authored	-	-	-	-
-adversary	2	Political adversaries.	authored	-	-	-	-
-carnage	1	The battlefield was a scene of carnage.	authored	-	-	-	-
-carnage	2	Carnage on the roads.	authored	-	-	-	-
-bloodshed	1	They wanted to avoid bloodshed.	authored	-	-	-	-
-bloodshed	2	Years of bloodshed.	authored	-	-	-	-
-warlord	1	A ruthless warlord controlled the north.	authored	-	-	-	-
-warlord	2	Rival warlords.	authored	-	-	-	-
-overlord	1	The demon overlord.	authored	-	-	-	-
-overlord	2	Feudal overlords.	authored	-	-	-	-
-conqueror	1	William the Conqueror.	authored	-	-	-	-
-conqueror	2	The conquerors burned the city.	authored	-	-	-	-
-marauder	1	Marauders raided the villages.	authored	-	-	-	-
-marauder	2	A band of marauders.	authored	-	-	-	-
-brigand	1	Brigands attacked the caravan.	authored	-	-	-	-
-brigand	2	A brigand's hideout.	authored	-	-	-	-
-bandit	1	Bandits blocked the mountain road.	authored	-	-	-	-
-bandit	2	One-armed bandit.	authored	-	-	-	-
+peasant	1	The peasants revolted.	authored	-	-	-	-
+peasant	2	A peasant girl.	authored	-	-	-	-
+serf	1	Serfs worked the lord's land.	authored	-	-	-	-
+serf	2	He was born a serf.	authored	-	-	-	-
+commoner	1	The prince married a commoner.	authored	-	-	-	-
+commoner	2	Commoners were not allowed in the palace.	authored	-	-	-	-
+subject	1	The king's loyal subjects.	authored	-	-	-	-
+subject	2	What's the subject of the book?	authored	-	-	-	-
+traitor	1	He was branded a traitor.	authored	-	-	-	-
+traitor	2	There's a traitor among us.	authored	-	-	-	-
 renegade	1	A renegade disciple.	authored	-	-	-	-
 renegade	2	Renegade soldiers.	authored	-	-	-	-
 vagabond	1	A wandering vagabond.	authored	-	-	-	-
@@ -34609,6 +34757,24 @@ prodigy	1	A martial arts prodigy.	authored	-	-	-	-
 prodigy	2	A child prodigy.	authored	-	-	-	-
 protege	1	The master's favorite protege.	authored	-	-	-	-
 protege	2	She was his protege.	authored	-	-	-	-
+assassin	1	An assassin crept into the palace.	authored	-	-	-	-
+assassin	2	A hired assassin.	authored	-	-	-	-
+assassinate	1	The emperor was assassinated.	authored	-	-	-	-
+assassinate	2	They plotted to assassinate the king.	authored	-	-	-	-
+spy	1	The spy was caught at the border.	authored	-	-	-	-
+spy	2	Stop spying on me.	authored	-	-	-	-
+marauder	1	Marauders raided the villages.	authored	-	-	-	-
+marauder	2	A band of marauders.	authored	-	-	-	-
+brigand	1	Brigands attacked the caravan.	authored	-	-	-	-
+brigand	2	A brigand's hideout.	authored	-	-	-	-
+bandit	1	Bandits blocked the mountain road.	authored	-	-	-	-
+bandit	2	One-armed bandit.	authored	-	-	-	-
+warlord	1	A ruthless warlord controlled the north.	authored	-	-	-	-
+warlord	2	Rival warlords.	authored	-	-	-	-
+overlord	1	The demon overlord.	authored	-	-	-	-
+overlord	2	Feudal overlords.	authored	-	-	-	-
+conqueror	1	William the Conqueror.	authored	-	-	-	-
+conqueror	2	The conquerors burned the city.	authored	-	-	-	-
 gaunt	1	His face was gaunt after the long imprisonment.	authored	-	-	-	-
 gaunt	2	A gaunt old man.	authored	-	-	-	-
 haggard	1	She looked haggard after the battle.	authored	-	-	-	-
@@ -34633,26 +34799,6 @@ sinewy	1	Sinewy arms.	authored	-	-	-	-
 sinewy	2	A lean, sinewy body.	authored	-	-	-	-
 chiseled	1	A chiseled jaw.	authored	-	-	-	-
 chiseled	2	Chiseled features.	authored	-	-	-	-
-weathered	1	A weathered face.	authored	-	-	-	-
-weathered	2	Weathered stone.	authored	-	-	-	-
-withered	1	A withered hand.	authored	-	-	-	-
-withered	2	Withered flowers.	authored	-	-	-	-
-sallow	1	His sallow complexion.	authored	-	-	-	-
-sallow	2	Sallow skin.	authored	-	-	-	-
-pallid	1	Her pallid face.	authored	-	-	-	-
-pallid	2	A pallid imitation.	authored	-	-	-	-
-ashen	1	His face went ashen.	authored	-	-	-	-
-ashen	2	Ashen skies.	authored	-	-	-	-
-ruddy	1	Ruddy cheeks.	authored	-	-	-	-
-ruddy	2	A ruddy glow.	authored	-	-	-	-
-swarthy	1	A swarthy sailor.	authored	-	-	-	-
-swarthy	2	His swarthy face.	authored	-	-	-	-
-freckled	1	A freckled face.	authored	-	-	-	-
-freckled	2	Freckled arms.	authored	-	-	-	-
-scarred	1	A scarred face.	authored	-	-	-	-
-scarred	2	She was scarred by the experience.	authored	-	-	-	-
-disfigured	1	His face was disfigured by burns.	authored	-	-	-	-
-disfigured	2	A disfigured statue.	authored	-	-	-	-
 grotesque	1	A grotesque mask.	authored	-	-	-	-
 grotesque	2	Grotesque creatures.	authored	-	-	-	-
 hideous	1	A hideous monster.	authored	-	-	-	-
@@ -34679,12 +34825,38 @@ lithe	1	A lithe dancer.	authored	-	-	-	-
 lithe	2	She moved with lithe grace.	authored	-	-	-	-
 limber	1	Stay limber.	authored	-	-	-	-
 limber	2	Limber up before training.	authored	-	-	-	-
+ungainly	1	An ungainly walk.	authored	-	-	-	-
+ungainly	2	The ungainly bird.	authored	-	-	-	-
+weathered	1	A weathered face.	authored	-	-	-	-
+weathered	2	Weathered stone.	authored	-	-	-	-
+withered	1	A withered hand.	authored	-	-	-	-
+withered	2	Withered flowers.	authored	-	-	-	-
+sallow	1	His sallow complexion.	authored	-	-	-	-
+sallow	2	Sallow skin.	authored	-	-	-	-
+pallid	1	Her pallid face.	authored	-	-	-	-
+pallid	2	A pallid imitation.	authored	-	-	-	-
+ashen	1	His face went ashen.	authored	-	-	-	-
+ashen	2	Ashen skies.	authored	-	-	-	-
+ruddy	1	Ruddy cheeks.	authored	-	-	-	-
+ruddy	2	A ruddy glow.	authored	-	-	-	-
+swarthy	1	A swarthy sailor.	authored	-	-	-	-
+swarthy	2	His swarthy face.	authored	-	-	-	-
+freckled	1	A freckled face.	authored	-	-	-	-
+freckled	2	Freckled arms.	authored	-	-	-	-
+scarred	1	A scarred face.	authored	-	-	-	-
+scarred	2	She was scarred by the experience.	authored	-	-	-	-
+disfigured	1	His face was disfigured by burns.	authored	-	-	-	-
+disfigured	2	A disfigured statue.	authored	-	-	-	-
+bronzed	1	Bronzed skin.	authored	-	-	-	-
+bronzed	2	A bronzed surfer.	authored	-	-	-	-
+callused	1	Callused hands.	authored	-	-	-	-
+callused	2	His callused palms.	authored	-	-	-	-
+gnarled	1	Gnarled hands.	authored	-	-	-	-
+gnarled	2	A gnarled old tree.	authored	-	-	-	-
 deft	1	With a deft move, he disarmed her.	authored	-	-	-	-
 deft	2	Deft fingers.	authored	-	-	-	-
 dexterous	1	Dexterous hands.	authored	-	-	-	-
 dexterous	2	A dexterous thief.	authored	-	-	-	-
-ungainly	1	An ungainly walk.	authored	-	-	-	-
-ungainly	2	The ungainly bird.	authored	-	-	-	-
 penetrating	1	A penetrating gaze.	authored	-	-	-	-
 penetrating	2	A penetrating cold.	authored	-	-	-	-
 steely	1	A steely gaze.	authored	-	-	-	-
@@ -34713,20 +34885,6 @@ raven-haired	1	A raven-haired beauty.	authored	-	-	-	-
 raven-haired	2	The raven-haired sorceress.	authored	-	-	-	-
 ebony	1	Ebony hair.	authored	-	-	-	-
 ebony	2	An ebony staff.	authored	-	-	-	-
-bronzed	1	Bronzed skin.	authored	-	-	-	-
-bronzed	2	A bronzed surfer.	authored	-	-	-	-
-callused	1	Callused hands.	authored	-	-	-	-
-callused	2	His callused palms.	authored	-	-	-	-
-gnarled	1	Gnarled hands.	authored	-	-	-	-
-gnarled	2	A gnarled old tree.	authored	-	-	-	-
-clawed	1	A clawed beast.	authored	-	-	-	-
-clawed	2	The cat clawed the sofa.	authored	-	-	-	-
-fanged	1	A fanged serpent.	authored	-	-	-	-
-fanged	2	Fanged creatures.	authored	-	-	-	-
-scaly	1	Scaly skin.	authored	-	-	-	-
-scaly	2	A scaly dragon.	authored	-	-	-	-
-feathered	1	Feathered wings.	authored	-	-	-	-
-feathered	2	Our feathered friends.	authored	-	-	-	-
 rustle	1	Leaves rustled in the wind.	authored	-	-	-	-
 rustle	2	I heard a rustle in the bushes.	authored	-	-	-	-
 clang	1	Swords clanged together.	authored	-	-	-	-
@@ -34765,34 +34923,22 @@ tinkle	1	The bell tinkled.	authored	-	-	-	-
 tinkle	2	The tinkle of glass.	authored	-	-	-	-
 patter	1	The patter of rain on the roof.	authored	-	-	-	-
 patter	2	The patter of little feet.	authored	-	-	-	-
-trickle	1	Blood trickled down his arm.	authored	-	-	-	-
-trickle	2	A trickle of water.	authored	-	-	-	-
 gurgle	1	The stream gurgled over the rocks.	authored	-	-	-	-
 gurgle	2	The baby gurgled.	authored	-	-	-	-
-slosh	1	Water sloshed in the bucket.	authored	-	-	-	-
-slosh	2	He sloshed through the mud.	authored	-	-	-	-
 sizzle	1	The steak sizzled on the grill.	authored	-	-	-	-
 sizzle	2	The sizzle of bacon.	authored	-	-	-	-
-waft	1	The smell of bread wafted from the kitchen.	authored	-	-	-	-
-waft	2	Music wafted through the air.	authored	-	-	-	-
-reek	1	The room reeked of smoke.	authored	-	-	-	-
-reek	2	The reek of death.	authored	-	-	-	-
-stench	1	The stench of rotting flesh.	authored	-	-	-	-
-stench	2	An unbearable stench.	authored	-	-	-	-
-stink	1	This place stinks.	authored	-	-	-	-
-stink	2	Don't make a stink about it.	authored	-	-	-	-
-acrid	1	Acrid smoke filled the air.	authored	-	-	-	-
-acrid	2	An acrid smell.	authored	-	-	-	-
-rancid	1	Rancid butter.	authored	-	-	-	-
-rancid	2	The oil smells rancid.	authored	-	-	-	-
-putrid	1	A putrid smell.	authored	-	-	-	-
-putrid	2	Putrid water.	authored	-	-	-	-
-fetid	1	A fetid swamp.	authored	-	-	-	-
-fetid	2	Fetid air.	authored	-	-	-	-
-sweet-smelling	1	Sweet-smelling flowers.	authored	-	-	-	-
-sweet-smelling	2	A sweet-smelling breeze.	authored	-	-	-	-
-coppery	1	The coppery taste of blood.	authored	-	-	-	-
-coppery	2	Coppery hair.	authored	-	-	-	-
+trickle	1	Blood trickled down his arm.	authored	-	-	-	-
+trickle	2	A trickle of water.	authored	-	-	-	-
+slosh	1	Water sloshed in the bucket.	authored	-	-	-	-
+slosh	2	He sloshed through the mud.	authored	-	-	-	-
+smolder	1	The ruins smoldered for days.	authored	-	-	-	-
+smolder	2	Smoldering anger.	authored	-	-	-	-
+ember	1	Glowing embers.	authored	-	-	-	-
+ember	2	The embers of the fire.	authored	-	-	-	-
+cinder	1	Burned to a cinder.	authored	-	-	-	-
+cinder	2	A cinder track.	authored	-	-	-	-
+soot	1	His face was black with soot.	authored	-	-	-	-
+soot	2	Soot from the chimney.	authored	-	-	-	-
 tingle	1	My fingers tingled.	authored	-	-	-	-
 tingle	2	A tingle of excitement.	authored	-	-	-	-
 prickle	1	The hair on her neck prickled.	authored	-	-	-	-
@@ -34801,16 +34947,6 @@ throb	1	His head throbbed.	authored	-	-	-	-
 throb	2	The throb of the music.	authored	-	-	-	-
 ache	1	My muscles ache.	authored	-	-	-	-
 ache	2	An ache in her heart.	authored	-	-	-	-
-slimy	1	Slimy creatures.	authored	-	-	-	-
-slimy	2	A slimy politician.	authored	-	-	-	-
-gritty	1	Gritty sand.	authored	-	-	-	-
-gritty	2	A gritty crime drama.	authored	-	-	-	-
-velvety	1	Velvety petals.	authored	-	-	-	-
-velvety	2	A velvety voice.	authored	-	-	-	-
-translucent	1	Translucent wings.	authored	-	-	-	-
-translucent	2	Translucent skin.	authored	-	-	-	-
-iridescent	1	Iridescent scales.	authored	-	-	-	-
-iridescent	2	An iridescent bubble.	authored	-	-	-	-
 flicker	1	The candle flickered.	authored	-	-	-	-
 flicker	2	A flicker of hope.	authored	-	-	-	-
 glint	1	The glint of steel.	authored	-	-	-	-
@@ -34823,42 +34959,6 @@ shimmer	1	The lake shimmered in the sun.	authored	-	-	-	-
 shimmer	2	A shimmer of magic.	authored	-	-	-	-
 twinkle	1	Stars twinkled overhead.	authored	-	-	-	-
 twinkle	2	A twinkle in her eye.	authored	-	-	-	-
-smolder	1	The ruins smoldered for days.	authored	-	-	-	-
-smolder	2	Smoldering anger.	authored	-	-	-	-
-ember	1	Glowing embers.	authored	-	-	-	-
-ember	2	The embers of the fire.	authored	-	-	-	-
-cinder	1	Burned to a cinder.	authored	-	-	-	-
-cinder	2	A cinder track.	authored	-	-	-	-
-soot	1	His face was black with soot.	authored	-	-	-	-
-soot	2	Soot from the chimney.	authored	-	-	-	-
-unleash	1	He unleashed a storm of fire.	authored	-	-	-	-
-unleash	2	She unleashed her anger.	authored	-	-	-	-
-siphon	1	The demon siphoned his life force.	authored	-	-	-	-
-siphon	2	He siphoned money from the company.	authored	-	-	-	-
-imbue	1	The blade was imbued with lightning.	authored	-	-	-	-
-imbue	2	Imbued with courage.	authored	-	-	-	-
-infuse	1	She infused the pill with spiritual energy.	authored	-	-	-	-
-infuse	2	Infuse the tea for five minutes.	authored	-	-	-	-
-smelt	1	They smelted the ore into iron.	authored	-	-	-	-
-smelt	2	Smelting copper.	authored	-	-	-	-
-purify	1	The priest purified the temple.	authored	-	-	-	-
-purify	2	Purify the water before drinking.	authored	-	-	-	-
-cleanse	1	She cleansed the wound.	authored	-	-	-	-
-cleanse	2	Cleanse your mind.	authored	-	-	-	-
-taint	1	The water was tainted with poison.	authored	-	-	-	-
-taint	2	The taint of corruption.	authored	-	-	-	-
-defile	1	They defiled the sacred altar.	authored	-	-	-	-
-defile	2	Defiled by greed.	authored	-	-	-	-
-desecrate	1	Invaders desecrated the tombs.	authored	-	-	-	-
-desecrate	2	Desecrating a grave.	authored	-	-	-	-
-consecrate	1	The bishop consecrated the church.	authored	-	-	-	-
-consecrate	2	Consecrated ground.	authored	-	-	-	-
-sanctify	1	The ritual sanctified the sword.	authored	-	-	-	-
-sanctify	2	Sanctified by tradition.	authored	-	-	-	-
-anoint	1	The priest anointed the new king.	authored	-	-	-	-
-anoint	2	She was anointed as his successor.	authored	-	-	-	-
-ordain	1	He was ordained as a priest.	authored	-	-	-	-
-ordain	2	Fate had ordained their meeting.	authored	-	-	-	-
 bestow	1	The emperor bestowed a title on him.	authored	-	-	-	-
 bestow	2	Bestow a gift.	authored	-	-	-	-
 endow	1	She was endowed with great talent.	authored	-	-	-	-
@@ -34879,42 +34979,8 @@ confiscate	1	The guards confiscated his sword.	authored	-	-	-	-
 confiscate	2	The teacher confiscated my phone.	authored	-	-	-	-
 extort	1	The gang extorted money from shopkeepers.	authored	-	-	-	-
 extort	2	Extort a confession.	authored	-	-	-	-
-coerce	1	He was coerced into signing.	authored	-	-	-	-
-coerce	2	Don't coerce people.	authored	-	-	-	-
-compel	1	The law compels us to pay taxes.	authored	-	-	-	-
-compel	2	I felt compelled to help.	authored	-	-	-	-
-subjugate	1	The empire subjugated its neighbors.	authored	-	-	-	-
-subjugate	2	Subjugated peoples.	authored	-	-	-	-
-enslave	1	The demon enslaved the villagers.	authored	-	-	-	-
-enslave	2	Enslaved by addiction.	authored	-	-	-	-
-persecute	1	They were persecuted for their faith.	authored	-	-	-	-
-persecute	2	Stop persecuting him.	authored	-	-	-	-
 imprison	1	The rebel was imprisoned in the tower.	authored	-	-	-	-
 imprison	2	Imprisoned for life.	authored	-	-	-	-
-ostracize	1	He was ostracized by the sect.	authored	-	-	-	-
-ostracize	2	She felt ostracized at school.	authored	-	-	-	-
-shun	1	The villagers shunned the witch.	authored	-	-	-	-
-shun	2	Shun bad company.	authored	-	-	-	-
-forsake	1	He forsook his family for power.	authored	-	-	-	-
-forsake	2	Never forsake your friends.	authored	-	-	-	-
-betray	1	He betrayed his master.	authored	-	-	-	-
-betray	2	Her voice betrayed her fear.	authored	-	-	-	-
-deceive	1	Appearances can deceive.	authored	-	-	-	-
-deceive	2	He deceived everyone.	authored	-	-	-	-
-delude	1	Don't delude yourself.	authored	-	-	-	-
-delude	2	He deluded the crowd.	authored	-	-	-	-
-beguile	1	She beguiled him with her charm.	authored	-	-	-	-
-beguile	2	A beguiling smile.	authored	-	-	-	-
-ensnare	1	The spider ensnared the fly.	authored	-	-	-	-
-ensnare	2	Ensnared in a trap.	authored	-	-	-	-
-entrap	1	They tried to entrap him.	authored	-	-	-	-
-entrap	2	Entrapped by lies.	authored	-	-	-	-
-entice	1	They enticed him with gold.	authored	-	-	-	-
-entice	2	An enticing offer.	authored	-	-	-	-
-tempt	1	Don't tempt me.	authored	-	-	-	-
-tempt	2	I'm tempted to quit.	authored	-	-	-	-
-seduce	1	She tried to seduce the prince.	authored	-	-	-	-
-seduce	2	Seduced by power.	authored	-	-	-	-
 concoct	1	She concocted a potion.	authored	-	-	-	-
 concoct	2	He concocted a story.	authored	-	-	-	-
 conspire	1	They conspired to kill the king.	authored	-	-	-	-
@@ -34945,16 +35011,6 @@ mull	1	Let me mull it over.	authored	-	-	-	-
 mull	2	She mulled over the offer.	authored	-	-	-	-
 discern	1	She could discern a faint light.	authored	-	-	-	-
 discern	2	Hard to discern the truth.	authored	-	-	-	-
-comprehend	1	He couldn't comprehend her power.	authored	-	-	-	-
-comprehend	2	Hard to comprehend.	authored	-	-	-	-
-recollect	1	I don't recollect his name.	authored	-	-	-	-
-recollect	2	As far as I can recollect.	authored	-	-	-	-
-reminisce	1	They reminisced about the old days.	authored	-	-	-	-
-reminisce	2	Reminiscing about childhood.	authored	-	-	-	-
-envision	1	She envisioned a world without war.	authored	-	-	-	-
-envision	2	I envision a bright future.	authored	-	-	-	-
-foresee	1	No one foresaw the betrayal.	authored	-	-	-	-
-foresee	2	I can't foresee any problems.	authored	-	-	-	-
 surmise	1	I surmised that he was lying.	authored	-	-	-	-
 surmise	2	Pure surmise.	authored	-	-	-	-
 infer	1	What can we infer from this?	authored	-	-	-	-
@@ -34967,6 +35023,16 @@ scrutinize	1	The elder scrutinized the scroll.	authored	-	-	-	-
 scrutinize	2	Scrutinize every detail.	authored	-	-	-	-
 glean	1	We gleaned clues from the old texts.	authored	-	-	-	-
 glean	2	Glean information.	authored	-	-	-	-
+comprehend	1	He couldn't comprehend her power.	authored	-	-	-	-
+comprehend	2	Hard to comprehend.	authored	-	-	-	-
+recollect	1	I don't recollect his name.	authored	-	-	-	-
+recollect	2	As far as I can recollect.	authored	-	-	-	-
+reminisce	1	They reminisced about the old days.	authored	-	-	-	-
+reminisce	2	Reminiscing about childhood.	authored	-	-	-	-
+envision	1	She envisioned a world without war.	authored	-	-	-	-
+envision	2	I envision a bright future.	authored	-	-	-	-
+foresee	1	No one foresaw the betrayal.	authored	-	-	-	-
+foresee	2	I can't foresee any problems.	authored	-	-	-	-
 overlook	1	Don't overlook the details.	authored	-	-	-	-
 overlook	2	A room overlooking the sea.	authored	-	-	-	-
 heed	1	Heed my warning.	authored	-	-	-	-
@@ -35005,6 +35071,20 @@ lazily	1	The cat stretched lazily.	authored	-	-	-	-
 lazily	2	Smoke drifted lazily upward.	authored	-	-	-	-
 idly	1	He idly flipped through the book.	authored	-	-	-	-
 idly	2	She sat idly.	authored	-	-	-	-
+furiously	1	He typed furiously.	authored	-	-	-	-
+furiously	2	She shook her head furiously.	authored	-	-	-	-
+violently	1	The ground shook violently.	authored	-	-	-	-
+violently	2	He reacted violently.	authored	-	-	-	-
+savagely	1	The beast attacked savagely.	authored	-	-	-	-
+savagely	2	Savagely beaten.	authored	-	-	-	-
+ruthlessly	1	He ruthlessly crushed the rebels.	authored	-	-	-	-
+ruthlessly	2	Ruthlessly efficient.	authored	-	-	-	-
+warily	1	The wolf eyed him warily.	authored	-	-	-	-
+warily	2	They approached warily.	authored	-	-	-	-
+cautiously	1	He cautiously opened the door.	authored	-	-	-	-
+cautiously	2	Cautiously optimistic.	authored	-	-	-	-
+stealthily	1	The assassin moved stealthily.	authored	-	-	-	-
+stealthily	2	She stealthily crept closer.	authored	-	-	-	-
 faintly	1	The rune glowed faintly.	authored	-	-	-	-
 faintly	2	She smiled faintly.	authored	-	-	-	-
 dimly	1	A dimly lit room.	authored	-	-	-	-
@@ -35019,40 +35099,6 @@ profoundly	1	Profoundly moved.	authored	-	-	-	-
 profoundly	2	It changed him profoundly.	authored	-	-	-	-
 intensely	1	She stared intensely.	authored	-	-	-	-
 intensely	2	Intensely hot.	authored	-	-	-	-
-furiously	1	He typed furiously.	authored	-	-	-	-
-furiously	2	She shook her head furiously.	authored	-	-	-	-
-violently	1	The ground shook violently.	authored	-	-	-	-
-violently	2	He reacted violently.	authored	-	-	-	-
-savagely	1	The beast attacked savagely.	authored	-	-	-	-
-savagely	2	Savagely beaten.	authored	-	-	-	-
-ruthlessly	1	He ruthlessly crushed the rebels.	authored	-	-	-	-
-ruthlessly	2	Ruthlessly efficient.	authored	-	-	-	-
-coldly	1	"""Leave,"" she said coldly."	authored	-	-	-	-
-coldly	2	He smiled coldly.	authored	-	-	-	-
-icily	1	She stared at him icily.	authored	-	-	-	-
-icily	2	"""No,"" he said icily."	authored	-	-	-	-
-indifferently	1	He shrugged indifferently.	authored	-	-	-	-
-indifferently	2	She glanced at him indifferently.	authored	-	-	-	-
-casually	1	He casually mentioned it.	authored	-	-	-	-
-casually	2	Dress casually.	authored	-	-	-	-
-calmly	1	She calmly drew her sword.	authored	-	-	-	-
-calmly	2	Speak calmly.	authored	-	-	-	-
-serenely	1	She smiled serenely.	authored	-	-	-	-
-serenely	2	The lake lay serenely.	authored	-	-	-	-
-tenderly	1	He kissed her tenderly.	authored	-	-	-	-
-tenderly	2	She tenderly held the baby.	authored	-	-	-	-
-warmly	1	They greeted us warmly.	authored	-	-	-	-
-warmly	2	Dress warmly.	authored	-	-	-	-
-fondly	1	I remember him fondly.	authored	-	-	-	-
-fondly	2	She smiled fondly.	authored	-	-	-	-
-bitterly	1	She wept bitterly.	authored	-	-	-	-
-bitterly	2	Bitterly cold.	authored	-	-	-	-
-sorrowfully	1	He shook his head sorrowfully.	authored	-	-	-	-
-sorrowfully	2	She looked at him sorrowfully.	authored	-	-	-	-
-mournfully	1	The wolf howled mournfully.	authored	-	-	-	-
-mournfully	2	She sighed mournfully.	authored	-	-	-	-
-wistfully	1	She gazed wistfully at the sea.	authored	-	-	-	-
-wistfully	2	He smiled wistfully.	authored	-	-	-	-
 reluctantly	1	He reluctantly agreed.	authored	-	-	-	-
 reluctantly	2	She reluctantly handed over the key.	authored	-	-	-	-
 grudgingly	1	He grudgingly admitted defeat.	authored	-	-	-	-
@@ -35061,22 +35107,6 @@ begrudgingly	1	He begrudgingly paid the fine.	authored	-	-	-	-
 begrudgingly	2	She begrudgingly agreed.	authored	-	-	-	-
 willingly	1	He willingly gave his life.	authored	-	-	-	-
 willingly	2	She went willingly.	authored	-	-	-	-
-eagerly	1	The disciples listened eagerly.	authored	-	-	-	-
-eagerly	2	Eagerly awaited.	authored	-	-	-	-
-anxiously	1	She waited anxiously.	authored	-	-	-	-
-anxiously	2	He glanced anxiously at the door.	authored	-	-	-	-
-nervously	1	He laughed nervously.	authored	-	-	-	-
-nervously	2	She nervously bit her lip.	authored	-	-	-	-
-warily	1	The wolf eyed him warily.	authored	-	-	-	-
-warily	2	They approached warily.	authored	-	-	-	-
-cautiously	1	He cautiously opened the door.	authored	-	-	-	-
-cautiously	2	Cautiously optimistic.	authored	-	-	-	-
-stealthily	1	The assassin moved stealthily.	authored	-	-	-	-
-stealthily	2	She stealthily crept closer.	authored	-	-	-	-
-furtively	1	He glanced furtively around.	authored	-	-	-	-
-furtively	2	She furtively wiped her eyes.	authored	-	-	-	-
-covertly	1	They met covertly.	authored	-	-	-	-
-covertly	2	Covertly recorded.	authored	-	-	-	-
 inexplicably	1	The door inexplicably opened.	authored	-	-	-	-
 inexplicably	2	Inexplicably, he laughed.	authored	-	-	-	-
 mysteriously	1	He disappeared mysteriously.	authored	-	-	-	-
@@ -35087,33 +35117,155 @@ oddly	1	Oddly, no one noticed.	authored	-	-	-	-
 oddly	2	She behaved oddly.	authored	-	-	-	-
 curiously	1	She looked at him curiously.	authored	-	-	-	-
 curiously	2	Curiously, the door was unlocked.	authored	-	-	-	-
-solemnly	1	He solemnly swore to protect her.	authored	-	-	-	-
-solemnly	2	They bowed solemnly.	authored	-	-	-	-
-gravely	1	"""This is serious,"" he said gravely."	authored	-	-	-	-
-gravely	2	Gravely injured.	authored	-	-	-	-
-harshly	1	He was harshly punished.	authored	-	-	-	-
-harshly	2	She laughed harshly.	authored	-	-	-	-
-coolly	1	She coolly replied.	authored	-	-	-	-
-coolly	2	He coolly ignored them.	authored	-	-	-	-
-dryly	1	"""How original,"" she said dryly."	authored	-	-	-	-
-dryly	2	He smiled dryly.	authored	-	-	-	-
-wryly	1	He smiled wryly.	authored	-	-	-	-
-wryly	2	"""Of course,"" she said wryly."	authored	-	-	-	-
-sarcastically	1	"""Great job,"" he said sarcastically."	authored	-	-	-	-
-sarcastically	2	She laughed sarcastically.	authored	-	-	-	-
-mockingly	1	He bowed mockingly.	authored	-	-	-	-
-mockingly	2	She smiled mockingly.	authored	-	-	-	-
-scornfully	1	She laughed scornfully.	authored	-	-	-	-
-scornfully	2	He looked at them scornfully.	authored	-	-	-	-
-contemptuously	1	He tossed the coin contemptuously.	authored	-	-	-	-
-contemptuously	2	She glanced at him contemptuously.	authored	-	-	-	-
-disdainfully	1	She sniffed disdainfully.	authored	-	-	-	-
-disdainfully	2	He looked down disdainfully.	authored	-	-	-	-
-haughtily	1	She turned away haughtily.	authored	-	-	-	-
-haughtily	2	"""I'm the young master,"" he said haughtily."	authored	-	-	-	-
-arrogantly	1	He arrogantly dismissed their concerns.	authored	-	-	-	-
-arrogantly	2	She smiled arrogantly.	authored	-	-	-	-
-smugly	1	He smiled smugly.	authored	-	-	-	-
-smugly	2	She smugly crossed her arms.	authored	-	-	-	-
-victoriously	1	He raised his sword victoriously.	authored	-	-	-	-
-victoriously	2	They returned victoriously.	authored	-	-	-	-
+it comes and goes	1	The pain comes and goes.	authored	-	-	-	-
+it comes and goes	2	My motivation comes and goes.	authored	-	-	-	-
+come in waves	1	Grief comes in waves.	authored	-	-	-	-
+come in waves	2	Customers come in waves around lunch.	authored	-	-	-	-
+ebb and flow	1	Friendships ebb and flow.	authored	-	-	-	-
+ebb and flow	2	Business has its ebb and flow.	authored	-	-	-	-
+easy come, easy go	1	I lost the money I won. Easy come, easy go.	authored	-	-	-	-
+easy come, easy go	2	Easy come, easy go, right?	authored	-	-	-	-
+it is what it is	1	It's not ideal, but it is what it is.	authored	-	-	-	-
+it is what it is	2	We lost. It is what it is.	authored	-	-	-	-
+that ship has sailed	1	You want to apologize now? That ship has sailed.	authored	-	-	-	-
+that ship has sailed	2	I wanted that job, but that ship has sailed.	authored	-	-	-	-
+when pigs fly	1	He'll clean his room when pigs fly.	authored	-	-	-	-
+when pigs fly	2	"""Will she say sorry?"" ""When pigs fly."""	authored	-	-	-	-
+running on fumes	1	I've been running on fumes all week.	authored	-	-	-	-
+running on fumes	2	The team is running on fumes.	authored	-	-	-	-
+break the ice	1	He told a joke to break the ice.	authored	-	-	-	-
+break the ice	2	Let's play a game to break the ice.	authored	-	-	-	-
+piece of cake	1	The test was a piece of cake.	authored	-	-	-	-
+piece of cake	2	Don't worry, it's a piece of cake.	authored	-	-	-	-
+call it a day	1	Let's call it a day.	authored	-	-	-	-
+call it a day	2	We called it a day at six.	authored	-	-	-	-
+under the weather	1	I'm feeling a little under the weather.	authored	-	-	-	-
+under the weather	2	She's under the weather today.	authored	-	-	-	-
+beat around the bush	1	Stop beating around the bush.	authored	-	-	-	-
+beat around the bush	2	I won't beat around the bush.	authored	-	-	-	-
+on the same page	1	Let's make sure we're on the same page.	authored	-	-	-	-
+on the same page	2	We're finally on the same page.	authored	-	-	-	-
+hit the nail on the head	1	You hit the nail on the head.	authored	-	-	-	-
+hit the nail on the head	2	She hit the nail on the head with that comment.	authored	-	-	-	-
+bite the bullet	1	I bit the bullet and called the dentist.	authored	-	-	-	-
+bite the bullet	2	Just bite the bullet and do it.	authored	-	-	-	-
+let the cat out of the bag	1	Who let the cat out of the bag?	authored	-	-	-	-
+let the cat out of the bag	2	He let the cat out of the bag about the party.	authored	-	-	-	-
+the elephant in the room	1	Let's talk about the elephant in the room.	authored	-	-	-	-
+the elephant in the room	2	Money was the elephant in the room.	authored	-	-	-	-
+once in a blue moon	1	I only eat fast food once in a blue moon.	authored	-	-	-	-
+once in a blue moon	2	He calls once in a blue moon.	authored	-	-	-	-
+cut corners	1	Don't cut corners on safety.	authored	-	-	-	-
+cut corners	2	They cut corners to save money.	authored	-	-	-	-
+hit the sack	1	I'm tired, I'm going to hit the sack.	authored	-	-	-	-
+hit the sack	2	Time to hit the sack.	authored	-	-	-	-
+spill the beans	1	Come on, spill the beans!	authored	-	-	-	-
+spill the beans	2	Don't spill the beans about the surprise.	authored	-	-	-	-
+a blessing in disguise	1	Losing that job was a blessing in disguise.	authored	-	-	-	-
+a blessing in disguise	2	The delay turned out to be a blessing in disguise.	authored	-	-	-	-
+the ball is in your court	1	I made my offer. The ball is in your court.	authored	-	-	-	-
+the ball is in your court	2	Now the ball is in their court.	authored	-	-	-	-
+back to square one	1	The plan failed, so we're back to square one.	authored	-	-	-	-
+back to square one	2	Back to square one, I guess.	authored	-	-	-	-
+go the extra mile	1	She always goes the extra mile for customers.	authored	-	-	-	-
+go the extra mile	2	Go the extra mile and you'll stand out.	authored	-	-	-	-
+in hot water	1	He's in hot water with his boss.	authored	-	-	-	-
+in hot water	2	You'll be in hot water if Mom finds out.	authored	-	-	-	-
+through thick and thin	1	They stuck together through thick and thin.	authored	-	-	-	-
+through thick and thin	2	A friend through thick and thin.	authored	-	-	-	-
+the last straw	1	Being late again was the last straw.	authored	-	-	-	-
+the last straw	2	That was the last straw for her.	authored	-	-	-	-
+add insult to injury	1	To add insult to injury, it started raining.	authored	-	-	-	-
+add insult to injury	2	Then they charged me a fee, adding insult to injury.	authored	-	-	-	-
+a dime a dozen	1	Apps like this are a dime a dozen.	authored	-	-	-	-
+a dime a dozen	2	Good ideas are a dime a dozen.	authored	-	-	-	-
+burn the midnight oil	1	I burned the midnight oil before the exam.	authored	-	-	-	-
+burn the midnight oil	2	She's been burning the midnight oil.	authored	-	-	-	-
+cross that bridge when we come to it	1	We'll cross that bridge when we come to it.	authored	-	-	-	-
+cross that bridge when we come to it	2	Don't worry yet, cross that bridge when you come to it.	authored	-	-	-	-
+get out of hand	1	The party got out of hand.	authored	-	-	-	-
+get out of hand	2	Things are getting out of hand.	authored	-	-	-	-
+hang in there	1	Hang in there, it'll get better.	authored	-	-	-	-
+hang in there	2	Just hang in there a little longer.	authored	-	-	-	-
+jump the gun	1	Let's not jump the gun.	authored	-	-	-	-
+jump the gun	2	He jumped the gun and announced it early.	authored	-	-	-	-
+keep your chin up	1	Keep your chin up, you'll get the next one.	authored	-	-	-	-
+keep your chin up	2	She kept her chin up through it all.	authored	-	-	-	-
+miss the boat	1	If you don't apply now, you'll miss the boat.	authored	-	-	-	-
+miss the boat	2	I missed the boat on that stock.	authored	-	-	-	-
+no pain, no gain	1	Keep running. No pain, no gain!	authored	-	-	-	-
+no pain, no gain	2	No pain, no gain, as they say.	authored	-	-	-	-
+off the hook	1	You're off the hook this time.	authored	-	-	-	-
+off the hook	2	The party was off the hook.	authored	-	-	-	-
+on thin ice	1	You're on thin ice with the boss.	authored	-	-	-	-
+on thin ice	2	He's skating on thin ice.	authored	-	-	-	-
+play it by ear	1	We don't have a plan, let's play it by ear.	authored	-	-	-	-
+play it by ear	2	I'll play it by ear.	authored	-	-	-	-
+pull someone's leg	1	Relax, I'm just pulling your leg.	authored	-	-	-	-
+pull someone's leg	2	Are you pulling my leg?	authored	-	-	-	-
+rain check	1	Can I take a rain check?	authored	-	-	-	-
+rain check	2	Let's do a rain check on dinner.	authored	-	-	-	-
+throw in the towel	1	Don't throw in the towel yet.	authored	-	-	-	-
+throw in the towel	2	He finally threw in the towel.	authored	-	-	-	-
+up in the air	1	Our plans are still up in the air.	authored	-	-	-	-
+up in the air	2	Everything is up in the air right now.	authored	-	-	-	-
+wrap one's head around	1	I can't wrap my head around it.	authored	-	-	-	-
+wrap one's head around	2	It took me a while to wrap my head around the idea.	authored	-	-	-	-
+a long shot	1	It's a long shot, but it's worth trying.	authored	-	-	-	-
+a long shot	2	Winning is a long shot.	authored	-	-	-	-
+ballpark figure	1	Can you give me a ballpark figure?	authored	-	-	-	-
+ballpark figure	2	A ballpark figure is fine.	authored	-	-	-	-
+cut to the chase	1	Let's cut to the chase.	authored	-	-	-	-
+cut to the chase	2	I'll cut to the chase: we need money.	authored	-	-	-	-
+the best of both worlds	1	Working from home gives me the best of both worlds.	authored	-	-	-	-
+the best of both worlds	2	You get the best of both worlds.	authored	-	-	-	-
+beat a dead horse	1	We've decided, stop beating a dead horse.	authored	-	-	-	-
+beat a dead horse	2	I don't want to beat a dead horse.	authored	-	-	-	-
+ride it out	1	We'll just have to ride it out.	authored	-	-	-	-
+ride it out	2	They rode out the storm.	authored	-	-	-	-
+roll with the punches	1	You have to roll with the punches.	authored	-	-	-	-
+roll with the punches	2	She's good at rolling with the punches.	authored	-	-	-	-
+go with the flow	1	I don't plan much, I just go with the flow.	authored	-	-	-	-
+go with the flow	2	Relax and go with the flow.	authored	-	-	-	-
+ups and downs	1	Every relationship has its ups and downs.	authored	-	-	-	-
+ups and downs	2	Life is full of ups and downs.	authored	-	-	-	-
+easier said than done	1	Just relax? Easier said than done.	authored	-	-	-	-
+easier said than done	2	Saving money is easier said than done.	authored	-	-	-	-
+not my circus, not my monkeys	1	Their drama? Not my circus, not my monkeys.	authored	-	-	-	-
+not my circus, not my monkeys	2	I stay out of it. Not my circus, not my monkeys.	authored	-	-	-	-
+same circus, different clowns	1	New managers, same circus, different clowns.	authored	-	-	-	-
+same circus, different clowns	2	Every election is the same circus, different clowns.	authored	-	-	-	-
+bless your heart	1	Oh, you brought cookies? Bless your heart.	authored	-	-	-	-
+bless your heart	2	He tried, bless his heart.	authored	-	-	-	-
+you do you	1	Wear what you want. You do you.	authored	-	-	-	-
+you do you	2	I wouldn't do it, but you do you.	authored	-	-	-	-
+no worries	1	"""Sorry I'm late."" ""No worries."""	authored	-	-	-	-
+no worries	2	No worries, I've got it.	authored	-	-	-	-
+my bad	1	Oops, my bad.	authored	-	-	-	-
+my bad	2	My bad, I forgot to text you.	authored	-	-	-	-
+i'm down	1	"""Want to get tacos?"" ""I'm down."""	authored	-	-	-	-
+i'm down	2	I'm down for anything.	authored	-	-	-	-
+low-key	1	I'm low-key excited about this.	authored	-	-	-	-
+low-key	2	We had a low-key birthday dinner.	authored	-	-	-	-
+it's not rocket science	1	Just follow the steps, it's not rocket science.	authored	-	-	-	-
+it's not rocket science	2	Cooking rice isn't rocket science.	authored	-	-	-	-
+been there, done that	1	Camping in the rain? Been there, done that.	authored	-	-	-	-
+been there, done that	2	Been there, done that, got the T-shirt.	authored	-	-	-	-
+living the dream	1	"""How's work?"" ""Oh, living the dream."""	authored	-	-	-	-
+living the dream	2	He's living the dream in Hawaii.	authored	-	-	-	-
+don't quit your day job	1	Nice singing, but don't quit your day job.	authored	-	-	-	-
+don't quit your day job	2	He told me not to quit my day job.	authored	-	-	-	-
+over my dead body	1	You're getting a tattoo? Over my dead body.	authored	-	-	-	-
+over my dead body	2	Over my dead body will he move in.	authored	-	-	-	-
+knock on wood	1	I haven't been sick all year, knock on wood.	authored	-	-	-	-
+knock on wood	2	Knock on wood, the car's running fine.	authored	-	-	-	-
+fingers crossed	1	Fingers crossed for the interview!	authored	-	-	-	-
+fingers crossed	2	I'm keeping my fingers crossed.	authored	-	-	-	-
+long story short	1	Long story short, we missed the flight.	authored	-	-	-	-
+long story short	2	Long story short, I got the job.	authored	-	-	-	-
+hold your horses	1	Hold your horses, I'm almost ready.	authored	-	-	-	-
+hold your horses	2	Whoa, hold your horses!	authored	-	-	-	-
+you can say that again	1	"""It's hot today."" ""You can say that again."""	authored	-	-	-	-
+you can say that again	2	You can say that again!	authored	-	-	-	-
+tell me about it	1	"""Mondays are the worst."" ""Tell me about it."""	authored	-	-	-	-
+tell me about it	2	Tell me about it, I'm exhausted too.	authored	-	-	-	-

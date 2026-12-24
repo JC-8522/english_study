@@ -60,6 +60,8 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .toc button::after{content:"";width:6px;height:6px;border-right:1.8px solid var(--mute);border-top:1.8px solid var(--mute);transform:rotate(45deg);flex:none;opacity:.5}
 .toc .n{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
 .toc .sub{color:var(--mute)}
+.toc .n.done{color:#34c759}
+#ch-next{margin-left:10px;font-size:15px;white-space:nowrap}
 .toc button>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
 .bar{display:block;height:4px;border-radius:2px;background:var(--fill);overflow:hidden;width:100%;max-width:220px}
 .bar>i{display:block;height:100%;background:var(--tint);border-radius:2px}
@@ -172,7 +174,7 @@ nav button[aria-current=true]{color:var(--tint)}
     <div id="toc"><p class="empty">Loading contents…</p></div>
   </div>
   <div id="ch-view" hidden>
-    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ Contents</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ Contents</button><span class="sp"></span><span class="small" id="ch-n"></span><button class="link" id="ch-next" hidden>Next ›</button></div>
     <p class="small" id="ch-path"></p>
     <h2 id="ch-title" class="serif"></h2>
     <div id="entries"></div>
@@ -278,6 +280,7 @@ function setMark(w, m) {
   saveProg(k);
   document.querySelectorAll(".marks").forEach(x => { if (x.dataset.k === k) paintMarks(x, w); });
   refreshReview();
+  if (!$("ch-view").hidden) updateUnmarked();
 }
 function marksView(w) {
   const box = el("div", "marks"); box.dataset.k = keyOf(w);
@@ -301,16 +304,17 @@ const BASICS = 3000;
 const LEVELS = [[2000, "A2", "Elementary"], [3500, "B1", "Intermediate"], [5000, "B2", "Upper intermediate"], [8000, "C1", "Advanced"], [12000, "C2", "Proficient"], [20000, "C2+", "Near-native"], [Infinity, "Native", "Native-like"]];
 const levelOf = n => LEVELS.find(l => n < l[0]);
 const learned = w => { const m = markOf(w); return m === "ok" || m === "known"; };
+const marked = w => markOf(w) !== "";
 function bar(pct) { const b = el("span", "bar"); const f = el("i"); f.style.width = Math.max(pct, pct > 0 ? 2 : 0) + "%"; b.append(f); return b; }
 function pctText(n, t) { return t ? Math.round(100 * n / t) + "%" : "0%"; }
 function renderLevel(box) {
-  const seen = new Set(); let tot = 0, got = 0;
-  for (const b of V.books) { if (b.mine || b.src) continue; for (const i of b.w) { if (V.words[i][7] === "s") continue; const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); tot++; if (learned(V.words[i][0])) got++; } }
+  const seen = new Set(); let tot = 0, got = 0, mk = 0;
+  for (const b of V.books) { if (b.mine || b.src) continue; for (const i of b.w) { if (V.words[i][7] === "s") continue; const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); tot++; if (learned(V.words[i][0])) got++; if (marked(V.words[i][0])) mk++; } }
   const now = BASICS + got, all = BASICS + tot, L = levelOf(now), F = levelOf(all);
   const c = el("div", "lvl");
-  const top = el("div", "lvl-top"); top.append(el("span", "lvl-h", "Your progress"), el("span", "lvl-p", pctText(got, tot)));
-  c.append(top, bar(tot ? 100 * got / tot : 0));
-  c.append(el("p", "lvl-n", got.toLocaleString() + " of " + tot.toLocaleString() + " words learned"));
+  const top = el("div", "lvl-top"); top.append(el("span", "lvl-h", "Marked"), el("span", "lvl-p", pctText(mk, tot)));
+  c.append(top, bar(tot ? 100 * mk / tot : 0));
+  c.append(el("p", "lvl-n", mk.toLocaleString() + " of " + tot.toLocaleString() + " words marked · " + (tot - mk).toLocaleString() + " not marked yet · " + got.toLocaleString() + " learned (Got it or Knew it)"));
   const row = el("div", "lvl-row");
   const a = el("div", "lvl-c"); a.append(el("span", "small", "Now (est.)"), el("b", null, L[1] + " · " + L[2]), el("span", "small", "≈ " + now.toLocaleString() + " words"));
   const z = el("div", "lvl-c"); z.append(el("span", "small", "Finish the whole book"), el("b", null, F[1] + " · " + F[2]), el("span", "small", "≈ " + all.toLocaleString() + " words"));
@@ -327,7 +331,7 @@ function renderToc() {
   for (const [g, bis] of groups) {
     const det = el("details", "grp"); det.open = openGroups.has(g);
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
-    const gTot = bis.reduce((a, bi) => a + V.books[bi].w.length, 0), gGot = bis.reduce((a, bi) => a + V.books[bi].w.filter(i => learned(V.words[i][0])).length, 0);
+    const gTot = bis.reduce((a, bi) => a + V.books[bi].w.length, 0), gGot = bis.reduce((a, bi) => a + V.books[bi].w.filter(i => marked(V.words[i][0])).length, 0);
     const plain = bis.every(bi => V.books[bi].mine);
     const s = el("summary"); const sl = el("span", "gl"); sl.append(el("span", null, g)); if (!plain) sl.append(bar(gTot ? 100 * gGot / gTot : 0)); s.append(sl); s.append(el("span", "small", bis.length + (bis.length === 1 ? " topic · " : " topics · ") + gTot + " words" + (plain ? "" : " · " + pctText(gGot, gTot)))); det.append(s);
     const ul = el("ul", "toc");
@@ -335,9 +339,9 @@ function renderToc() {
       const parts = V.books[bi].t.split(" / ").slice(1);
       const li = el("li"), b = el("button");
       const nm = el("span"); if (parts.length > 1) nm.append(el("span", "sub", parts.slice(0, -1).join(" / ") + " / ")); nm.append(parts[parts.length - 1] || V.books[bi].t); b.append(nm);
-      const ok = V.books[bi].w.filter(i => learned(V.words[i][0])).length, nb = V.books[bi].w.length;
+      const ok = V.books[bi].w.filter(i => marked(V.words[i][0])).length, nb = V.books[bi].w.length;
       if (V.books[bi].mine) b.append(el("span", "n", String(nb)));
-      else { nm.append(bar(nb ? 100 * ok / nb : 0)); b.append(el("span", "n", ok + "/" + nb + " · " + pctText(ok, nb))); }
+      else { nm.append(bar(nb ? 100 * ok / nb : 0)); b.append(el("span", "n" + (ok === nb ? " done" : ""), ok === nb ? "✓ " + nb + "/" + nb : ok + "/" + nb + " · " + pctText(ok, nb))); }
       b.addEventListener("click", () => openBook(bi));
       li.append(b); ul.append(li);
     }
@@ -379,7 +383,7 @@ function openBook(bi, focus) {
   const parts = b.t.split(" / ");
   $("ch-path").textContent = parts.slice(0, -1).join(" / ");
   $("ch-title").textContent = parts[parts.length - 1];
-  $("ch-n").textContent = b.w.length + (b.w.length === 1 ? " entry" : " entries");
+  updateUnmarked();
   const box = $("entries"); box.textContent = "";
   let lastHome = -1;
   for (const i of b.w) {
@@ -404,6 +408,20 @@ function openBook(bi, focus) {
   else scrollTo(0, 0);
   if (lastRead !== b.f) { lastRead = b.f; try { localStorage.setItem("vb-last", b.f); } catch {} if (db) db.doc("meta/reading").set({ book: b.f, at: Date.now() }).catch(() => {}); }
 }
+function updateUnmarked() {
+  const b = V.books[cur]; if (!b || $("ch-view").hidden && cur == null) return;
+  const left = b.w.filter(i => !marked(V.words[i][0])).length;
+  $("ch-n").textContent = b.mine || !left ? b.w.length + (b.w.length === 1 ? " entry" : " entries") + (b.mine ? "" : " · all marked ✓") : left + " of " + b.w.length + " unmarked";
+  $("ch-next").hidden = b.mine || !left;
+}
+$("ch-next").addEventListener("click", () => {
+  const b = V.books[cur]; if (!b) return;
+  const list = b.w.filter(i => !marked(V.words[i][0])).map(i => $("e" + i)).filter(Boolean);
+  if (!list.length) return;
+  const y = scrollY + 140;
+  const t = list.find(e => e.getBoundingClientRect().top + scrollY > y) || list[0];
+  t.scrollIntoView({ block: "center", behavior: "smooth" }); t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1600);
+});
 function backToToc() { $("ch-view").hidden = true; refreshReview(); $("toc-view").hidden = false; renderToc(); scrollTo(0, 0); }
 $("ch-back").addEventListener("click", backToToc);
 $("prev").addEventListener("click", () => openBook(cur - 1));

@@ -61,7 +61,7 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .toc .n{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
 .toc .sub{color:var(--mute)}
 .toc .n.done{color:#34c759}
-.quick .toc .sub{font-size:13px}.quick .toc li:first-child{border-top:0}
+.rv .rv-d{font-size:13px;font-weight:400;color:var(--mute)}.rv .empty{margin:10px 0;color:var(--mute);font-size:14px}
 #ch-next{margin-left:10px;font-size:15px;white-space:nowrap}
 .toc button>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
 .bar{display:block;height:4px;border-radius:2px;background:var(--fill);overflow:hidden;width:100%;max-width:220px}
@@ -328,11 +328,19 @@ function renderToc() {
   renderLevel(box);
   const groups = new Map();
   const order = V.books.map((b, bi) => bi).sort((a, b) => (V.books[b].mine || 0) - (V.books[a].mine || 0));
-  const quick = el("ul", "toc"); const qc = el("div", "grp quick"); qc.append(quick);
   for (const bi of order) { const b = V.books[bi]; if (b.mine !== 2) continue;
-    const li = el("li"), bt = el("button"), nm = el("span"); nm.append(el("span", null, b.t), el("span", "sub", b.desc || "")); bt.append(nm, el("span", "n", String(b.w.length)));
-    bt.addEventListener("click", () => openBook(bi)); li.append(bt); quick.append(li); }
-  box.append(qc);
+    const key = "__rv" + b.f, det = el("details", "grp rv"); det.open = openGroups.has(key);
+    det.addEventListener("toggle", () => det.open ? openGroups.add(key) : openGroups.delete(key));
+    const sm = el("summary"), gl = el("span", "gl"); gl.append(el("span", null, b.t), el("span", "rv-d", b.desc || ""));
+    sm.append(gl, el("span", "small", b.w.length + (b.w.length === 1 ? " word" : " words"))); det.append(sm);
+    const ul = el("ul", "toc"), cats = new Map();
+    for (const i of b.w) { const h = bookOf[i]; const hk = h == null || V.books[h].mine ? -1 : h; if (!cats.has(hk)) cats.set(hk, []); cats.get(hk).push(i); }
+    const row = (label, sub, n, fn) => { const li = el("li"), bt = el("button"), nm = el("span"), t = el("span"); if (sub) t.append(el("span", "sub", sub)); t.append(label); nm.append(t); bt.append(nm, el("span", "n", String(n))); bt.addEventListener("click", fn); li.append(bt); ul.append(li); };
+    if (!b.w.length) { const li = el("li"); li.append(el("p", "empty", b.f === "__review" ? "Nothing marked Not sure yet." : "Nothing marked Got it yet.")); ul.append(li); }
+    else row("All", "", b.w.length, () => openBook(bi));
+    for (const [h, ws] of cats) { const parts = h < 0 ? ["Other"] : V.books[h].t.split(" / "); row(parts[parts.length - 1], parts.length > 1 ? parts.slice(0, -1).join(" / ") + " / " : "", ws.length, () => openBook(bi, ws[0])); }
+    det.append(ul); box.append(det);
+  }
   for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
   for (const [g, bis] of groups) {
     const det = el("details", "grp"); det.open = openGroups.has(g);

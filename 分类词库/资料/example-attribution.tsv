@@ -35269,3 +35269,637 @@ you can say that again	1	"""It's hot today."" ""You can say that again."""	autho
 you can say that again	2	You can say that again!	authored	-	-	-	-
 tell me about it	1	"""Mondays are the worst."" ""Tell me about it."""	authored	-	-	-	-
 tell me about it	2	Tell me about it, I'm exhausted too.	authored	-	-	-	-
+nurse	1	The nurse will be in to check your blood pressure in a minute.	authored	-	-	-	-
+nurse	2	My sister's a nurse, so she works a lot of night shifts.	authored	-	-	-	-
+physician	1	Talk to your physician before you start any new medication.	authored	-	-	-	-
+physician	2	He's a family physician in a small town in Ohio.	authored	-	-	-	-
+psychiatrist	1	Her psychiatrist adjusted the dose of her medication.	authored	-	-	-	-
+psychiatrist	2	A psychiatrist can prescribe meds; a therapist usually can't.	authored	-	-	-	-
+midwife	1	She had her baby at home with a midwife.	authored	-	-	-	-
+midwife	2	The midwife told her to keep breathing and push.	authored	-	-	-	-
+veterinarian	1	We took the dog to the veterinarian for his shots.	authored	-	-	-	-
+veterinarian	2	She always wanted to be a veterinarian because she loves animals.	authored	-	-	-	-
+optometrist	1	The optometrist said I need a stronger prescription.	authored	-	-	-	-
+optometrist	2	I see my optometrist once a year for an eye exam.	authored	-	-	-	-
+pediatrician	1	Call the pediatrician if the baby's fever goes over 102.	authored	-	-	-	-
+pediatrician	2	Our pediatrician is really good with nervous kids.	authored	-	-	-	-
+caregiver	1	She's the main caregiver for her elderly mom.	authored	-	-	-	-
+caregiver	2	Being a full-time caregiver is exhausting.	authored	-	-	-	-
+chiropractor	1	My chiropractor fixed my back in two visits.	authored	-	-	-	-
+chiropractor	2	He goes to a chiropractor every month for his neck.	authored	-	-	-	-
+dermatologist	1	You should have a dermatologist look at that mole.	authored	-	-	-	-
+dermatologist	2	The dermatologist told me to wear sunscreen every day.	authored	-	-	-	-
+cardiologist	1	After the chest pains, he was sent to a cardiologist.	authored	-	-	-	-
+cardiologist	2	The cardiologist ordered a stress test.	authored	-	-	-	-
+nutritionist	1	My nutritionist told me to eat more protein at breakfast.	authored	-	-	-	-
+nutritionist	2	She hired a nutritionist to help her lose weight.	authored	-	-	-	-
+dietitian	1	The hospital dietitian planned his meals after surgery.	authored	-	-	-	-
+dietitian	2	A registered dietitian can help you manage diabetes.	authored	-	-	-	-
+anesthesiologist	1	The anesthesiologist will put you to sleep before the operation.	authored	-	-	-	-
+anesthesiologist	2	Anesthesiologists are some of the highest-paid doctors.	authored	-	-	-	-
+radiologist	1	The radiologist looked at the X-ray and found a small fracture.	authored	-	-	-	-
+radiologist	2	We're waiting for the radiologist to read the MRI.	authored	-	-	-	-
+orthodontist	1	The orthodontist says she'll need braces for two years.	authored	-	-	-	-
+orthodontist	2	I have an orthodontist appointment to get my braces tightened.	authored	-	-	-	-
+physiotherapist	1	The physiotherapist gave me exercises for my knee.	authored	-	-	-	-
+physiotherapist	2	In the US people usually say physical therapist instead of physiotherapist.	authored	-	-	-	-
+oncologist	1	Her oncologist said the treatment is working.	authored	-	-	-	-
+oncologist	2	He met with an oncologist to talk about chemo.	authored	-	-	-	-
+neurologist	1	She saw a neurologist about her migraines.	authored	-	-	-	-
+neurologist	2	The neurologist ran some tests on his memory.	authored	-	-	-	-
+obstetrician	1	Her obstetrician delivered all three of her kids.	authored	-	-	-	-
+obstetrician	2	The obstetrician said the baby is in a good position.	authored	-	-	-	-
+gynecologist	1	She has a checkup with her gynecologist next week.	authored	-	-	-	-
+gynecologist	2	Many people see an OB-GYN, who's both an obstetrician and a gynecologist.	authored	-	-	-	-
+hygienist	1	The dental hygienist cleaned my teeth and told me to floss more.	authored	-	-	-	-
+hygienist	2	The hygienist does the cleaning, then the dentist comes in.	authored	-	-	-	-
+emt	1	The EMTs got there in five minutes.	authored	-	-	-	-
+emt	2	He worked as an EMT before going to med school.	authored	-	-	-	-
+orderly	1	An orderly wheeled him down to X-ray.	authored	-	-	-	-
+orderly	2	She worked as a hospital orderly during college.	authored	-	-	-	-
+coroner	1	The coroner will determine the cause of death.	authored	-	-	-	-
+coroner	2	The coroner's report came back this morning.	authored	-	-	-	-
+pathologist	1	The pathologist examined the tissue sample.	authored	-	-	-	-
+pathologist	2	A forensic pathologist testified at the trial.	authored	-	-	-	-
+podiatrist	1	I went to a podiatrist for my heel pain.	authored	-	-	-	-
+podiatrist	2	The podiatrist recommended better running shoes.	authored	-	-	-	-
+audiologist	1	The audiologist tested his hearing and fitted him for hearing aids.	authored	-	-	-	-
+audiologist	2	You should see an audiologist if your ears keep ringing.	authored	-	-	-	-
+acupuncturist	1	She sees an acupuncturist for her back pain.	authored	-	-	-	-
+acupuncturist	2	The acupuncturist put tiny needles in my hands and feet.	authored	-	-	-	-
+masseuse	1	The hotel has a masseuse on staff.	authored	-	-	-	-
+masseuse	2	Many people now say massage therapist instead of masseuse.	authored	-	-	-	-
+masseur	1	The masseur worked on the knots in my shoulders.	authored	-	-	-	-
+masseur	2	He trained as a masseur in Thailand.	authored	-	-	-	-
+medic	1	The medic patched up the wounded soldier.	authored	-	-	-	-
+medic	2	Call a medic! Someone's hurt.	authored	-	-	-	-
+optician	1	The optician helped me pick out new frames.	authored	-	-	-	-
+optician	2	Take your prescription to an optician to get glasses made.	authored	-	-	-	-
+psychotherapist	1	She's been seeing a psychotherapist for about a year.	authored	-	-	-	-
+psychotherapist	2	A good psychotherapist really listens.	authored	-	-	-	-
+speech therapist	1	Our son works with a speech therapist twice a week.	authored	-	-	-	-
+speech therapist	2	The speech therapist helped her talk again after the stroke.	authored	-	-	-	-
+physical therapist	1	My physical therapist says I'll be running again in a month.	authored	-	-	-	-
+physical therapist	2	After knee surgery, you'll see a physical therapist for a while.	authored	-	-	-	-
+registered nurse	1	She's a registered nurse in the ICU.	authored	-	-	-	-
+registered nurse	2	You need a nursing degree and a license to become a registered nurse.	authored	-	-	-	-
+phlebotomist	1	The phlebotomist found my vein on the first try.	authored	-	-	-	-
+phlebotomist	2	He works as a phlebotomist at a blood bank.	authored	-	-	-	-
+herbalist	1	The herbalist recommended ginger tea for my stomach.	authored	-	-	-	-
+herbalist	2	She studied to be an herbalist in Chinese medicine.	authored	-	-	-	-
+home health aide	1	A home health aide comes by every morning to help my grandpa.	authored	-	-	-	-
+home health aide	2	Home health aides are in huge demand right now.	authored	-	-	-	-
+lawyer	1	You should talk to a lawyer before you sign that.	authored	-	-	-	-
+lawyer	2	She's a divorce lawyer in Chicago.	authored	-	-	-	-
+attorney	1	My attorney told me not to answer any questions.	authored	-	-	-	-
+attorney	2	In the US, attorney and lawyer mean pretty much the same thing.	authored	-	-	-	-
+judge	1	The judge sentenced him to five years.	authored	-	-	-	-
+judge	2	Your honor is how you address a judge in court.	authored	-	-	-	-
+mayor	1	The mayor promised to fix the potholes.	authored	-	-	-	-
+mayor	2	She's running for mayor next year.	authored	-	-	-	-
+senator	1	Each state has two senators.	authored	-	-	-	-
+senator	2	I called my senator's office to complain about the bill.	authored	-	-	-	-
+governor	1	The governor declared a state of emergency after the storm.	authored	-	-	-	-
+governor	2	He was governor of Texas before he ran for president.	authored	-	-	-	-
+congresswoman	1	The congresswoman held a town hall meeting last night.	authored	-	-	-	-
+congresswoman	2	She became the youngest congresswoman in history.	authored	-	-	-	-
+diplomat	1	He's a career diplomat who's served in five countries.	authored	-	-	-	-
+diplomat	2	You have to be a real diplomat to keep both sides happy.	authored	-	-	-	-
+president	1	The president gave a speech on TV tonight.	authored	-	-	-	-
+president	2	She's the president of the student council.	authored	-	-	-	-
+officer	1	Excuse me, officer, I think I got lost.	authored	-	-	-	-
+officer	2	He's an officer in the Navy.	authored	-	-	-	-
+deputy	1	The sheriff's deputy pulled us over for speeding.	authored	-	-	-	-
+deputy	2	She's the deputy director of the agency.	authored	-	-	-	-
+general	1	The general ordered his troops to retreat.	authored	-	-	-	-
+general	2	He retired as a four-star general.	authored	-	-	-	-
+marine	1	My cousin is a Marine stationed in California.	authored	-	-	-	-
+marine	2	Once a Marine, always a Marine.	authored	-	-	-	-
+bailiff	1	The bailiff told everyone to rise for the judge.	authored	-	-	-	-
+bailiff	2	The bailiff escorted the defendant out of the courtroom.	authored	-	-	-	-
+legislator	1	State legislators voted on the new budget.	authored	-	-	-	-
+legislator	2	Legislators are under pressure to act on gun laws.	authored	-	-	-	-
+lobbyist	1	Oil company lobbyists met with members of Congress.	authored	-	-	-	-
+lobbyist	2	He quit politics and became a lobbyist.	authored	-	-	-	-
+bureaucrat	1	Some bureaucrat lost my paperwork.	authored	-	-	-	-
+bureaucrat	2	Don't act like a bureaucrat. Just help the customer.	authored	-	-	-	-
+councilman	1	The councilman voted against the new stadium.	authored	-	-	-	-
+councilman	2	Call your councilman about the noise problem.	authored	-	-	-	-
+councilwoman	1	The councilwoman wants more bike lanes downtown.	authored	-	-	-	-
+councilwoman	2	She served as a city councilwoman for eight years.	authored	-	-	-	-
+lawmaker	1	Lawmakers are debating the new tax plan.	authored	-	-	-	-
+lawmaker	2	Several lawmakers called for an investigation.	authored	-	-	-	-
+juror	1	One of the jurors got sick, so the trial was delayed.	authored	-	-	-	-
+juror	2	I got a letter saying I've been picked to be a juror.	authored	-	-	-	-
+warden	1	The prison warden denied the request.	authored	-	-	-	-
+warden	2	He's a game warden in the national park.	authored	-	-	-	-
+agent	1	Two FBI agents came to the door.	authored	-	-	-	-
+agent	2	My agent got me a role in a TV show.	authored	-	-	-	-
+consul	1	You can get your visa at the consul's office.	authored	-	-	-	-
+consul	2	The Chinese consul in San Francisco spoke at the event.	authored	-	-	-	-
+premier	1	The premier met with the president in Washington.	authored	-	-	-	-
+premier	2	He served as premier of the province for ten years.	authored	-	-	-	-
+dictator	1	The dictator ruled the country for thirty years.	authored	-	-	-	-
+dictator	2	My boss acts like a little dictator.	authored	-	-	-	-
+police officer	1	A police officer helped us find our car.	authored	-	-	-	-
+police officer	2	She's been a police officer for fifteen years.	authored	-	-	-	-
+district attorney	1	The district attorney decided not to press charges.	authored	-	-	-	-
+district attorney	2	The DA is up for reelection this fall.	authored	-	-	-	-
+public defender	1	If you can't afford a lawyer, the court will appoint a public defender.	authored	-	-	-	-
+public defender	2	Public defenders often handle hundreds of cases at once.	authored	-	-	-	-
+notary	1	You'll need to sign this in front of a notary.	authored	-	-	-	-
+notary	2	My bank has a notary who can stamp the form for free.	authored	-	-	-	-
+commissioner	1	The police commissioner held a press conference.	authored	-	-	-	-
+commissioner	2	The NFL commissioner announced a new rule.	authored	-	-	-	-
+first lady	1	The first lady visited a children's hospital.	authored	-	-	-	-
+first lady	2	She was a lawyer before she became first lady.	authored	-	-	-	-
+press secretary	1	The White House press secretary took questions from reporters.	authored	-	-	-	-
+press secretary	2	The mayor's press secretary released a statement.	authored	-	-	-	-
+civil servant	1	My dad was a civil servant for thirty years.	authored	-	-	-	-
+civil servant	2	Civil servants have pretty good job security.	authored	-	-	-	-
+parole officer	1	He has to check in with his parole officer every week.	authored	-	-	-	-
+parole officer	2	His parole officer helped him find a job.	authored	-	-	-	-
+vice president	1	The vice president will meet with leaders in Asia.	authored	-	-	-	-
+vice president	2	She was promoted to vice president of marketing.	authored	-	-	-	-
+professor	1	My professor gave us an extension on the paper.	authored	-	-	-	-
+professor	2	She's a history professor at UCLA.	authored	-	-	-	-
+linguist	1	A linguist studies how languages work.	authored	-	-	-	-
+linguist	2	He speaks six languages. He's a real linguist.	authored	-	-	-	-
+mathematician	1	She's a mathematician who works on cryptography.	authored	-	-	-	-
+mathematician	2	You don't have to be a mathematician to figure out the tip.	authored	-	-	-	-
+physicist	1	Einstein is probably the most famous physicist ever.	authored	-	-	-	-
+physicist	2	He's a physicist at a national lab.	authored	-	-	-	-
+biologist	1	The marine biologist studies whales.	authored	-	-	-	-
+biologist	2	My daughter wants to be a biologist when she grows up.	authored	-	-	-	-
+astronomer	1	Astronomers discovered a new planet last year.	authored	-	-	-	-
+astronomer	2	The astronomer pointed the telescope at Jupiter.	authored	-	-	-	-
+archaeologist	1	Archaeologists found ancient pottery at the site.	authored	-	-	-	-
+archaeologist	2	Indiana Jones made every kid want to be an archaeologist.	authored	-	-	-	-
+anthropologist	1	The anthropologist lived with the tribe for two years.	authored	-	-	-	-
+anthropologist	2	She's an anthropologist who studies modern work culture.	authored	-	-	-	-
+sociologist	1	Sociologists study how people behave in groups.	authored	-	-	-	-
+sociologist	2	A sociologist wrote a book about life in the suburbs.	authored	-	-	-	-
+geologist	1	The geologist explained how the canyon formed.	authored	-	-	-	-
+geologist	2	He works as a geologist for an oil company.	authored	-	-	-	-
+dean	1	I had to meet with the dean about my grades.	authored	-	-	-	-
+dean	2	She was named dean of the law school.	authored	-	-	-	-
+academic	1	He's an academic, not a businessman.	authored	-	-	-	-
+academic	2	Academics from around the world attended the conference.	authored	-	-	-	-
+instructor	1	My yoga instructor is super patient.	authored	-	-	-	-
+instructor	2	The driving instructor told me to slow down.	authored	-	-	-	-
+botanist	1	A botanist identified the strange plant in our yard.	authored	-	-	-	-
+botanist	2	The botanist collected seeds in the rainforest.	authored	-	-	-	-
+zoologist	1	The zoologist studies the behavior of wolves.	authored	-	-	-	-
+zoologist	2	She works as a zoologist at the San Diego Zoo.	authored	-	-	-	-
+ecologist	1	Ecologists are worried about the loss of wetlands.	authored	-	-	-	-
+ecologist	2	The ecologist counted the birds in the area.	authored	-	-	-	-
+statistician	1	The team hired a statistician to analyze player data.	authored	-	-	-	-
+statistician	2	A statistician can tell you if the results really mean something.	authored	-	-	-	-
+meteorologist	1	The meteorologist says it'll rain all weekend.	authored	-	-	-	-
+meteorologist	2	She's the chief meteorologist on Channel 5.	authored	-	-	-	-
+substitute teacher	1	We had a substitute teacher today, so we watched a movie.	authored	-	-	-	-
+substitute teacher	2	He works as a substitute teacher while he finishes his degree.	authored	-	-	-	-
+teaching assistant	1	The teaching assistant grades all our homework.	authored	-	-	-	-
+teaching assistant	2	I was a teaching assistant in grad school.	authored	-	-	-	-
+headmaster	1	The headmaster called my parents in for a meeting.	authored	-	-	-	-
+headmaster	2	In American public schools, people say principal, not headmaster.	authored	-	-	-	-
+postdoc	1	She's doing a postdoc at Stanford.	authored	-	-	-	-
+postdoc	2	Postdocs do a lot of the actual research in the lab.	authored	-	-	-	-
+neuroscientist	1	Neuroscientists are learning how memories are stored.	authored	-	-	-	-
+neuroscientist	2	The neuroscientist explained what happens in the brain during sleep.	authored	-	-	-	-
+geneticist	1	A geneticist can test for inherited diseases.	authored	-	-	-	-
+geneticist	2	The geneticist studied the DNA of ancient humans.	authored	-	-	-	-
+paleontologist	1	Paleontologists dug up a new dinosaur in Montana.	authored	-	-	-	-
+paleontologist	2	My son says he's going to be a paleontologist.	authored	-	-	-	-
+oceanographer	1	The oceanographer studies currents in the Pacific.	authored	-	-	-	-
+oceanographer	2	Oceanographers use robots to explore the deep sea.	authored	-	-	-	-
+entomologist	1	The entomologist identified the beetle in seconds.	authored	-	-	-	-
+entomologist	2	An entomologist studies insects.	authored	-	-	-	-
+curator	1	The museum curator gave us a private tour.	authored	-	-	-	-
+curator	2	She's a curator at the Museum of Modern Art.	authored	-	-	-	-
+investor	1	The startup is looking for investors.	authored	-	-	-	-
+investor	2	He's an early investor in a lot of tech companies.	authored	-	-	-	-
+consultant	1	The company hired a consultant to cut costs.	authored	-	-	-	-
+consultant	2	She works as a management consultant and travels every week.	authored	-	-	-	-
+salesperson	1	The salesperson tried to sell me the extended warranty.	authored	-	-	-	-
+salesperson	2	A good salesperson listens more than they talk.	authored	-	-	-	-
+salesman	1	The car salesman wouldn't stop talking.	authored	-	-	-	-
+salesman	2	He's a natural salesman. He could sell anything.	authored	-	-	-	-
+saleswoman	1	The saleswoman helped me find a dress in my size.	authored	-	-	-	-
+saleswoman	2	She was the top saleswoman in the company last year.	authored	-	-	-	-
+ceo	1	The CEO announced layoffs this morning.	authored	-	-	-	-
+ceo	2	She became CEO at just thirty-five.	authored	-	-	-	-
+executive	1	Executives got big bonuses while workers got nothing.	authored	-	-	-	-
+executive	2	He's a marketing executive at a big ad agency.	authored	-	-	-	-
+manager	1	Can I speak to the manager, please?	authored	-	-	-	-
+manager	2	My manager said I can work from home on Fridays.	authored	-	-	-	-
+billionaire	1	The billionaire bought a newspaper.	authored	-	-	-	-
+billionaire	2	Some billionaires have pledged to give away most of their money.	authored	-	-	-	-
+financier	1	The project was backed by a wealthy financier.	authored	-	-	-	-
+financier	2	He's a Wall Street financier.	authored	-	-	-	-
+merchant	1	Local merchants are upset about the new parking rules.	authored	-	-	-	-
+merchant	2	Some merchants don't accept credit cards.	authored	-	-	-	-
+cofounder	1	She's the cofounder of a popular app.	authored	-	-	-	-
+cofounder	2	The two cofounders met in college.	authored	-	-	-	-
+owner	1	The owner of the restaurant came out to say hi.	authored	-	-	-	-
+owner	2	Who's the owner of this car?	authored	-	-	-	-
+proprietor	1	The proprietor of the hotel greeted us at the door.	authored	-	-	-	-
+proprietor	2	She's the sole proprietor of a small bakery.	authored	-	-	-	-
+dealer	1	I bought my car from a dealer in town.	authored	-	-	-	-
+dealer	2	The blackjack dealer dealt me two aces.	authored	-	-	-	-
+supplier	1	We're switching to a cheaper supplier.	authored	-	-	-	-
+supplier	2	Our supplier is having trouble getting parts.	authored	-	-	-	-
+freelancer	1	As a freelancer, she sets her own hours.	authored	-	-	-	-
+freelancer	2	We hired a freelancer to design our logo.	authored	-	-	-	-
+receptionist	1	The receptionist asked me to sign in.	authored	-	-	-	-
+receptionist	2	Ask the receptionist when the doctor will be ready.	authored	-	-	-	-
+secretary	1	My secretary will set up a meeting.	authored	-	-	-	-
+secretary	2	The Secretary of State is visiting Japan.	authored	-	-	-	-
+bookkeeper	1	Our bookkeeper keeps track of all the bills.	authored	-	-	-	-
+bookkeeper	2	She works part-time as a bookkeeper for a few small businesses.	authored	-	-	-	-
+analyst	1	Analysts expect the stock to go up.	authored	-	-	-	-
+analyst	2	He's a financial analyst at a big bank.	authored	-	-	-	-
+telemarketer	1	Some telemarketer called during dinner again.	authored	-	-	-	-
+telemarketer	2	She worked as a telemarketer in college and hated it.	authored	-	-	-	-
+stockbroker	1	My stockbroker told me to buy more shares.	authored	-	-	-	-
+stockbroker	2	These days most people trade online without a stockbroker.	authored	-	-	-	-
+teller	1	The bank teller counted out my cash.	authored	-	-	-	-
+teller	2	There was a long line for the teller, so I used the ATM.	authored	-	-	-	-
+underwriter	1	The underwriter needs more documents before approving the loan.	authored	-	-	-	-
+underwriter	2	Insurance underwriters decide how risky you are.	authored	-	-	-	-
+actuary	1	Actuaries use math to figure out insurance prices.	authored	-	-	-	-
+actuary	2	Being an actuary pays well, but the exams are brutal.	authored	-	-	-	-
+insurance agent	1	My insurance agent helped me file the claim.	authored	-	-	-	-
+insurance agent	2	Call your insurance agent after the accident.	authored	-	-	-	-
+financial advisor	1	My financial advisor says I should save more for retirement.	authored	-	-	-	-
+financial advisor	2	A good financial advisor explains things in plain English.	authored	-	-	-	-
+venture capitalist	1	They pitched their idea to a room full of venture capitalists.	authored	-	-	-	-
+venture capitalist	2	Venture capitalists put money into risky startups.	authored	-	-	-	-
+angel investor	1	An angel investor gave them their first $100,000.	authored	-	-	-	-
+angel investor	2	She became an angel investor after selling her company.	authored	-	-	-	-
+middleman	1	Buy directly from the farmer and cut out the middleman.	authored	-	-	-	-
+middleman	2	He acted as a middleman between the two companies.	authored	-	-	-	-
+shopkeeper	1	The shopkeeper knew everyone in the neighborhood.	authored	-	-	-	-
+shopkeeper	2	Small shopkeepers are struggling to compete with online stores.	authored	-	-	-	-
+sales rep	1	A sales rep from the software company is coming in today.	authored	-	-	-	-
+sales rep	2	She's a pharmaceutical sales rep.	authored	-	-	-	-
+author	1	Who's the author of this book?	authored	-	-	-	-
+author	2	She's the author of three best-selling novels.	authored	-	-	-	-
+novelist	1	He's a novelist who also writes for TV.	authored	-	-	-	-
+novelist	2	Stephen King is one of the most popular novelists in America.	authored	-	-	-	-
+editor	1	My editor wants the article by Friday.	authored	-	-	-	-
+editor	2	She's the editor of the school newspaper.	authored	-	-	-	-
+reporter	1	Reporters were waiting outside the courthouse.	authored	-	-	-	-
+reporter	2	He's a sports reporter for the local paper.	authored	-	-	-	-
+blogger	1	She's a food blogger with thousands of followers.	authored	-	-	-	-
+blogger	2	Some bloggers make a living from ads.	authored	-	-	-	-
+influencer	1	The brand paid an influencer to post about their shoes.	authored	-	-	-	-
+influencer	2	Every kid wants to be an influencer these days.	authored	-	-	-	-
+podcaster	1	The podcaster interviews a different comedian every week.	authored	-	-	-	-
+podcaster	2	He quit his job to become a full-time podcaster.	authored	-	-	-	-
+publisher	1	She finally found a publisher for her first book.	authored	-	-	-	-
+publisher	2	The publisher is printing another 50,000 copies.	authored	-	-	-	-
+developer	1	She's a web developer at a startup.	authored	-	-	-	-
+developer	2	A real estate developer bought the whole block.	authored	-	-	-	-
+newscaster	1	The newscaster read the headlines at six.	authored	-	-	-	-
+newscaster	2	He's been a local newscaster for twenty years.	authored	-	-	-	-
+broadcaster	1	The game will be shown by a national broadcaster.	authored	-	-	-	-
+broadcaster	2	She's a sports broadcaster for ESPN.	authored	-	-	-	-
+commentator	1	The commentator got really excited when they scored.	authored	-	-	-	-
+commentator	2	Political commentators argued about the debate all night.	authored	-	-	-	-
+copywriter	1	A copywriter came up with the slogan.	authored	-	-	-	-
+copywriter	2	She works as a copywriter at an ad agency.	authored	-	-	-	-
+ghostwriter	1	Many celebrity memoirs are written by ghostwriters.	authored	-	-	-	-
+ghostwriter	2	He made a living as a ghostwriter for politicians.	authored	-	-	-	-
+biographer	1	His biographer spent ten years on the book.	authored	-	-	-	-
+biographer	2	The biographer interviewed hundreds of people.	authored	-	-	-	-
+cartoonist	1	The cartoonist draws a comic strip for the Sunday paper.	authored	-	-	-	-
+cartoonist	2	She's a political cartoonist.	authored	-	-	-	-
+animator	1	He works as an animator at Pixar.	authored	-	-	-	-
+animator	2	Animators spent years making the movie.	authored	-	-	-	-
+vlogger	1	The travel vlogger posts a new video every week.	authored	-	-	-	-
+vlogger	2	She's a beauty vlogger with a million subscribers.	authored	-	-	-	-
+youtuber	1	My nephew wants to be a YouTuber.	authored	-	-	-	-
+youtuber	2	Some YouTubers make more money than movie stars.	authored	-	-	-	-
+streamer	1	He's a streamer who plays video games live every night.	authored	-	-	-	-
+streamer	2	Popular streamers get donations from their fans.	authored	-	-	-	-
+webmaster	1	Contact the webmaster if the page isn't working.	authored	-	-	-	-
+webmaster	2	He was the webmaster for the school's website.	authored	-	-	-	-
+coder	1	She's a self-taught coder.	authored	-	-	-	-
+coder	2	They're hiring coders who know Python.	authored	-	-	-	-
+designer	1	She's a fashion designer in New York.	authored	-	-	-	-
+designer	2	We hired a designer to redo our kitchen.	authored	-	-	-	-
+talk show host	1	The talk show host joked about the election.	authored	-	-	-	-
+talk show host	2	Late-night talk show hosts usually start with a monologue.	authored	-	-	-	-
+news anchor	1	The news anchor broke the story at the top of the hour.	authored	-	-	-	-
+news anchor	2	She was a news anchor in Boston before moving to network TV.	authored	-	-	-	-
+photojournalist	1	The photojournalist covered the war for years.	authored	-	-	-	-
+photojournalist	2	Her photos as a photojournalist won a Pulitzer.	authored	-	-	-	-
+proofreader	1	The proofreader caught three typos on the first page.	authored	-	-	-	-
+proofreader	2	I work as a freelance proofreader.	authored	-	-	-	-
+software engineer	1	He's a software engineer at Google.	authored	-	-	-	-
+software engineer	2	Software engineers are in demand everywhere.	authored	-	-	-	-
+web designer	1	We hired a web designer to make our site look better.	authored	-	-	-	-
+web designer	2	She's a web designer who works from home.	authored	-	-	-	-
+graphic designer	1	A graphic designer made the poster for the concert.	authored	-	-	-	-
+graphic designer	2	He's a graphic designer at an ad agency.	authored	-	-	-	-
+data scientist	1	The company hired a data scientist to study customer behavior.	authored	-	-	-	-
+data scientist	2	Data scientists use statistics and code to find patterns.	authored	-	-	-	-
+content creator	1	She quit her job to be a full-time content creator.	authored	-	-	-	-
+content creator	2	Content creators make videos, posts, and podcasts.	authored	-	-	-	-
+plumber	1	We had to call a plumber because the toilet overflowed.	authored	-	-	-	-
+plumber	2	Plumbers make good money in big cities.	authored	-	-	-	-
+electrician	1	Don't touch those wires. Call an electrician.	authored	-	-	-	-
+electrician	2	The electrician installed new outlets in the kitchen.	authored	-	-	-	-
+welder	1	My uncle is a welder at a shipyard.	authored	-	-	-	-
+welder	2	Welders wear thick masks to protect their eyes.	authored	-	-	-	-
+mason	1	The mason repaired the old stone wall.	authored	-	-	-	-
+mason	2	A mason built our brick fireplace.	authored	-	-	-	-
+blacksmith	1	The blacksmith heated the iron until it glowed.	authored	-	-	-	-
+blacksmith	2	In the old days, every town had a blacksmith.	authored	-	-	-	-
+jeweler	1	The jeweler resized my ring.	authored	-	-	-	-
+jeweler	2	He bought the engagement ring from a jeweler downtown.	authored	-	-	-	-
+locksmith	1	I locked myself out and had to call a locksmith.	authored	-	-	-	-
+locksmith	2	The locksmith changed all the locks in the house.	authored	-	-	-	-
+bricklayer	1	The bricklayers finished the wall in two days.	authored	-	-	-	-
+bricklayer	2	He's worked as a bricklayer for twenty years.	authored	-	-	-	-
+roofer	1	The roofers are replacing our shingles tomorrow.	authored	-	-	-	-
+roofer	2	Roofers have one of the most dangerous jobs.	authored	-	-	-	-
+glazier	1	A glazier came to replace the broken window.	authored	-	-	-	-
+glazier	2	The glazier cut the glass to fit the frame.	authored	-	-	-	-
+upholsterer	1	An upholsterer redid our old couch.	authored	-	-	-	-
+upholsterer	2	The upholsterer said the chair needs new springs.	authored	-	-	-	-
+seamstress	1	The seamstress hemmed my pants.	authored	-	-	-	-
+seamstress	2	My grandmother worked as a seamstress in a factory.	authored	-	-	-	-
+cobbler	1	The cobbler put new heels on my boots.	authored	-	-	-	-
+cobbler	2	There aren't many cobblers left these days.	authored	-	-	-	-
+shoemaker	1	The shoemaker made boots by hand.	authored	-	-	-	-
+shoemaker	2	He learned to be a shoemaker from his father.	authored	-	-	-	-
+potter	1	The potter shaped the clay on the wheel.	authored	-	-	-	-
+potter	2	She's a potter who sells her bowls at the farmers market.	authored	-	-	-	-
+machinist	1	The machinist made a custom part for the engine.	authored	-	-	-	-
+machinist	2	Machinists work with lathes and drills.	authored	-	-	-	-
+builder	1	The builder said the house will be done by spring.	authored	-	-	-	-
+builder	2	We hired a local builder to add a deck.	authored	-	-	-	-
+lumberjack	1	The lumberjack cut down the tree with a chainsaw.	authored	-	-	-	-
+lumberjack	2	He's dressed like a lumberjack in that flannel shirt.	authored	-	-	-	-
+rancher	1	The rancher has five hundred head of cattle.	authored	-	-	-	-
+rancher	2	Ranchers in Montana are worried about the drought.	authored	-	-	-	-
+handyman	1	We hired a handyman to fix the fence.	authored	-	-	-	-
+handyman	2	My dad is a real handyman. He can fix anything.	authored	-	-	-	-
+stonemason	1	A stonemason carved the names into the monument.	authored	-	-	-	-
+stonemason	2	The old church was built by skilled stonemasons.	authored	-	-	-	-
+tiler	1	The tiler finished the bathroom floor today.	authored	-	-	-	-
+tiler	2	A good tiler makes sure all the lines are straight.	authored	-	-	-	-
+plasterer	1	The plasterer fixed the cracks in the ceiling.	authored	-	-	-	-
+plasterer	2	He worked as a plasterer before starting his own company.	authored	-	-	-	-
+steelworker	1	His grandfather was a steelworker in Pittsburgh.	authored	-	-	-	-
+steelworker	2	Steelworkers went on strike for better pay.	authored	-	-	-	-
+factory worker	1	She was a factory worker for ten years before going back to school.	authored	-	-	-	-
+factory worker	2	Factory workers on the night shift get extra pay.	authored	-	-	-	-
+construction worker	1	Construction workers were tearing up the street all day.	authored	-	-	-	-
+construction worker	2	He's a construction worker who builds bridges.	authored	-	-	-	-
+cook	1	He's a cook at a diner downtown.	authored	-	-	-	-
+cook	2	My mom's a great cook.	authored	-	-	-	-
+baker	1	The baker gets up at 4 a.m. to make bread.	authored	-	-	-	-
+baker	2	She's a baker who specializes in wedding cakes.	authored	-	-	-	-
+stylist	1	My stylist talked me into bangs.	authored	-	-	-	-
+stylist	2	The actress has a personal stylist who picks her clothes.	authored	-	-	-	-
+janitor	1	The janitor mopped the hallway after school.	authored	-	-	-	-
+janitor	2	Ask the janitor to unlock the gym.	authored	-	-	-	-
+housekeeper	1	The housekeeper comes on Tuesdays to clean.	authored	-	-	-	-
+housekeeper	2	Leave a tip for the hotel housekeeper.	authored	-	-	-	-
+chauffeur	1	A chauffeur drove them to the airport.	authored	-	-	-	-
+chauffeur	2	He worked as a chauffeur for a rich family.	authored	-	-	-	-
+pilot	1	The pilot said we're about to land.	authored	-	-	-	-
+pilot	2	She's a pilot for a major airline.	authored	-	-	-	-
+grocer	1	The local grocer orders fresh fruit every morning.	authored	-	-	-	-
+grocer	2	Our grocer knows exactly what we like.	authored	-	-	-	-
+bellhop	1	The bellhop carried our bags up to the room.	authored	-	-	-	-
+bellhop	2	Don't forget to tip the bellhop.	authored	-	-	-	-
+doorman	1	The doorman hailed a cab for us.	authored	-	-	-	-
+doorman	2	Their building in New York has a doorman.	authored	-	-	-	-
+caterer	1	We hired a caterer for the wedding.	authored	-	-	-	-
+caterer	2	The caterer brought way too much food.	authored	-	-	-	-
+sommelier	1	The sommelier recommended a red wine to go with the steak.	authored	-	-	-	-
+sommelier	2	She trained for years to become a sommelier.	authored	-	-	-	-
+busboy	1	The busboy cleared our plates.	authored	-	-	-	-
+busboy	2	He started as a busboy and now owns the restaurant.	authored	-	-	-	-
+hostess	1	The hostess said it'd be a twenty-minute wait.	authored	-	-	-	-
+hostess	2	She was a great hostess. Everyone had fun at her party.	authored	-	-	-	-
+landscaper	1	The landscaper planted new trees in the front yard.	authored	-	-	-	-
+landscaper	2	We pay a landscaper to mow the lawn every week.	authored	-	-	-	-
+exterminator	1	We had to call an exterminator because of the mice.	authored	-	-	-	-
+exterminator	2	The exterminator sprayed for ants.	authored	-	-	-	-
+usher	1	The usher showed us to our seats with a flashlight.	authored	-	-	-	-
+usher	2	He was an usher at his brother's wedding.	authored	-	-	-	-
+lifeguard	1	The lifeguard blew the whistle and told us to get out of the water.	authored	-	-	-	-
+lifeguard	2	She works as a lifeguard every summer.	authored	-	-	-	-
+flight attendant	1	The flight attendant asked me to put my seat up.	authored	-	-	-	-
+flight attendant	2	She's been a flight attendant for twelve years.	authored	-	-	-	-
+taxi driver	1	The taxi driver knew a shortcut.	authored	-	-	-	-
+taxi driver	2	My grandpa drove a taxi in New York for thirty years.	authored	-	-	-	-
+truck driver	1	Truck drivers spend weeks on the road.	authored	-	-	-	-
+truck driver	2	He's a long-haul truck driver.	authored	-	-	-	-
+bus driver	1	The bus driver waited for me to sit down.	authored	-	-	-	-
+bus driver	2	Our school bus driver knows every kid's name.	authored	-	-	-	-
+delivery driver	1	The delivery driver left the package on the porch.	authored	-	-	-	-
+delivery driver	2	He works as a delivery driver for a pizza place.	authored	-	-	-	-
+mail carrier	1	The mail carrier comes around noon.	authored	-	-	-	-
+mail carrier	2	Mail carriers deliver in rain or snow.	authored	-	-	-	-
+security guard	1	The security guard checked my bag at the door.	authored	-	-	-	-
+security guard	2	He works nights as a security guard at the mall.	authored	-	-	-	-
+personal trainer	1	My personal trainer pushes me hard.	authored	-	-	-	-
+personal trainer	2	She hired a personal trainer to get ready for the wedding.	authored	-	-	-	-
+dog walker	1	We pay a dog walker while we're at work.	authored	-	-	-	-
+dog walker	2	The dog walker takes six dogs out at once.	authored	-	-	-	-
+groomer	1	The groomer gave our poodle a haircut.	authored	-	-	-	-
+groomer	2	Take the dog to the groomer before the party.	authored	-	-	-	-
+manicurist	1	The manicurist painted my nails red.	authored	-	-	-	-
+manicurist	2	She works as a manicurist at a salon downtown.	authored	-	-	-	-
+makeup artist	1	The makeup artist did the bride's makeup.	authored	-	-	-	-
+makeup artist	2	He's a makeup artist for movies.	authored	-	-	-	-
+line cook	1	Line cooks work fast during the dinner rush.	authored	-	-	-	-
+line cook	2	He started as a line cook and worked his way up to chef.	authored	-	-	-	-
+pastry chef	1	The pastry chef made an amazing chocolate cake.	authored	-	-	-	-
+pastry chef	2	She went to culinary school to become a pastry chef.	authored	-	-	-	-
+artist	1	She's an artist who paints murals around the city.	authored	-	-	-	-
+artist	2	You're a real artist in the kitchen.	authored	-	-	-	-
+sculptor	1	The sculptor carved the statue from a single block of marble.	authored	-	-	-	-
+sculptor	2	Michelangelo was a painter and a sculptor.	authored	-	-	-	-
+violinist	1	The violinist played a solo at the concert.	authored	-	-	-	-
+violinist	2	She's been a violinist in the orchestra for years.	authored	-	-	-	-
+cellist	1	The cellist played a beautiful piece by Bach.	authored	-	-	-	-
+cellist	2	Yo-Yo Ma is a famous cellist.	authored	-	-	-	-
+bassist	1	The band's bassist quit right before the tour.	authored	-	-	-	-
+bassist	2	He's the bassist in a jazz trio.	authored	-	-	-	-
+saxophonist	1	The saxophonist played a long solo.	authored	-	-	-	-
+saxophonist	2	He's a jazz saxophonist in New Orleans.	authored	-	-	-	-
+trumpeter	1	The trumpeter hit a really high note.	authored	-	-	-	-
+trumpeter	2	Louis Armstrong was a famous trumpeter.	authored	-	-	-	-
+flutist	1	The flutist played the opening melody.	authored	-	-	-	-
+flutist	2	She's the lead flutist in the symphony.	authored	-	-	-	-
+harpist	1	They hired a harpist for the wedding ceremony.	authored	-	-	-	-
+harpist	2	The harpist played softly during dinner.	authored	-	-	-	-
+comedian	1	The comedian had the whole crowd laughing.	authored	-	-	-	-
+comedian	2	My brother thinks he's a comedian.	authored	-	-	-	-
+filmmaker	1	The filmmaker spent five years on the documentary.	authored	-	-	-	-
+filmmaker	2	She's an independent filmmaker.	authored	-	-	-	-
+choreographer	1	The choreographer taught the dancers a new routine.	authored	-	-	-	-
+choreographer	2	He's a choreographer on Broadway.	authored	-	-	-	-
+model	1	She worked as a model in Paris before becoming an actress.	authored	-	-	-	-
+model	2	The model walked down the runway.	authored	-	-	-	-
+umpire	1	The umpire called him out at home plate.	authored	-	-	-	-
+umpire	2	Fans booed the umpire after the bad call.	authored	-	-	-	-
+coach	1	The coach made us run laps after practice.	authored	-	-	-	-
+coach	2	She's the head coach of the basketball team.	authored	-	-	-	-
+swimmer	1	Michael Phelps is the most famous swimmer ever.	authored	-	-	-	-
+swimmer	2	I'm not a strong swimmer, so I stay in the shallow end.	authored	-	-	-	-
+cyclist	1	Watch out for cyclists in the bike lane.	authored	-	-	-	-
+cyclist	2	He's a professional cyclist who races in Europe.	authored	-	-	-	-
+wrestler	1	He was a wrestler in high school.	authored	-	-	-	-
+wrestler	2	The pro wrestler threw his opponent out of the ring.	authored	-	-	-	-
+golfer	1	Tiger Woods is one of the greatest golfers of all time.	authored	-	-	-	-
+golfer	2	My dad's a weekend golfer.	authored	-	-	-	-
+skater	1	The figure skater landed a triple jump.	authored	-	-	-	-
+skater	2	The skate park is full of skaters after school.	authored	-	-	-	-
+gymnast	1	The gymnast did a perfect routine on the balance beam.	authored	-	-	-	-
+gymnast	2	Simone Biles is an amazing gymnast.	authored	-	-	-	-
+goalkeeper	1	The goalkeeper made a great save.	authored	-	-	-	-
+goalkeeper	2	In soccer, only the goalkeeper can use their hands.	authored	-	-	-	-
+ballerina	1	The ballerina danced the lead in Swan Lake.	authored	-	-	-	-
+ballerina	2	My daughter wants to be a ballerina.	authored	-	-	-	-
+rapper	1	The rapper dropped a new album last night.	authored	-	-	-	-
+rapper	2	He's a rapper from Atlanta.	authored	-	-	-	-
+dj	1	The DJ played all the hits at the wedding.	authored	-	-	-	-
+dj	2	He's a radio DJ on the morning show.	authored	-	-	-	-
+vocalist	1	The band is looking for a new lead vocalist.	authored	-	-	-	-
+vocalist	2	She's a jazz vocalist with an amazing voice.	authored	-	-	-	-
+playwright	1	Shakespeare is the most famous playwright in English.	authored	-	-	-	-
+playwright	2	The playwright came to opening night.	authored	-	-	-	-
+stuntman	1	A stuntman did the car chase scenes.	authored	-	-	-	-
+stuntman	2	He worked as a stuntman in Hollywood for years.	authored	-	-	-	-
+pop star	1	The pop star sold out the stadium in minutes.	authored	-	-	-	-
+pop star	2	Every teenager knows the words to that pop star's songs.	authored	-	-	-	-
+rock star	1	He lives like a rock star.	authored	-	-	-	-
+rock star	2	You did great on that presentation. You're a rock star!	authored	-	-	-	-
+opera singer	1	The opera singer hit the high note perfectly.	authored	-	-	-	-
+opera singer	2	She trained in Italy to become an opera singer.	authored	-	-	-	-
+street performer	1	A street performer was juggling fire in the park.	authored	-	-	-	-
+street performer	2	Street performers make money from tips.	authored	-	-	-	-
+busker	1	A busker was playing guitar in the subway station.	authored	-	-	-	-
+busker	2	Buskers need a permit to play here.	authored	-	-	-	-
+acrobat	1	The acrobats flew through the air at the circus.	authored	-	-	-	-
+acrobat	2	She trained as an acrobat in China.	authored	-	-	-	-
+juggler	1	The juggler kept five balls in the air.	authored	-	-	-	-
+juggler	2	As a working mom, she's a pro juggler of schedules.	authored	-	-	-	-
+puppeteer	1	The puppeteer made the puppet look alive.	authored	-	-	-	-
+puppeteer	2	Jim Henson was a famous puppeteer.	authored	-	-	-	-
+ventriloquist	1	The ventriloquist's dummy told all the jokes.	authored	-	-	-	-
+ventriloquist	2	You can't see the ventriloquist's lips move.	authored	-	-	-	-
+art critic	1	The art critic loved the new exhibit.	authored	-	-	-	-
+art critic	2	Art critics said the painting was a masterpiece.	authored	-	-	-	-
+olympian	1	She's a two-time Olympian in track.	authored	-	-	-	-
+olympian	2	The town threw a parade for its hometown Olympian.	authored	-	-	-	-
+tennis player	1	Serena Williams is one of the best tennis players ever.	authored	-	-	-	-
+tennis player	2	He's a decent tennis player.	authored	-	-	-	-
+sprinter	1	The sprinter won the 100 meters.	authored	-	-	-	-
+sprinter	2	Sprinters train for speed, not distance.	authored	-	-	-	-
+skier	1	He's an expert skier who goes off-trail.	authored	-	-	-	-
+skier	2	The slopes were packed with skiers.	authored	-	-	-	-
+snowboarder	1	The snowboarder did a flip off the jump.	authored	-	-	-	-
+snowboarder	2	There are more snowboarders than skiers on this mountain.	authored	-	-	-	-
+martial artist	1	Bruce Lee was a legendary martial artist.	authored	-	-	-	-
+martial artist	2	She's a martial artist with a black belt in karate.	authored	-	-	-	-
+bodybuilder	1	Arnold Schwarzenegger was a bodybuilder before he was an actor.	authored	-	-	-	-
+bodybuilder	2	He trains like a bodybuilder, six days a week.	authored	-	-	-	-
+boss	1	My boss let me leave early today.	authored	-	-	-	-
+boss	2	She's the boss. She makes the final call.	authored	-	-	-	-
+employer	1	My employer pays for my health insurance.	authored	-	-	-	-
+employer	2	The company is one of the biggest employers in the state.	authored	-	-	-	-
+employee	1	The store has about fifty employees.	authored	-	-	-	-
+employee	2	Employees get a discount on everything.	authored	-	-	-	-
+chairman	1	The chairman of the board stepped down.	authored	-	-	-	-
+chairman	2	He's chairman of the committee.	authored	-	-	-	-
+chairwoman	1	The chairwoman opened the meeting.	authored	-	-	-	-
+chairwoman	2	She was elected chairwoman of the party.	authored	-	-	-	-
+coordinator	1	The event coordinator handled all the details.	authored	-	-	-	-
+coordinator	2	She's the volunteer coordinator at the hospital.	authored	-	-	-	-
+administrator	1	Talk to the school administrator about transferring.	authored	-	-	-	-
+administrator	2	He's a hospital administrator.	authored	-	-	-	-
+assistant	1	My assistant will email you the details.	authored	-	-	-	-
+assistant	2	She started as an assistant and now runs the department.	authored	-	-	-	-
+coworker	1	I'm going to lunch with some coworkers.	authored	-	-	-	-
+coworker	2	One of my coworkers brought donuts.	authored	-	-	-	-
+partner	1	She made partner at the law firm.	authored	-	-	-	-
+partner	2	My partner and I have been together for five years.	authored	-	-	-	-
+associate	1	He's a business associate of mine.	authored	-	-	-	-
+associate	2	She's a junior associate at a big law firm.	authored	-	-	-	-
+crew	1	The film crew worked all night.	authored	-	-	-	-
+crew	2	The flight crew welcomed us on board.	authored	-	-	-	-
+leader	1	She's a natural leader.	authored	-	-	-	-
+leader	2	World leaders met to talk about climate change.	authored	-	-	-	-
+mentee	1	I've been meeting with my mentee every week.	authored	-	-	-	-
+mentee	2	His mentee just got promoted.	authored	-	-	-	-
+volunteer	1	We need volunteers to help clean up the park.	authored	-	-	-	-
+volunteer	2	She volunteers at the animal shelter on weekends.	authored	-	-	-	-
+board member	1	She's a board member at two companies.	authored	-	-	-	-
+board member	2	The board members voted to fire the CEO.	authored	-	-	-	-
+team leader	1	Ask your team leader if you can switch shifts.	authored	-	-	-	-
+team leader	2	He was promoted to team leader after a year.	authored	-	-	-	-
+representative	1	A customer service representative will be with you shortly.	authored	-	-	-	-
+representative	2	She's the representative for our district.	authored	-	-	-	-
+figurehead	1	The king is just a figurehead. Parliament has the real power.	authored	-	-	-	-
+figurehead	2	He's the chairman, but he's mostly a figurehead.	authored	-	-	-	-
+philanthropist	1	The philanthropist donated $10 million to the hospital.	authored	-	-	-	-
+philanthropist	2	Bill Gates is known as a philanthropist as much as a businessman.	authored	-	-	-	-
+benefactor	1	An anonymous benefactor paid for the new library.	authored	-	-	-	-
+benefactor	2	The museum thanked its benefactors at the gala.	authored	-	-	-	-
+sponsor	1	The team's sponsor is a local car dealer.	authored	-	-	-	-
+sponsor	2	You need a sponsor to apply for this visa.	authored	-	-	-	-
+socialite	1	The socialite threw a huge party in the Hamptons.	authored	-	-	-	-
+socialite	2	She's a socialite who's always in the gossip columns.	authored	-	-	-	-
+heiress	1	The heiress inherited her family's hotel fortune.	authored	-	-	-	-
+heiress	2	She's an oil heiress from Texas.	authored	-	-	-	-
+mogul	1	He's a media mogul who owns TV stations and newspapers.	authored	-	-	-	-
+mogul	2	The real estate mogul bought another skyscraper.	authored	-	-	-	-
+magnate	1	The shipping magnate gave money to build the museum.	authored	-	-	-	-
+magnate	2	Railroad magnates were some of the richest men in America.	authored	-	-	-	-
+attendee	1	Each attendee gets a free T-shirt.	authored	-	-	-	-
+attendee	2	The conference had over a thousand attendees.	authored	-	-	-	-
+role model	1	She's a great role model for young girls.	authored	-	-	-	-
+role model	2	Athletes should remember they're role models.	authored	-	-	-	-
+public figure	1	As a public figure, he gets criticized a lot.	authored	-	-	-	-
+public figure	2	Public figures have less privacy than regular people.	authored	-	-	-	-
+dignitary	1	Foreign dignitaries attended the ceremony.	authored	-	-	-	-
+dignitary	2	Security was tight because of all the dignitaries.	authored	-	-	-	-
+homemaker	1	She was a homemaker while her kids were young.	authored	-	-	-	-
+homemaker	2	Being a homemaker is a full-time job.	authored	-	-	-	-
+stay-at-home parent	1	He's a stay-at-home parent while his wife works.	authored	-	-	-	-
+stay-at-home parent	2	Stay-at-home parents work harder than most people realize.	authored	-	-	-	-
+breadwinner	1	She's the main breadwinner in her family.	authored	-	-	-	-
+breadwinner	2	When he lost his job, his wife became the breadwinner.	authored	-	-	-	-
+retiree	1	Lots of retirees move to Florida.	authored	-	-	-	-
+retiree	2	The retirees meet for coffee every morning.	authored	-	-	-	-
+workaholic	1	My boss is a workaholic who emails at 2 a.m.	authored	-	-	-	-
+workaholic	2	Stop being such a workaholic and take a vacation.	authored	-	-	-	-
+whistleblower	1	The whistleblower exposed the company's fraud.	authored	-	-	-	-
+whistleblower	2	Whistleblowers are supposed to be protected by law.	authored	-	-	-	-
+good samaritan	1	A good Samaritan stopped to help change my tire.	authored	-	-	-	-
+good samaritan	2	Police are looking for the good Samaritan who saved the boy.	authored	-	-	-	-
+charity	1	They gave all the money to charity.	authored	-	-	-	-
+charity	2	She runs a charity that helps homeless kids.	authored	-	-	-	-
+scholarship	1	She got a full scholarship to Stanford.	authored	-	-	-	-
+scholarship	2	He applied for every scholarship he could find.	authored	-	-	-	-
+food bank	1	We donated canned food to the local food bank.	authored	-	-	-	-
+food bank	2	Food banks are busy around the holidays.	authored	-	-	-	-
+soup kitchen	1	They volunteer at a soup kitchen on Thanksgiving.	authored	-	-	-	-
+soup kitchen	2	The soup kitchen serves hot meals every day.	authored	-	-	-	-
+crowdfunding	1	They raised the money through crowdfunding.	authored	-	-	-	-
+crowdfunding	2	Crowdfunding sites like GoFundMe help people pay medical bills.	authored	-	-	-	-
+alms	1	The monks collected alms in the morning.	authored	-	-	-	-
+alms	2	In the old days, people gave alms to the poor at church.	authored	-	-	-	-
+telethon	1	The telethon raised millions for disaster relief.	authored	-	-	-	-
+telethon	2	Celebrities answered phones during the telethon.	authored	-	-	-	-
+pro bono	1	The lawyer took the case pro bono.	authored	-	-	-	-
+pro bono	2	She does pro bono work for nonprofits.	authored	-	-	-	-

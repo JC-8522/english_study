@@ -5,6 +5,7 @@ Run from the repo root:  python3 tools/build_study_data.py
 Each 分册 becomes a "book"; each numbered entry becomes one word record.
 """
 import csv
+import html
 import json
 import re
 import sys
@@ -113,6 +114,10 @@ def main():
             books.append({"t": title, "f": name, "w": idx})
     books += source_books(words)
     OUT.parent.mkdir(exist_ok=True)
+    # Some source lines carry HTML entities (e.g. "&lt;美&gt;"); the app shows text, so decode them.
+    def plain(v):
+        return html.unescape(v) if isinstance(v, str) else [plain(x) for x in v] if isinstance(v, list) else v
+    words = [[plain(x) for x in w] for w in words]
     data = {"fields": ["word", "ipa", "say", "guide", "stress", "zh", "examples"],
             "books": books, "words": words}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

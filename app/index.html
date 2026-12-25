@@ -338,7 +338,7 @@ function renderToc() {
     const row = (label, sub, n, fn) => { const li = el("li"), bt = el("button"), nm = el("span"), t = el("span"); if (sub) t.append(el("span", "sub", sub)); t.append(label); nm.append(t); bt.append(nm, el("span", "n", String(n))); bt.addEventListener("click", fn); li.append(bt); ul.append(li); };
     if (!b.w.length) { const li = el("li"); li.append(el("p", "empty", b.f === "__review" ? "Nothing marked Not sure yet." : "Nothing marked Got it yet.")); ul.append(li); }
     else row("All", "", b.w.length, () => openBook(bi));
-    for (const [h, ws] of cats) { const parts = h < 0 ? ["Other"] : V.books[h].t.split(" / "); row(parts[parts.length - 1], parts.length > 1 ? parts.slice(0, -1).join(" / ") + " / " : "", ws.length, () => openBook(bi, ws[0])); }
+    for (const [h, ws] of cats) { const parts = h < 0 ? ["Other"] : V.books[h].t.split(" / "); row(parts[parts.length - 1], parts.length > 1 ? parts.slice(0, -1).join(" / ") + " / " : "", ws.length, () => openBook(bi, null, h)); }
     det.append(ul); box.append(det);
   }
   for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
@@ -390,32 +390,37 @@ function entryView(i, inSheet) {
   e.append(marksView(word));
   return e;
 }
-function openBook(bi, focus) {
+const homeOf = i => { const h = bookOf[i]; return h == null || !V.books[h] || V.books[h].mine ? -1 : h; };
+let curOnly = null, shown = [];
+function openBook(bi, focus, only) {
   if (isReview(V.books[bi]) && (cur !== bi || $("ch-view").hidden)) refreshReview(true, V.books[bi]);
   cur = bi; const b = V.books[bi];
+  curOnly = isReview(b) && only != null ? only : null;
+  shown = curOnly == null ? b.w : b.w.filter(i => homeOf(i) === curOnly);
   $("toc-view").hidden = true; $("ch-view").hidden = false;
-  const parts = b.t.split(" / ");
+  const parts = curOnly == null ? b.t.split(" / ") : [b.t, ...(curOnly < 0 ? ["Other"] : V.books[curOnly].t.split(" / "))];
   $("ch-path").textContent = parts.slice(0, -1).join(" / ");
   $("ch-title").textContent = parts[parts.length - 1];
   updateUnmarked();
   const box = $("entries"); box.textContent = "";
+  if (curOnly != null) { const all = el("button", "rv-h"); all.append(el("span", null, "‹ All " + b.t + " words"), el("span", "n", String(b.w.length))); all.addEventListener("click", () => openBook(bi)); box.append(all); }
   let lastHome = -1;
-  for (const i of b.w) {
-    if (isReview(b)) {
+  for (const i of shown) {
+    if (isReview(b) && curOnly == null) {
       const h = bookOf[i];
       if (h !== lastHome && h != null && V.books[h] && !V.books[h].mine) {
         lastHome = h;
         const n = b.w.filter(j => bookOf[j] === h).length;
         const hd = el("button", "rv-h"); hd.append(el("span", null, V.books[h].t), el("span", "n", String(n)));
-        hd.addEventListener("click", () => openBook(h, i));
+        hd.addEventListener("click", () => openBook(bi, null, h));
         box.append(hd);
       }
     }
     box.append(entryView(i));
   }
-  if (!b.w.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : b.f === "__gotit" ? "Words you mark “Got it” show up here: ones you only need to recognize, not memorize." : "Nothing here yet."));
+  if (!shown.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : b.f === "__gotit" ? "Words you mark “Got it” show up here: ones you only need to recognize, not memorize." : "Nothing here yet."));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];
-  $("prev").hidden = !pv; $("next").hidden = !nx;
+  $("prev").hidden = !pv || curOnly != null; $("next").hidden = !nx || curOnly != null;
   if (pv) $("prev").lastChild.textContent = pv.t.split(" / ").pop();
   if (nx) $("next").lastChild.textContent = nx.t.split(" / ").pop();
   if (focus != null) { const t = $("e" + focus); t?.scrollIntoView({ block: "center" }); t?.classList.add("flash"); setTimeout(() => t?.classList.remove("flash"), 1600); }
@@ -424,8 +429,8 @@ function openBook(bi, focus) {
 }
 function updateUnmarked() {
   const b = V.books[cur]; if (!b || $("ch-view").hidden && cur == null) return;
-  const left = b.w.filter(i => !marked(V.words[i][0])).length;
-  $("ch-n").textContent = b.mine || !left ? b.w.length + (b.w.length === 1 ? " entry" : " entries") + (b.mine ? "" : " · all marked ✓") : left + " of " + b.w.length + " unmarked";
+  const w = isReview(b) ? shown : b.w, left = w.filter(i => !marked(V.words[i][0])).length;
+  $("ch-n").textContent = b.mine || !left ? w.length + (w.length === 1 ? " entry" : " entries") + (b.mine ? "" : " · all marked ✓") : left + " of " + b.w.length + " unmarked";
   $("ch-next").hidden = b.mine || !left;
 }
 $("ch-next").addEventListener("click", () => {
@@ -727,7 +732,7 @@ function applyMine() {
   reindex();
   $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.filter(b => !b.mine && !b.src).length + " topics";
   if (!$("toc-view").hidden) renderToc();
-  else if (cur >= 0) { const y = scrollY; openBook(cur); scrollTo(0, y); }
+  else if (cur >= 0) { const y = scrollY; openBook(cur, null, curOnly); scrollTo(0, y); }
 }
 const isReview = b => b && (b.f === "__review" || b.f === "__gotit");
 function refreshReview(force, only) {

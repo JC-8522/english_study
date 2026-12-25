@@ -43,7 +43,7 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .err{color:var(--red)}
 .card,.grp,#entries,ul.plain{background:var(--card);border-radius:12px;overflow:hidden}
 /* contents */
-#search{margin:4px 0 10px}
+#search{margin:4px 0 10px}.sbox{position:relative}.sbox #search{padding-right:40px}#search::-webkit-search-cancel-button{-webkit-appearance:none;display:none}#s-clear{position:absolute;right:6px;top:4px;bottom:10px;width:32px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0}#s-clear:active{opacity:.5}
 #hits:not(:empty){background:var(--card);border-radius:12px;margin-bottom:14px}
 #resume{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;text-align:left;background:var(--card);border-radius:12px;padding:10px 16px;margin:0 0 14px;min-height:56px}
 #resume b{font-weight:600;color:var(--tint);font-size:15px}
@@ -169,7 +169,7 @@ nav button[aria-current=true]{color:var(--tint)}
 
 <section id="v-book">
   <div id="toc-view">
-    <input id="search" type="search" placeholder="Search words (English or Chinese)">
+    <div class="sbox"><input id="search" type="search" placeholder="Search words (English or Chinese)"><button id="s-clear" type="button" aria-label="Clear search" hidden>×</button></div>
     <div id="hits"></div>
     <button id="resume" hidden></button>
     <div id="toc"><p class="empty">Loading contents…</p></div>
@@ -447,7 +447,9 @@ $("prev").addEventListener("click", () => openBook(cur - 1));
 $("next").addEventListener("click", () => openBook(cur + 1));
 
 /* ---------- search ---------- */
+$("s-clear").addEventListener("click", () => { const s = $("search"); s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); s.focus(); });
 $("search").addEventListener("input", () => {
+  $("s-clear").hidden = !$("search").value;
   const q = $("search").value.trim().toLowerCase(), box = $("hits"); box.textContent = "";
   if (!q || !V) return;
   const res = [];
@@ -457,7 +459,7 @@ $("search").addEventListener("input", () => {
     const r = el("div", "hit"); r.tabIndex = 0;
     r.append(el("b", null, V.words[i][0]));
     const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); r.append(m);
-    const go = () => { $("search").value = ""; box.textContent = ""; openBook(bookOf[i], i); };
+    const go = () => { $("search").value = ""; $("s-clear").hidden = true; box.textContent = ""; openBook(bookOf[i], i); };
     r.addEventListener("click", go); r.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
     box.append(r);
   }

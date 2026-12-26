@@ -43,7 +43,7 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .err{color:var(--red)}
 .card,.grp,#entries,ul.plain{background:var(--card);border-radius:12px;overflow:hidden}
 /* contents */
-#search{margin:4px 0 10px}
+#search{margin:4px 0 10px}.sbox{position:relative}.sbox #search{padding-right:40px}#search::-webkit-search-cancel-button{-webkit-appearance:none;display:none}#s-clear{position:absolute;right:6px;top:4px;bottom:10px;width:32px;border:0;background:none;color:var(--mute);font-size:22px;line-height:1;cursor:pointer;padding:0}#s-clear:active{opacity:.5}
 #hits:not(:empty){background:var(--card);border-radius:12px;margin-bottom:14px}
 #resume{display:flex;flex-direction:column;align-items:flex-start;gap:0;width:100%;text-align:left;background:var(--card);border-radius:12px;padding:10px 16px;margin:0 0 14px;min-height:56px}
 #resume b{font-weight:600;color:var(--tint);font-size:15px}
@@ -60,6 +60,23 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .toc button::after{content:"";width:6px;height:6px;border-right:1.8px solid var(--mute);border-top:1.8px solid var(--mute);transform:rotate(45deg);flex:none;opacity:.5}
 .toc .n{margin-left:auto;color:var(--mute);font-size:13px;flex:none}
 .toc .sub{color:var(--mute)}
+.toc .n.done{color:#34c759}
+.rv .rv-d{font-size:13px;font-weight:400;color:var(--mute)}.rv .empty{margin:10px 0;color:var(--mute);font-size:14px}
+#ch-next{margin-left:10px;font-size:15px;white-space:nowrap}
+.toc button>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.bar{display:block;height:4px;border-radius:2px;background:var(--fill);overflow:hidden;width:100%;max-width:220px}
+.bar>i{display:block;height:100%;background:var(--tint);border-radius:2px}
+.grp>summary .gl{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1;padding:8px 0}
+.grp>summary .gl .bar{max-width:160px}
+.lvl{background:var(--card);border-radius:12px;padding:14px 16px}
+.lvl-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.lvl-h{font-weight:600;font-size:17px}.lvl-p{font-weight:600;font-size:17px;color:var(--tint)}
+.lvl .bar{height:6px;max-width:none;border-radius:3px}
+.lvl-n{margin:6px 0 10px;color:var(--mute);font-size:13px}
+.lvl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lvl-c{display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:9px 11px}
+.lvl-c b{font-size:15px;font-weight:600}
+.lvl-note{margin:10px 0 0;color:var(--mute);font-size:12px;line-height:1.4}
 .hit{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px;padding:10px 16px;border-top:.5px solid var(--sep);cursor:pointer;font-size:14px}
 .hit:first-child{border-top:0}
 .hit b{font-family:var(--ny);font-size:17px;font-weight:600}
@@ -141,6 +158,9 @@ nav button{border-radius:0;min-height:50px;background:none;font-size:10px;font-w
 nav button svg{width:24px;height:24px}
 nav button[aria-current=true]{color:var(--tint)}
 @media(prefers-reduced-motion:no-preference){#sheet{animation:up .22s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+.rv-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;margin:0;padding:18px 16px 7px;background:var(--bg);border:0;font:600 12.5px/1.35 -apple-system,system-ui,sans-serif;letter-spacing:.01em;color:var(--mute);text-align:left;cursor:pointer}
+.rv-h:first-child{padding-top:10px}.rv-h .n{font-weight:500}.rv-h:active{opacity:.6}
+#entries .rv-h+.entry{border-top:0}
 </style>
 </head>
 <body>
@@ -149,13 +169,13 @@ nav button[aria-current=true]{color:var(--tint)}
 
 <section id="v-book">
   <div id="toc-view">
-    <input id="search" type="search" placeholder="Search words (English or Chinese)">
+    <div class="sbox"><input id="search" type="search" placeholder="Search words (English or Chinese)"><button id="s-clear" type="button" aria-label="Clear search" hidden>×</button></div>
     <div id="hits"></div>
     <button id="resume" hidden></button>
     <div id="toc"><p class="empty">Loading contents…</p></div>
   </div>
   <div id="ch-view" hidden>
-    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ Contents</button><span class="sp"></span><span class="small" id="ch-n"></span></div>
+    <div id="ch-top" class="row"><button class="link" id="ch-back">‹ Contents</button><span class="sp"></span><span class="small" id="ch-n"></span><button class="link" id="ch-next" hidden>Next ›</button></div>
     <p class="small" id="ch-path"></p>
     <h2 id="ch-title" class="serif"></h2>
     <div id="entries"></div>
@@ -261,6 +281,7 @@ function setMark(w, m) {
   saveProg(k);
   document.querySelectorAll(".marks").forEach(x => { if (x.dataset.k === k) paintMarks(x, w); });
   refreshReview();
+  if (!$("ch-view").hidden) updateUnmarked();
 }
 function marksView(w) {
   const box = el("div", "marks"); box.dataset.k = keyOf(w);
@@ -280,22 +301,61 @@ for (const k in views) $("t-" + k).addEventListener("click", () => tab(k));
 
 /* ---------- contents ---------- */
 const openGroups = new Set();
+const BASICS = 3000;
+const LEVELS = [[2000, "A2", "Elementary"], [3500, "B1", "Intermediate"], [5000, "B2", "Upper intermediate"], [8000, "C1", "Advanced"], [12000, "C2", "Proficient"], [20000, "C2+", "Near-native"], [Infinity, "Native", "Native-like"]];
+const levelOf = n => LEVELS.find(l => n < l[0]);
+const learned = w => { const m = markOf(w); return m === "ok" || m === "known"; };
+const marked = w => markOf(w) !== "";
+function bar(pct) { const b = el("span", "bar"); const f = el("i"); f.style.width = Math.max(pct, pct > 0 ? 2 : 0) + "%"; b.append(f); return b; }
+function pctText(n, t) { return t ? Math.round(100 * n / t) + "%" : "0%"; }
+function renderLevel(box) {
+  const seen = new Set(); let tot = 0, got = 0, mk = 0;
+  for (const b of V.books) { if (b.mine || b.src) continue; for (const i of b.w) { if (V.words[i][7] === "s") continue; const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); tot++; if (learned(V.words[i][0])) got++; if (marked(V.words[i][0])) mk++; } }
+  const now = BASICS + got, all = BASICS + tot, L = levelOf(now), F = levelOf(all);
+  const c = el("div", "lvl");
+  const top = el("div", "lvl-top"); top.append(el("span", "lvl-h", "Marked"), el("span", "lvl-p", pctText(mk, tot)));
+  c.append(top, bar(tot ? 100 * mk / tot : 0));
+  c.append(el("p", "lvl-n", mk.toLocaleString() + " of " + tot.toLocaleString() + " words marked · " + (tot - mk).toLocaleString() + " not marked yet · " + got.toLocaleString() + " learned (Got it or Knew it)"));
+  const row = el("div", "lvl-row");
+  const a = el("div", "lvl-c"); a.append(el("span", "small", "Now (est.)"), el("b", null, L[1] + " · " + L[2]), el("span", "small", "≈ " + now.toLocaleString() + " words"));
+  const z = el("div", "lvl-c"); z.append(el("span", "small", "Finish the whole book"), el("b", null, F[1] + " · " + F[2]), el("span", "small", "≈ " + all.toLocaleString() + " words"));
+  row.append(a, z); c.append(row);
+  c.append(el("p", "lvl-note", "Estimate: about 3,000 everyday basics you already know, plus words marked Got it or Knew it. Rough guide: B2 ≈ 5k words, C1 ≈ 8k, C2 ≈ 12k; educated native speakers know roughly 20k–40k."));
+  box.append(c);
+}
 function renderToc() {
   const box = $("toc"); box.textContent = "";
+  renderLevel(box);
   const groups = new Map();
   const order = V.books.map((b, bi) => bi).sort((a, b) => (V.books[b].mine || 0) - (V.books[a].mine || 0));
-  for (const bi of order) { const b = V.books[bi]; if (b.mine === 1 && !b.w.length) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
+  for (const bi of order) { const b = V.books[bi]; if (b.mine !== 2) continue;
+    const key = "__rv" + b.f, det = el("details", "grp rv"); det.open = openGroups.has(key);
+    det.addEventListener("toggle", () => det.open ? openGroups.add(key) : openGroups.delete(key));
+    const sm = el("summary"), gl = el("span", "gl"); gl.append(el("span", null, b.t), el("span", "rv-d", b.desc || ""));
+    sm.append(gl, el("span", "small", b.w.length + (b.w.length === 1 ? " word" : " words"))); det.append(sm);
+    const ul = el("ul", "toc"), cats = new Map();
+    for (const i of b.w) { const h = bookOf[i]; const hk = h == null || V.books[h].mine ? -1 : h; if (!cats.has(hk)) cats.set(hk, []); cats.get(hk).push(i); }
+    const row = (label, sub, n, fn) => { const li = el("li"), bt = el("button"), nm = el("span"), t = el("span"); if (sub) t.append(el("span", "sub", sub)); t.append(label); nm.append(t); bt.append(nm, el("span", "n", String(n))); bt.addEventListener("click", fn); li.append(bt); ul.append(li); };
+    if (!b.w.length) { const li = el("li"); li.append(el("p", "empty", b.f === "__review" ? "Nothing marked Not sure yet." : "Nothing marked Got it yet.")); ul.append(li); }
+    else row("All", "", b.w.length, () => openBook(bi));
+    for (const [h, ws] of cats) { const parts = h < 0 ? ["Other"] : V.books[h].t.split(" / "); row(parts[parts.length - 1], parts.length > 1 ? parts.slice(0, -1).join(" / ") + " / " : "", ws.length, () => openBook(bi, null, h)); }
+    det.append(ul); box.append(det);
+  }
+  for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
   for (const [g, bis] of groups) {
     const det = el("details", "grp"); det.open = openGroups.has(g);
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
-    const s = el("summary"); s.append(el("span", null, g)); s.append(el("span", "small", bis.length + " topics · " + bis.reduce((a, bi) => a + V.books[bi].w.length, 0) + " words")); det.append(s);
+    const gTot = bis.reduce((a, bi) => a + V.books[bi].w.length, 0), gGot = bis.reduce((a, bi) => a + V.books[bi].w.filter(i => marked(V.words[i][0])).length, 0);
+    const plain = bis.every(bi => V.books[bi].mine);
+    const s = el("summary"); const sl = el("span", "gl"); sl.append(el("span", null, g)); if (!plain) sl.append(bar(gTot ? 100 * gGot / gTot : 0)); s.append(sl); s.append(el("span", "small", bis.length + (bis.length === 1 ? " topic · " : " topics · ") + gTot + " words" + (plain ? "" : " · " + pctText(gGot, gTot)))); det.append(s);
     const ul = el("ul", "toc");
     for (const bi of bis) {
       const parts = V.books[bi].t.split(" / ").slice(1);
       const li = el("li"), b = el("button");
       const nm = el("span"); if (parts.length > 1) nm.append(el("span", "sub", parts.slice(0, -1).join(" / ") + " / ")); nm.append(parts[parts.length - 1] || V.books[bi].t); b.append(nm);
-      const ok = V.books[bi].w.filter(i => { const m = markOf(V.words[i][0]); return m === "ok" || m === "known"; }).length;
-      b.append(el("span", "n", (ok ? ok + "/" : "") + V.books[bi].w.length));
+      const ok = V.books[bi].w.filter(i => marked(V.words[i][0])).length, nb = V.books[bi].w.length;
+      if (V.books[bi].mine) b.append(el("span", "n", String(nb)));
+      else { nm.append(bar(nb ? 100 * ok / nb : 0)); b.append(el("span", "n" + (ok === nb ? " done" : ""), ok === nb ? "✓ " + nb + "/" + nb : ok + "/" + nb + " · " + pctText(ok, nb))); }
       b.addEventListener("click", () => openBook(bi));
       li.append(b); ul.append(li);
     }
@@ -330,32 +390,66 @@ function entryView(i, inSheet) {
   e.append(marksView(word));
   return e;
 }
-function openBook(bi, focus) {
-  if (V.books[bi]?.f === "__review" && (cur !== bi || $("ch-view").hidden)) refreshReview(true);
+const homeOf = i => { const h = bookOf[i]; return h == null || !V.books[h] || V.books[h].mine ? -1 : h; };
+let curOnly = null, shown = [];
+function openBook(bi, focus, only) {
+  if (isReview(V.books[bi]) && (cur !== bi || $("ch-view").hidden)) refreshReview(true, V.books[bi]);
   cur = bi; const b = V.books[bi];
+  curOnly = isReview(b) && only != null ? only : null;
+  shown = curOnly == null ? b.w : b.w.filter(i => homeOf(i) === curOnly);
   $("toc-view").hidden = true; $("ch-view").hidden = false;
-  const parts = b.t.split(" / ");
+  const parts = curOnly == null ? b.t.split(" / ") : [b.t, ...(curOnly < 0 ? ["Other"] : V.books[curOnly].t.split(" / "))];
   $("ch-path").textContent = parts.slice(0, -1).join(" / ");
   $("ch-title").textContent = parts[parts.length - 1];
-  $("ch-n").textContent = b.w.length + (b.w.length === 1 ? " entry" : " entries");
+  updateUnmarked();
   const box = $("entries"); box.textContent = "";
-  for (const i of b.w) box.append(entryView(i));
-  if (!b.w.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : "Nothing here yet."));
+  if (curOnly != null) { const all = el("button", "rv-h"); all.append(el("span", null, "‹ All " + b.t + " words"), el("span", "n", String(b.w.length))); all.addEventListener("click", () => openBook(bi)); box.append(all); }
+  let lastHome = -1;
+  for (const i of shown) {
+    if (isReview(b) && curOnly == null) {
+      const h = bookOf[i];
+      if (h !== lastHome && h != null && V.books[h] && !V.books[h].mine) {
+        lastHome = h;
+        const n = b.w.filter(j => bookOf[j] === h).length;
+        const hd = el("button", "rv-h"); hd.append(el("span", null, V.books[h].t), el("span", "n", String(n)));
+        hd.addEventListener("click", () => openBook(bi, null, h));
+        box.append(hd);
+      }
+    }
+    box.append(entryView(i));
+  }
+  if (!shown.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : b.f === "__gotit" ? "Words you mark “Got it” show up here: ones you only need to recognize, not memorize." : "Nothing here yet."));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];
-  $("prev").hidden = !pv; $("next").hidden = !nx;
+  $("prev").hidden = !pv || curOnly != null; $("next").hidden = !nx || curOnly != null;
   if (pv) $("prev").lastChild.textContent = pv.t.split(" / ").pop();
   if (nx) $("next").lastChild.textContent = nx.t.split(" / ").pop();
   if (focus != null) { const t = $("e" + focus); t?.scrollIntoView({ block: "center" }); t?.classList.add("flash"); setTimeout(() => t?.classList.remove("flash"), 1600); }
   else scrollTo(0, 0);
   if (lastRead !== b.f) { lastRead = b.f; try { localStorage.setItem("vb-last", b.f); } catch {} if (db) db.doc("meta/reading").set({ book: b.f, at: Date.now() }).catch(() => {}); }
 }
+function updateUnmarked() {
+  const b = V.books[cur]; if (!b || $("ch-view").hidden && cur == null) return;
+  const w = isReview(b) ? shown : b.w, left = w.filter(i => !marked(V.words[i][0])).length;
+  $("ch-n").textContent = b.mine || !left ? w.length + (w.length === 1 ? " entry" : " entries") + (b.mine ? "" : " · all marked ✓") : left + " of " + b.w.length + " unmarked";
+  $("ch-next").hidden = b.mine || !left;
+}
+$("ch-next").addEventListener("click", () => {
+  const b = V.books[cur]; if (!b) return;
+  const list = b.w.filter(i => !marked(V.words[i][0])).map(i => $("e" + i)).filter(Boolean);
+  if (!list.length) return;
+  const y = scrollY + 140;
+  const t = list.find(e => e.getBoundingClientRect().top + scrollY > y) || list[0];
+  t.scrollIntoView({ block: "center", behavior: "smooth" }); t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1600);
+});
 function backToToc() { $("ch-view").hidden = true; refreshReview(); $("toc-view").hidden = false; renderToc(); scrollTo(0, 0); }
 $("ch-back").addEventListener("click", backToToc);
 $("prev").addEventListener("click", () => openBook(cur - 1));
 $("next").addEventListener("click", () => openBook(cur + 1));
 
 /* ---------- search ---------- */
+$("s-clear").addEventListener("click", () => { const s = $("search"); s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); s.focus(); });
 $("search").addEventListener("input", () => {
+  $("s-clear").hidden = !$("search").value;
   const q = $("search").value.trim().toLowerCase(), box = $("hits"); box.textContent = "";
   if (!q || !V) return;
   const res = [];
@@ -365,7 +459,7 @@ $("search").addEventListener("input", () => {
     const r = el("div", "hit"); r.tabIndex = 0;
     r.append(el("b", null, V.words[i][0]));
     const m = el("span"); m.append(el("span", null, V.words[i][5])); m.append(el("div", "small", V.books[bookOf[i]].t)); r.append(m);
-    const go = () => { $("search").value = ""; box.textContent = ""; openBook(bookOf[i], i); };
+    const go = () => { $("search").value = ""; $("s-clear").hidden = true; box.textContent = ""; openBook(bookOf[i], i); };
     r.addEventListener("click", go); r.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
     box.append(r);
   }
@@ -616,7 +710,7 @@ async function loadVocab() {
   else txt = await r.text();
   V = JSON.parse(txt);
   BASE_N = V.words.length; BASE_W = V.books.map(b => b.w.slice());
-  V.books.push({ t: "My additions / Words", f: "__mine_words", w: [], mine: 1 }, { t: "My additions / Sentences", f: "__mine_sent", w: [], mine: 1 }, { t: "Review / Not sure", f: "__review", w: [], mine: 2 });
+  V.books.push({ t: "My additions / Words", f: "__mine_words", w: [], mine: 1 }, { t: "My additions / Sentences", f: "__mine_sent", w: [], mine: 1 }, { t: "Not sure", f: "__review", w: [], mine: 2, mark: "again", desc: "Words to come back to" }, { t: "Got it", f: "__gotit", w: [], mine: 2, mark: "ok", desc: "Just know it, no need to memorize" });
   reindex();
 }
 let BASE_N = 0, BASE_W = [], mineList = [];
@@ -640,16 +734,20 @@ function applyMine() {
   reindex();
   $("status").textContent = V.words.length.toLocaleString() + " words · " + V.books.filter(b => !b.mine && !b.src).length + " topics";
   if (!$("toc-view").hidden) renderToc();
-  else if (cur >= 0) { const y = scrollY; openBook(cur); scrollTo(0, y); }
+  else if (cur >= 0) { const y = scrollY; openBook(cur, null, curOnly); scrollTo(0, y); }
 }
-function refreshReview(force) {
+const isReview = b => b && (b.f === "__review" || b.f === "__gotit");
+function refreshReview(force, only) {
   if (!V) return;
-  const rb = V.books.find(b => b.f === "__review"); if (!rb) return;
+  for (const rb of V.books) { if (isReview(rb) && (!only || rb === only)) refreshOne(rb, force); }
+}
+function refreshOne(rb, force) {
   const viewing = !$("ch-view").hidden && V.books[cur] === rb;
   if (viewing && !force) return;
   const seen = new Set(), list = [];
-  for (let i = 0; i < V.words.length; i++) { const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); if (markOf(V.words[i][0]) === "again") list.push(i); }
-  list.sort((a, b) => (prog.get(keyOf(V.words[b][0]))?.x || 0) - (prog.get(keyOf(V.words[a][0]))?.x || 0));
+  for (let i = 0; i < V.words.length; i++) { const k = keyOf(V.words[i][0]); if (seen.has(k)) continue; seen.add(k); if (markOf(V.words[i][0]) === rb.mark) list.push(i); }
+  const home = i => { const bi = bookOf[i]; return bi == null || V.books[bi].mine ? 1e9 : bi; };
+  list.sort((a, b) => home(a) - home(b) || (prog.get(keyOf(V.words[b][0]))?.x || 0) - (prog.get(keyOf(V.words[a][0]))?.x || 0));
   rb.w = list;
   for (const i of list) if (bookOf[i] == null) bookOf[i] = V.books.indexOf(rb);
 }

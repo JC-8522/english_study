@@ -2,9 +2,9 @@
   "passed": true,
   "source_documents": 37,
   "source_rows_scanned": 18351,
-  "entries": 17956,
+  "entries": 18146,
   "categories": 374,
-  "examples": 35912,
+  "examples": 36292,
   "chapter_files": 374,
   "max_entries_per_chapter": 100,
   "chapter_index_pages": 75,
@@ -14,8 +14,8 @@
   "contents": "分类词库/README.md",
   "unresolved_original_labels": 97,
   "uncertain_context_entries": 43,
-  "supplemental_entries": 2212,
-  "american_reading_guides": 17956,
+  "supplemental_entries": 2402,
+  "american_reading_guides": 18146,
   "reference_reading_guides": 1019,
   "letter_spelling_guides": 810
 }

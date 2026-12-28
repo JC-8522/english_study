@@ -75,6 +75,36 @@ def source_books(words):
     return out
 
 
+NOVEL = re.compile(r"^- \*\*(.+?)\*\* — (.*)$")
+
+
+def novel_books(words):
+    """小说笔记: one book per novel and library top-level category; words repeat entries from the main library."""
+    key_idx = {}
+    for i, w in enumerate(words):
+        if len(w) < 8:
+            key_idx.setdefault(normalize(w[0]), i)
+    out = []
+    for p in sorted((LIB / "小说笔记").glob("*.md")):
+        lines = p.read_text(encoding="utf-8").splitlines()
+        title = lines[0].lstrip("# ").strip()
+        group = None
+        for line in lines[1:]:
+            if line.startswith("## "):
+                group = {"t": title + " / " + line[3:].strip(), "f": "__nov_" + p.stem + "_" + line[3:].strip(), "w": [], "src": 1, "ctx": {}}
+                out.append(group)
+                continue
+            m = NOVEL.match(line)
+            if m and group is not None:
+                i = key_idx.get(normalize(m.group(1)))
+                if i is None:
+                    raise SystemExit(f"小说笔记 word not in library: {m.group(1)}")
+                if i not in group["w"]:
+                    group["w"].append(i)
+                    group["ctx"][str(i)] = m.group(2)
+    return [b for b in out if b["w"]]
+
+
 def main():
     books, words = [], []
     for name in book_order():
@@ -113,6 +143,7 @@ def main():
         if idx:
             books.append({"t": title, "f": name, "w": idx})
     books += source_books(words)
+    books += novel_books(words)
     OUT.parent.mkdir(exist_ok=True)
     # Some source lines carry HTML entities (e.g. "&lt;美&gt;"); the app shows text, so decode them.
     def plain(v):

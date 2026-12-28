@@ -117,6 +117,7 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 main{padding-bottom:140px!important}
 .chat-title{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .chatlog{margin-top:6px}
+.ctx{grid-column:1/-1;margin:4px 0 6px;font-size:14px;line-height:1.4;color:var(--mute)}.ctx-l{font-weight:600}
 .src{display:flex;flex-direction:column;gap:4px;margin-top:8px;white-space:normal}
 .src a{color:var(--tint);font-size:14px;overflow-wrap:anywhere}
 /* ask */
@@ -416,7 +417,9 @@ function openBook(bi, focus, only) {
         box.append(hd);
       }
     }
-    box.append(entryView(i));
+    const ev = entryView(i);
+    if (b.ctx && b.ctx[i]) { const c = el("div", "ctx"); c.append(el("span", "ctx-l", "In the book: "), b.ctx[i]); const z = ev.querySelector(".zh"); z ? z.after(c) : ev.append(c); }
+    box.append(ev);
   }
   if (!shown.length) box.append(el("p", "empty", b.f === "__review" ? "Words you mark “Not sure” show up here." : b.f === "__gotit" ? "Words you mark “Got it” show up here: ones you only need to recognize, not memorize." : "Nothing here yet."));
   const pv = V.books[bi - 1], nx = V.books[bi + 1];

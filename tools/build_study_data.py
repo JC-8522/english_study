@@ -84,6 +84,8 @@ def novel_books(words):
     for i, w in enumerate(words):
         if len(w) < 8:
             key_idx.setdefault(normalize(w[0]), i)
+    for i, w in enumerate(words):
+        key_idx.setdefault(normalize(w[0]), i)
     out = []
     for p in sorted((LIB / "小说笔记").glob("*.md")):
         lines = p.read_text(encoding="utf-8").splitlines()
@@ -122,9 +124,14 @@ def main():
                     rest, a = rest.split("；也可以说：", 1)
                     alts = [x.strip() for x in a.split(" / ") if x.strip()]
                 notes = ""
-                nm = re.match(r"^(.*)（([^（）]*)）$", rest)
-                if nm:
-                    rest, notes = nm.group(1), nm.group(2)
+                if rest.endswith("）"):
+                    depth = 0
+                    for k in range(len(rest) - 1, -1, -1):
+                        depth += {"）": 1, "（": -1}.get(rest[k], 0)
+                        if depth == 0:
+                            if k > 0:
+                                rest, notes = rest[:k], rest[k + 1:-1]
+                            break
                 words.append([sm.group(1).strip(), "", "", notes, "", rest.strip(), alts, "s"])
                 idx.append(len(words) - 1)
                 continue

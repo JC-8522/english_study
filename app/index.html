@@ -117,6 +117,7 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 main{padding-bottom:140px!important}
 .chat-title{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .chatlog{margin-top:6px}
+.sec>summary{list-style:none;display:flex;gap:10px;align-items:center;padding:12px 16px;min-height:58px;background:var(--card);border-radius:12px;cursor:pointer;font-size:21px;font-weight:700}.sec>summary::-webkit-details-marker{display:none}.sec>summary .small{font-weight:400;margin-left:auto;font-size:13px}.sec>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;flex:none;opacity:.6}.sec[open]>summary::after{transform:rotate(45deg)}.sec>.grp{margin:10px 0 0 10px}
 .ctx{grid-column:1/-1;margin:4px 0 6px;font-size:14px;line-height:1.4;color:var(--mute)}.ctx-l{font-weight:600}
 .src{display:flex;flex-direction:column;gap:4px;margin-top:8px;white-space:normal}
 .src a{color:var(--tint);font-size:14px;overflow-wrap:anywhere}
@@ -342,8 +343,19 @@ function renderToc() {
     for (const [h, ws] of cats) { const parts = h < 0 ? ["Other"] : V.books[h].t.split(" / "); row(parts[parts.length - 1], parts.length > 1 ? parts.slice(0, -1).join(" / ") + " / " : "", ws.length, () => openBook(bi, null, h)); }
     det.append(ul); box.append(det);
   }
-  for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = b.t.split(" / ")[0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
-  for (const [g, bis] of groups) {
+  const novel = b => !!b.ctx, skip = b => novel(b) ? 2 : 1;
+  for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = b.t.split(" / ")[novel(b) ? 1 : 0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
+  const secs = [["当前笔记", false], ["小说笔记", true]].map(([name, nov]) => {
+    const gs = [...groups].filter(([, bis]) => novel(V.books[bis[0]]) === nov); if (!gs.length) return null;
+    const key = "__sec_" + name, det = el("details", "sec"); det.open = openGroups.has(key);
+    det.addEventListener("toggle", () => det.open ? openGroups.add(key) : openGroups.delete(key));
+    const ws = new Set(); gs.forEach(([, bis]) => bis.forEach(bi => V.books[bi].w.forEach(i => ws.add(i))));
+    const got = [...ws].filter(i => marked(V.words[i][0])).length;
+    const sm = el("summary"), sl = el("span", "gl"); sl.append(el("span", null, name), bar(ws.size ? 100 * got / ws.size : 0));
+    sm.append(sl, el("span", "small", gs.length + (nov ? (gs.length === 1 ? " book · " : " books · ") : " categories · ") + ws.size + " words · " + pctText(got, ws.size))); det.append(sm);
+    box.append(det); return [det, gs];
+  }).filter(Boolean);
+  for (const [secBox, gs] of secs) for (const [g, bis] of gs) {
     const det = el("details", "grp"); det.open = openGroups.has(g);
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
     const gTot = bis.reduce((a, bi) => a + V.books[bi].w.length, 0), gGot = bis.reduce((a, bi) => a + V.books[bi].w.filter(i => marked(V.words[i][0])).length, 0);
@@ -351,7 +363,7 @@ function renderToc() {
     const s = el("summary"); const sl = el("span", "gl"); sl.append(el("span", null, g)); if (!plain) sl.append(bar(gTot ? 100 * gGot / gTot : 0)); s.append(sl); s.append(el("span", "small", bis.length + (bis.length === 1 ? " topic · " : " topics · ") + gTot + " words" + (plain ? "" : " · " + pctText(gGot, gTot)))); det.append(s);
     const ul = el("ul", "toc");
     for (const bi of bis) {
-      const parts = V.books[bi].t.split(" / ").slice(1);
+      const parts = V.books[bi].t.split(" / ").slice(skip(V.books[bi]));
       const li = el("li"), b = el("button");
       const nm = el("span"); if (parts.length > 1) nm.append(el("span", "sub", parts.slice(0, -1).join(" / ") + " / ")); nm.append(parts[parts.length - 1] || V.books[bi].t); b.append(nm);
       const ok = V.books[bi].w.filter(i => marked(V.words[i][0])).length, nb = V.books[bi].w.length;
@@ -360,7 +372,7 @@ function renderToc() {
       b.addEventListener("click", () => openBook(bi));
       li.append(b); ul.append(li);
     }
-    det.append(ul); box.append(det);
+    det.append(ul); secBox.append(det);
   }
   renderResume();
 }

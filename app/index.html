@@ -138,6 +138,7 @@ main{padding-bottom:140px!important}
 .entry.sent{grid-template-columns:minmax(0,1fr)}
 .entry.sent .side{justify-content:flex-start}
 .added{font-size:11px;font-weight:600;color:var(--tint);background:var(--tintbg);border-radius:5px;padding:1px 6px}
+.rw{margin-top:14px;padding-top:12px;border-top:1px solid var(--sep, rgba(0,0,0,.08))}
 .chip.rm{background:var(--redbg);color:var(--red)}
 .atext a{color:var(--tint);text-decoration:underline;overflow-wrap:anywhere}
 #sheet{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--bg);border-radius:14px 14px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.25);max-height:88vh;overflow:auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
@@ -229,6 +230,7 @@ const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 const bucket = k => "b" + String(hash(k)).padStart(2, "0");
 let db = null, sample = null, tts = null, V = null, bookOf = [], asks = [], ctl = null, cur = -1, lastRead = null;
 const keyOf = w => String(w || "").toLowerCase().trim();
+const edits = new Map(); const exOf = i => edits.get(keyOf(V.words[i][0]))?.ex || V.words[i][6];
 const errText = e => ({ rate_limited: "Usage limit reached or too many requests. Try again later.", not_granted: "This page isn’t allowed to use Claude.", sampling_disabled: "Claude isn’t available in pages for this account.", invalid_json: "The answer came back in the wrong format. Try again.", refused: "Claude didn’t answer. Try asking another way.", session_expired: "Please sign in to Claude again." }[e && e.code] || "Something went wrong. Try again later.");
 
 let toastT = 0;
@@ -385,7 +387,7 @@ function renderResume() {
 
 /* ---------- chapter ---------- */
 function entryView(i, inSheet) {
-  const [word, ipa, say, guide, stress, zh, ex] = V.words[i];
+  const [word, ipa, say, guide, stress, zh] = V.words[i], ex = exOf(i);
   const e = el("div", "entry" + (sentIdx.has(i) ? " sent" : "")); e.id = inSheet ? "" : "e" + i;
   const hw = el("div", "hw");
   hw.append(el("span", "word", word));
@@ -619,14 +621,69 @@ function askBox(i) {
   const go = el("button", null, "Ask"); const send = () => { const q = inp.value.trim(); if (q) { ask(i, q, out); inp.value = ""; } };
   go.addEventListener("click", send); inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
   r.append(inp); r.append(go); box.append(r);
+  if (!sentIdx.has(i)) box.append(rewriteBox(i));
   const out = el("div"); box.append(out);
   for (const a of asks.filter(a => a.kind === "word" && keyOf(a.word || "") === keyOf(word)).slice(0, 5)) out.append(ansView(a.q, a.a));
   return box;
 }
+function rewriteBox(i) {
+  const word = V.words[i][0];
+  const box = el("div", "rw");
+  const head = el("div", "row"); head.append(el("b", null, "Better examples")); head.append(el("span", "small", "Swap the examples for expressions you'd really use")); box.append(head);
+  const r = el("div", "row"); r.style.marginTop = "8px";
+  const inp = el("input"); inp.placeholder = "Optional: how? e.g. 工作场景 / 更口语 / 和朋友聊天"; inp.style.flex = "1 1 220px";
+  const go = el("button", null, "Rewrite examples"); r.append(inp); r.append(go); box.append(r);
+  const out = el("div"); box.append(out);
+  let rctl = null;
+  const run = async () => {
+    out.textContent = "";
+    if (!sample) { out.append(el("p", "err", "Can’t reach Claude here right now.")); return; }
+    rctl?.abort(); rctl = new AbortController(); go.disabled = true;
+    out.append(el("p", "think", "Claude is writing examples you can use…"));
+    const [, , , , , zh] = V.words[i], ex = exOf(i);
+    const prompt = `学习者是中文母语的成年人，英语中上水平，正在背单词。他不想要为造句而造的例句，而要每个例句本身就是能直接拿来用的地道表达。
+词条：${JSON.stringify(word)}，释义：${zh || "无"}，所在分类：${V.books[bookOf[i]]?.t || ""}，现在的例句：${JSON.stringify(ex || [])}
+学习者的要求：${JSON.stringify(inp.value.trim() || "无，按默认标准")}
+写 2 句新例句，标准：
+1. 美国人日常生活或工作里真会说的话，用这个词最常见、最高频的搭配或用法；不要生僻义、不要书面腔、不要教科书式套话（比如 Have you tried X before? / I'm looking for information about X 这种不行）。
+2. 每句都必须用到这个词条（可以是变形）。
+3. 两句用不同的搭配或句型，展示这个词两种不同的常用方式；只换名词的不算（比如 I like playing basketball / I like playing football 算重复）。
+4. 短，最多 14 个词，学了就能照搬或稍改就用。
+5. 不要用 * [ ] ① ② 这些符号。
+只回复一个 JSON 对象：{"examples":[{"en":"英文例句","chunk":"句中可以直接背的搭配","zh":"这句的中文"},{"en":"","chunk":"","zh":""}],"why":"一句中文：这两句好在哪"}`;
+    try {
+      const j = await sample.json(prompt, { signal: rctl.signal, cache: false });
+      const xs = (Array.isArray(j.examples) ? j.examples : []).map(x => ({ en: String(x?.en || "").replace(/[*\[\]①②③`|\\]/g, "").replace(/\s+/g, " ").trim(), chunk: String(x?.chunk || ""), zh: String(x?.zh || "") })).filter(x => x.en).slice(0, 2);
+      out.textContent = "";
+      if (xs.length < 2 || xs[0].en === xs[1].en) { out.append(el("p", "err", "Claude didn’t give two usable examples. Try again.")); return; }
+      const card = el("div", "ans");
+      for (const x of xs) { const row = el("div", "ex"); row.append(spk(x.en)); const t = el("span"); t.append(el("span", "serif", x.en)); t.append(el("div", "small", (x.chunk ? x.chunk + " · " : "") + x.zh)); row.append(t); card.append(row); }
+      if (j.why) card.append(el("div", "small", String(j.why)));
+      const act = el("div", "row"); act.style.marginTop = "8px";
+      const use = el("button", null, "Use these"), again = el("button", "chip", "Try again");
+      act.append(use); act.append(again); card.append(act); out.append(card);
+      again.addEventListener("click", run);
+      use.addEventListener("click", async () => {
+        const rec = { word, examples: xs.map(x => x.en), at: Date.now(), merged: false };
+        edits.set(keyOf(word), { ex: rec.examples, at: rec.at });
+        use.disabled = true; again.remove();
+        if (!db) { use.textContent = "Not saved"; return; }
+        try { await db.collection("edits").add(rec); use.textContent = "Saved ✓"; toast("Examples updated. They’ll go into the library tonight."); }
+        catch { use.disabled = false; use.textContent = "Use these"; out.append(el("p", "err", "Couldn’t save. Try again.")); return; }
+        const old = document.querySelector("#sh-body .entry"); if (old) old.replaceWith(entryView(i, true));
+        rerenderBook();
+      });
+    } catch (e) { out.textContent = ""; if (e.code !== "cancelled") out.append(el("p", "err", errText(e))); }
+    finally { go.disabled = false; }
+  };
+  go.addEventListener("click", run); inp.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+  return box;
+}
+function rerenderBook() { if ($("ch-view").hidden || cur < 0) return; const y = scrollY; openBook(cur, null, curOnly); scrollTo(0, y); }
 function ansView(q, a) { const d = el("div", "ans"); const head = el("div", "q"); head.append(el("span", null, q)); const t = el("div", "atext"); setRich(t, a); head.append(copyBtn(() => t.textContent)); d.append(head); d.append(t); return d; }
 async function ask(i, q, out) {
   if (!sample) { out.prepend(el("p", "err", "Can’t reach Claude here right now.")); return; }
-  const [word, ipa, say, , , zh, ex] = V.words[i];
+  const [word, ipa, say, , , zh] = V.words[i], ex = exOf(i);
   ctl?.abort(); ctl = new AbortController();
   const d = ansView(q, ""); const t = d.lastChild; t.className = "think"; t.textContent = "Claude is thinking…"; out.prepend(d);
   const prompt = `你是给中文母语成年人讲英语的老师，学习者英语中上水平，正在背自己整理的生活词汇。
@@ -832,6 +889,7 @@ $("add-btn").addEventListener("click", openAdd);
     if (!$("toc-view").hidden) renderToc();
     if (!views.log.hidden) renderLog();
   }, () => {});
+  db.collection("edits").orderBy("at", "asc").onSnapshot(snap => { edits.clear(); for (const d of snap.docs) { const x = d.data(); if (Array.isArray(x.examples) && x.examples.length) edits.set(keyOf(x.word), { ex: x.examples.slice(0, 2), at: x.at }); } rerenderBook(); }, () => {});
   db.collection("asks").orderBy("at", "desc").limit(300).onSnapshot(snap => { asks = snap.docs.map(x => x.data()); if (!views.log.hidden) renderLog(); }, () => {});
 })();
 }

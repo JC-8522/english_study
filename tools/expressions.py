@@ -25,7 +25,7 @@ FILLER = {"really", "just", "so", "very", "totally", "actually", "honestly", "ki
 # Words treated as the same slot meaning: swapping one for another is still the same frame.
 SYNONYMS = [{"like", "love", "enjoy", "adore"}, {"hate", "dislike", "detest"}, {"want", "would like", "wanna"},
             {"great", "good", "nice", "amazing", "awesome", "fantastic", "wonderful"},
-            {"sorry", "apologize"}, {"think", "believe", "guess", "reckon"}]
+            {"sorry", "apologize"}, {"can", "could", "may"}, {"we", "i"}, {"think", "believe", "guess", "reckon"}]
 
 
 def frame_key(frame):
@@ -91,7 +91,13 @@ def problems(items):
         for j in range(i + 1, len(keys)):
             a, b = keys[i], keys[j]
             if near(a[0], b[0]) and tuple(sorted([a[1]["frame"], b[1]["frame"]])) not in allow:
-                out.append(f"Near-same frame: “{a[1]['expr']}” ~ “{b[1]['expr']}”")
+                pair = " <> ".join(sorted([a[1]["frame"], b[1]["frame"]]))
+                out.append(f"Near-same frame: “{a[1]['expr']}” ~ “{b[1]['expr']}” [{pair}]")
+            for x, y in ((a, b), (b, a)):
+                if 2 <= len(x[0]) < len(y[0]) <= len(x[0]) + 3 and f" {' '.join(x[0])} " in f" {' '.join(y[0])} ":
+                    pair = " <> ".join(sorted([x[1]["frame"], y[1]["frame"]]))
+                    if tuple(sorted([x[1]["frame"], y[1]["frame"]])) not in allow:
+                        out.append(f"Contained frame: “{x[1]['expr']}” in “{y[1]['expr']}” [{pair}]")
     return out
 
 

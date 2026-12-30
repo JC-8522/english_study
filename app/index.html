@@ -334,7 +334,7 @@ function renderToc() {
     const key = "__rv" + b.f, det = el("details", "grp rv"); det.open = openGroups.has(key);
     det.addEventListener("toggle", () => det.open ? openGroups.add(key) : openGroups.delete(key));
     const sm = el("summary"), gl = el("span", "gl"); gl.append(el("span", null, b.t), el("span", "rv-d", b.desc || ""));
-    sm.append(gl, el("span", "small", b.w.length + (b.w.length === 1 ? " word" : " words"))); det.append(sm);
+    sm.append(gl, el("span", "small", b.w.length + (b.expr ? " expressions" : b.w.length === 1 ? " word" : " words"))); det.append(sm);
     const ul = el("ul", "toc"), cats = new Map();
     for (const i of b.w) { const h = bookOf[i]; const hk = h == null || V.books[h].mine ? -1 : h; if (!cats.has(hk)) cats.set(hk, []); cats.get(hk).push(i); }
     const row = (label, sub, n, fn) => { const li = el("li"), bt = el("button"), nm = el("span"), t = el("span"); if (sub) t.append(el("span", "sub", sub)); t.append(label); nm.append(t); bt.append(nm, el("span", "n", String(n))); bt.addEventListener("click", fn); li.append(bt); ul.append(li); };
@@ -343,16 +343,16 @@ function renderToc() {
     for (const [h, ws] of cats) { const parts = h < 0 ? ["Other"] : V.books[h].t.split(" / "); row(parts[parts.length - 1], parts.length > 1 ? parts.slice(0, -1).join(" / ") + " / " : "", ws.length, () => openBook(bi, null, h)); }
     det.append(ul); box.append(det);
   }
-  const novel = b => !!b.ctx, skip = b => novel(b) ? 2 : 1;
-  for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = b.t.split(" / ")[novel(b) ? 1 : 0]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
-  const secs = [["当前笔记", false], ["小说笔记", true]].map(([name, nov]) => {
-    const gs = [...groups].filter(([, bis]) => novel(V.books[bis[0]]) === nov); if (!gs.length) return null;
+  const secOf = b => b.expr ? "表达" : b.ctx ? "小说笔记" : "当前笔记", skip = b => b.expr || b.ctx ? 2 : 1;
+  for (const bi of order) { const b = V.books[bi]; if (b.mine) continue; const g = secOf(b) + "\u0000" + b.t.split(" / ")[skip(b) - 1]; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(bi); }
+  const secs = [["表达", "groups"], ["当前笔记", "categories"], ["小说笔记", "books"]].map(([name, unit]) => {
+    const gs = [...groups].filter(([g]) => g.split("\u0000")[0] === name).map(([g, bis]) => [g.split("\u0000")[1], bis]); if (!gs.length) return null;
     const key = "__sec_" + name, det = el("details", "sec"); det.open = openGroups.has(key);
     det.addEventListener("toggle", () => det.open ? openGroups.add(key) : openGroups.delete(key));
     const ws = new Set(); gs.forEach(([, bis]) => bis.forEach(bi => V.books[bi].w.forEach(i => ws.add(i))));
     const got = [...ws].filter(i => marked(V.words[i][0])).length;
     const sm = el("summary"), sl = el("span", "gl"); sl.append(el("span", null, name), bar(ws.size ? 100 * got / ws.size : 0));
-    sm.append(sl, el("span", "small", gs.length + (nov ? (gs.length === 1 ? " book · " : " books · ") : " categories · ") + ws.size + " words · " + pctText(got, ws.size))); det.append(sm);
+    sm.append(sl, el("span", "small", gs.length + " " + (gs.length === 1 ? unit.replace(/s$/, "").replace(/ie$/, "y") : unit) + " · " + ws.size + (name === "表达" ? " expressions · " : " words · ") + pctText(got, ws.size))); det.append(sm);
     box.append(det); return [det, gs];
   }).filter(Boolean);
   for (const [secBox, gs] of secs) for (const [g, bis] of gs) {
@@ -360,7 +360,7 @@ function renderToc() {
     det.addEventListener("toggle", () => det.open ? openGroups.add(g) : openGroups.delete(g));
     const gTot = bis.reduce((a, bi) => a + V.books[bi].w.length, 0), gGot = bis.reduce((a, bi) => a + V.books[bi].w.filter(i => marked(V.words[i][0])).length, 0);
     const plain = bis.every(bi => V.books[bi].mine);
-    const s = el("summary"); const sl = el("span", "gl"); sl.append(el("span", null, g)); if (!plain) sl.append(bar(gTot ? 100 * gGot / gTot : 0)); s.append(sl); s.append(el("span", "small", bis.length + (bis.length === 1 ? " topic · " : " topics · ") + gTot + " words" + (plain ? "" : " · " + pctText(gGot, gTot)))); det.append(s);
+    const s = el("summary"); const sl = el("span", "gl"); sl.append(el("span", null, g)); if (!plain) sl.append(bar(gTot ? 100 * gGot / gTot : 0)); s.append(sl); s.append(el("span", "small", bis.length + (bis.length === 1 ? " topic · " : " topics · ") + gTot + (V.books[bis[0]].expr ? " expressions" : " words") + (plain ? "" : " · " + pctText(gGot, gTot)))); det.append(s);
     const ul = el("ul", "toc");
     for (const bi of bis) {
       const parts = V.books[bi].t.split(" / ").slice(skip(V.books[bi]));

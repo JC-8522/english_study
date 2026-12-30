@@ -107,6 +107,22 @@ def novel_books(words):
     return [b for b in out if b["w"]]
 
 
+def expression_books(words):
+    """表达: usable expressions, one book per function; each entry is a distinct sentence frame."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from expressions import load
+    out, by = [], {}
+    for it in load():
+        b = by.get(it["title"])
+        if b is None:
+            b = by[it["title"]] = {"t": it["title"] if it["title"].startswith("表达 / ") else "表达 / " + it["title"], "f": "__expr_" + it["title"], "w": [], "src": 1, "expr": 1}
+            out.append(b)
+        zh = it["zh"] + ("｜可替换：" + it["fill"][4:] if it["fill"].startswith("X = ") else "")
+        words.append([it["expr"], "", "", it["note"], "", zh, it["ex"], "s"])
+        b["w"].append(len(words) - 1)
+    return out
+
+
 def main():
     books, words = [], []
     for name in book_order():
@@ -151,6 +167,7 @@ def main():
             books.append({"t": title, "f": name, "w": idx})
     books += source_books(words)
     books += novel_books(words)
+    books += expression_books(words)
     OUT.parent.mkdir(exist_ok=True)
     # Some source lines carry HTML entities (e.g. "&lt;美&gt;"); the app shows text, so decode them.
     def plain(v):

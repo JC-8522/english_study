@@ -173,8 +173,17 @@ def main():
     def plain(v):
         return html.unescape(v) if isinstance(v, str) else [plain(x) for x in v] if isinstance(v, list) else v
     words = [[plain(x) for x in w] for w in words]
+    en = {}
+    defs_path = LIB / "资料" / "english-definitions.tsv"
+    if defs_path.exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from merge_additions import normalize
+        defs = dict(l.split("\t", 1) for l in defs_path.read_text(encoding="utf-8").splitlines()[1:] if "\t" in l)
+        for w in words:
+            if len(w) < 8 and normalize(w[0]) in defs:
+                en[w[0].lower().strip()] = defs[normalize(w[0])].strip()
     data = {"fields": ["word", "ipa", "say", "guide", "stress", "zh", "examples"],
-            "books": books, "words": words}
+            "books": books, "words": words, "en": en}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(words)} words in {len(books)} books -> {OUT.relative_to(ROOT)}")
 

@@ -92,6 +92,7 @@ h2{font-size:20px;font-weight:700;margin:20px 0 8px;letter-spacing:-.01em}
 .say{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.03em}
 .ipa{color:var(--mute);font-size:13px}
 .zh{grid-column:1/-1;font-size:15px;line-height:1.45}
+.en{grid-column:1/-1;font-size:15px;line-height:1.4;color:var(--mute);font-style:italic;margin-top:1px}
 .ex{grid-column:1/-1;font:14px/1.45 var(--ny);color:light-dark(#3a3a3c,#d1d1d6);display:flex;gap:2px;align-items:flex-start}
 .ex span{padding-top:5px}
 .guide{grid-column:1/-1;font-size:12px;color:var(--mute)}
@@ -230,6 +231,7 @@ const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0))
 const bucket = k => "b" + String(hash(k)).padStart(2, "0");
 let db = null, sample = null, tts = null, V = null, bookOf = [], asks = [], ctl = null, cur = -1, lastRead = null;
 const keyOf = w => String(w || "").toLowerCase().trim();
+const mineEn = new Map(); const enOf = i => { const k = keyOf(V.words[i][0]); return V.en?.[k] || mineEn.get(k) || ""; };
 const edits = new Map(); const exOf = i => edits.get(keyOf(V.words[i][0]))?.ex || V.words[i][6];
 const errText = e => ({ rate_limited: "Usage limit reached or too many requests. Try again later.", not_granted: "This page isn’t allowed to use Claude.", sampling_disabled: "Claude isn’t available in pages for this account.", invalid_json: "The answer came back in the wrong format. Try again.", refused: "Claude didn’t answer. Try asking another way.", session_expired: "Please sign in to Claude again." }[e && e.code] || "Something went wrong. Try again later.");
 
@@ -400,6 +402,7 @@ function entryView(i, inSheet) {
   if (mineDoc.has(i)) { hw.append(el("span", "added", "Added")); if (!inSheet && i >= BASE_N) { const x = el("button", "chip rm", "Remove"); x.addEventListener("click", () => removeMine(i, x)); side.append(x); } }
   e.append(side);
   e.append(el("div", "zh", zh || "(no Chinese meaning in the library)"));
+  const en = enOf(i); if (en) e.append(el("div", "en", en));
   for (const s of ex || []) { const r = el("div", "ex"); r.append(spk(s)); r.append(el("span", null, s)); e.append(r); }
   if (guide) { const d = el("details", "guide"); d.append(el("summary", null, sentIdx.has(i) ? "Notes" : "Pronunciation")); d.append(el("div", null, guide + (stress ? "；" + stress : ""))); e.append(d); }
   e.append(marksView(word));
@@ -819,6 +822,7 @@ function applyMine() {
   mineDoc.clear(); sentIdx.clear();
   for (let i = 0; i < BASE_N; i++) if (V.words[i][7] === "s") sentIdx.add(i);
   const baseKey = new Map(); for (let i = 0; i < BASE_N; i++) { const k = keyOf(V.words[i][0]); if (!baseKey.has(k)) baseKey.set(k, i); }
+  mineEn.clear(); for (const m of mineList) if (m.en) mineEn.set(keyOf(m.word), m.en);
   for (const m of mineList) {
     const bi0 = baseKey.get(keyOf(m.word));
     if (bi0 != null) { mineDoc.set(bi0, m.id); (V.words[bi0][7] === "s" || m.type === "sentence" ? ms : mw).w.push(bi0); continue; }
@@ -875,14 +879,14 @@ function openAdd() {
     const prompt = `学习者要把下面内容加进自己的英语分类词汇书：${JSON.stringify(text)}${keep?.checked ? "\n学习者指定放在分类：" + inTopic : ""}
 判断它是单词或短语（word）还是完整句子（sentence）。如果写的是中文，先换成美国人最地道的英文说法，再按英文处理。
 只回复一个 JSON 对象，不要别的文字：
-{"type":"word 或 sentence","word":"英文原文（单词用原形；句子保持原样，只改明显错误）","ipa":"美式音标（句子留空）","say":"美式易读拼写，重读音节大写，如 er-OH-muh（句子留空）","zh":"中文释义；句子给自然的中文翻译","examples":["2 个美国日常口语例句；句子类型给 1-2 个同场景的替换说法"],"notes":"中文：单词写读法要点；句子写关键词和用法说明，1-2 句","topic":"从下面分类列表里原样复制最合适的一个"}
+{"type":"word 或 sentence","word":"英文原文（单词用原形；句子保持原样，只改明显错误）","ipa":"美式音标（句子留空）","say":"美式易读拼写，重读音节大写，如 er-OH-muh（句子留空）","zh":"中文释义；句子给自然的中文翻译（单词只写常用意思，最多 3 个，用；分隔）","en":"单词：最简单通用的英文解释，像学习词典，只用常见词、不用这个词本身，一般不超过 15 个词；多个意思写成 ① ... ② ...，最多 3 个，顺序和中文一致；句子留空","examples":["2 个美国日常口语例句；句子类型给 1-2 个同场景的替换说法"],"notes":"中文：单词写读法要点；句子写关键词和用法说明，1-2 句","topic":"从下面分类列表里原样复制最合适的一个"}
 分类列表：
 ${titles}`;
     try {
       const j = await sample.json(prompt, { cache: false });
       const word = String(j.word || "").trim(); if (!word) throw { code: "invalid_json" };
       const topic = keep?.checked ? inTopic : (V.books.some(x => !x.mine && x.t === j.topic) ? j.topic : "");
-      const rec = { type: j.type === "sentence" ? "sentence" : "word", word, ipa: String(j.ipa || ""), say: String(j.say || ""), zh: String(j.zh || ""), examples: (Array.isArray(j.examples) ? j.examples : []).slice(0, 3).map(String), notes: String(j.notes || ""), topic, input: text, at: Date.now() };
+      const rec = { type: j.type === "sentence" ? "sentence" : "word", word, ipa: String(j.ipa || ""), say: String(j.say || ""), zh: String(j.zh || ""), en: String(j.en || ""), examples: (Array.isArray(j.examples) ? j.examples : []).slice(0, 3).map(String), notes: String(j.notes || ""), topic, input: text, at: Date.now() };
       await db.collection("mine").add(rec);
       out.textContent = ""; out.append(el("p", null, "Added “" + word + "”" + (topic ? " to " + topic : "") + "."));
       ta.value = "";

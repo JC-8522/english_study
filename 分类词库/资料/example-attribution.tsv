@@ -3837,8 +3837,6 @@ sling	1	I'd like a Singapore sling, please.	authored	-	-	-	-
 sling	2	Have you ever tried a gin sling?	authored	-	-	-	-
 tender	1	I can't believe how tender Adriano's steak is.	Tatoeba	11729685	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11729685
 tender	2	What a tender heart she has.	Tatoeba	311895	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/311895
-fudge	1	Matthew didn't seem to give a fudge.	Tatoeba	11579073	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11579073
-fudge	2	My favourite type of food is chocolate fudge.	Tatoeba	2494388	Qwiplaino	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2494388
 casserole	1	Can you crumble cheese on the casserole?	Tatoeba	12106824	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12106824
 casserole	2	I hope you like tuna noodle casserole.	Tatoeba	3722571	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/3722571
 culinary	1	You should have applied to culinary school.	Tatoeba	4949567	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4949567
@@ -3975,8 +3973,6 @@ soup	1	I'm going to make some pumpkin soup.	Tatoeba	12086984	shekitten	CC0-1.0	h
 soup	2	I haven't eaten the soup and I won't.	Tatoeba	2148515	jeedrek	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2148515
 msg	1	Do you have any msg?	authored: food conversation	-	-	-	-
 msg	2	I'd like to try the msg.	authored: food conversation	-	-	-	-
-murphy	1	Do you have any murphy?	authored: food conversation	-	-	-	-
-murphy	2	I'd like to try the murphy.	authored: food conversation	-	-	-	-
 honey	1	I've been told honey is good for you.	Tatoeba	7860636	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7860636
 honey	2	Let's not talk about it anymore today, honey.	Tatoeba	10704532	felidad	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10704532
 divine	1	What is more divine than reason?	Tatoeba	6455434	RudeGuyGames	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6455434
@@ -17803,8 +17799,6 @@ textured	1	We like the house, but we aren't fond of the textured ceilings.	Tatoe
 textured	2	The tree's bark was rough and textured.	Tatoeba	11736488	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11736488
 lucent	1	The artist used thin, lucent layers of paint.	authored	-	-	-	-
 lucent	2	The stone looks almost lucent in this light.	authored	-	-	-	-
-nuts	1	Did you know that peanuts aren't really nuts?	Tatoeba	6237600	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6237600
-nuts	2	I don't want you to think I'm nuts.	Tatoeba	2033636	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2033636
 abnormal	1	What do you conclude from her abnormal behavior?	Tatoeba	3717633	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/3717633
 abnormal	2	We had an abnormal amount of snow.	Tatoeba	10207587	Marlena	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10207587
 multilateral	1	They announced a multilateral agreement on the news.	authored	-	-	-	-
@@ -36687,3 +36681,9 @@ blamed	1	He blamed me.	authored	-	-	-	-
 blamed	2	Don't get blamed.	authored	-	-	-	-
 tiff	1	They had a tiff.	authored	-	-	-	-
 tiff	2	A lovers' tiff.	authored	-	-	-	-
+murphy	1	Murphy's law.	authored	-	-	-	-
+murphy	2	Mr. Murphy.	authored	-	-	-	-
+nuts	1	I love nuts.	authored	-	-	-	-
+nuts	2	You're nuts!	authored	-	-	-	-
+fudge	1	Chocolate fudge.	authored	-	-	-	-
+fudge	2	Don't fudge the numbers.	authored	-	-	-	-

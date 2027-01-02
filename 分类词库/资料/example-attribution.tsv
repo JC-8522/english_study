@@ -1133,8 +1133,6 @@ fda	1	I saw a report from FDA.	authored: organization context	-	-	-	-
 fda	2	Have you checked the FDA website?	authored: organization context	-	-	-	-
 cure	1	I asked the pharmacist about cure.	authored: pharmacy conversation	-	-	-	-
 cure	2	Did you tell your doctor about the cure?	authored: pharmacy conversation	-	-	-	-
-antivirus	1	Did you install antivirus software on your computer?	Tatoeba	11886409	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11886409
-antivirus	2	I installed an antivirus on my computer.	Tatoeba	11752716	LdjuherTaqvaylit	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11752716
 medications	1	I asked the pharmacist about medications.	authored: pharmacy conversation	-	-	-	-
 medications	2	Did you tell your doctor about the medications?	authored: pharmacy conversation	-	-	-	-
 zoophilia	1	Tom is into zoophilia.	Tatoeba	5146387	Umino	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5146387
@@ -1557,8 +1555,6 @@ valve	1	I think we need to replace the valve.	Tatoeba	3723595	CM	CC-BY-2.0-FR	ht
 valve	2	You must inspect the faucet valve for any wear.	Tatoeba	11887687	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11887687
 lung	1	I'm suffering from a lung infection.	Tatoeba	13087246	anzart	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13087246
 lung	2	How do you say 'lung'?	Tatoeba	436115	lukaszpp	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/436115
-aaa	1	I asked the doctor about aaa.	authored: clinic conversation	-	-	-	-
-aaa	2	She's seeing a specialist about aaa.	authored: clinic conversation	-	-	-	-
 herbal	1	I'd like to drink some herbal tea.	Tatoeba	2361845	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2361845
 herbal	2	Would you like some nice warm herbal tea?	Tatoeba	12030659	Ahha	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12030659
 vessel	1	Please, urinate in this vessel!	Tatoeba	709074	szaby78	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/709074
@@ -1691,8 +1687,6 @@ implants	1	What are dentures, bridges, veneers and dental implants made of?	Tato
 implants	2	Trans women usually don't need breast implants.	Tatoeba	11843735	shekitten	CC0-1.0	https://tatoeba.org/en/sentences/show/11843735
 placebo	1	I asked the pharmacist about placebo.	authored: pharmacy conversation	-	-	-	-
 placebo	2	Did you tell your doctor about the placebo?	authored: pharmacy conversation	-	-	-	-
-pid	1	We covered pid in class today.	authored: study conversation	-	-	-	-
-pid	2	I found a useful video about pid.	authored: study conversation	-	-	-	-
 pussies	1	What a bunch of pussies.	Tatoeba	11476293	Fenrir	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11476293
 pussies	2	How do you prefer your pussies, shaved or with a little bush?	Tatoeba	8684740	sabretou	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8684740
 roach	1	We've got a roach infestation.	Tatoeba	11112557	shekitten	CC0-1.0	https://tatoeba.org/en/sentences/show/11112557
@@ -1797,8 +1791,6 @@ nuclei	1	Positive atomic nuclei attract negative electrons.	Tatoeba	1493810	nice
 nuclei	2	Prokaryotic cells do not have nuclei.	Tatoeba	5948241	mailohilohi	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5948241
 vhf	1	I asked the doctor about vhf.	authored: clinic conversation	-	-	-	-
 vhf	2	She's seeing a specialist about vhf.	authored: clinic conversation	-	-	-	-
-fas	1	Do I need to use fas here?	authored: writing conversation	-	-	-	-
-fas	2	I keep getting confused about fas.	authored: writing conversation	-	-	-	-
 laughs	1	I don't like the way she laughs.	Tatoeba	261284	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/261284
 laughs	2	We see who laughs- we don't see who cries.	Tatoeba	5713265	joshodude_1308	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5713265
 inflatable	1	Tom slept on the inflatable mattress.	Tatoeba	2730775	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2730775
@@ -3385,8 +3377,6 @@ samurai	1	I live by the way of the samurai.	Tatoeba	539952	tamsanh	CC-BY-2.0-FR	
 samurai	2	What is the difference between a samurai and a ninja?	Tatoeba	5956918	Joutsentaika	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5956918
 mvp	1	"I keep seeing ""MVP"" in this document."	authored: abbreviation context	-	-	-	-
 mvp	2	"Can you explain what ""MVP"" means here?"	authored: abbreviation context	-	-	-	-
-freak	1	You're not a freak of nature, come here.	Tatoeba	10697098	felidad	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10697098
-freak	2	I don't want to be a freak.	Tatoeba	2049766	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2049766
 taxpayers	1	I want to work from the taxpayers' point of view.	Tatoeba	329666	fcbond	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/329666
 taxpayers	2	We're all taxpayers, aren't we?	Tatoeba	9295216	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9295216
 rookie	1	I'm not a rookie anymore.	Tatoeba	5218664	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5218664
@@ -9495,8 +9485,6 @@ certifications	1	"The label says ""certifications"", but I need the English vers
 certifications	2	"Could you translate ""certifications"" into English for me?"	authored: foreign label context	-	-	-	-
 hummer	1	Hummer limousines are the ultimate symbol of conspicuous consumption.	Tatoeba	587618	darinmex	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/587618
 hummer	2	We're looking for a hummer.	authored: work conversation	-	-	-	-
-blocker	1	We noticed you're using an ad blocker.	Tatoeba	7969108	soliloquist	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7969108
-blocker	2	I have an ad blocker installed.	Tatoeba	10910516	ddnktr	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10910516
 homestead	1	The Kenyan capital, Nairobi, is 125 miles away from Esther Kume's homestead.	Tatoeba	12315144	Cangarejo	CC0-1.0	https://tatoeba.org/en/sentences/show/12315144
 homestead	2	Tom bought a remote homestead in the Scottish Highlands.	Tatoeba	13319100	deniko	CC0-1.0	https://tatoeba.org/en/sentences/show/13319100
 alibaba	1	Have you tried Alibaba before?	authored: product context	-	-	-	-
@@ -10207,8 +10195,6 @@ dvi	1	"I keep seeing ""DVI"" in this document."	authored: abbreviation context	-
 dvi	2	"Can you explain what ""DVI"" means here?"	authored: abbreviation context	-	-	-	-
 png	1	Can you send it as a PNG file?	authored: file format conversation	-	-	-	-
 png	2	I can't open this PNG file on my phone.	authored: file format conversation	-	-	-	-
-afp	1	Can we talk about the afp for a minute?	authored: topic conversation	-	-	-	-
-afp	2	I still have a question about the afp.	authored: topic conversation	-	-	-	-
 tos	1	"I keep seeing ""TOS"" in this document."	authored: abbreviation context	-	-	-	-
 tos	2	"Can you explain what ""TOS"" means here?"	authored: abbreviation context	-	-	-	-
 bei	1	"I keep seeing ""BEI"" in this document."	authored: abbreviation context	-	-	-	-
@@ -15637,8 +15623,6 @@ inform	1	Why didn't you inform me of the situation?	Tatoeba	11469930	Nuel	CC-BY-
 inform	2	We must inform the management of what's going on.	Tatoeba	2270027	_undertoad	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2270027
 notified	1	Why wasn't I notified about this immediately?	Tatoeba	2872126	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2872126
 notified	2	I was notified immediately of Tom's arrival.	Tatoeba	2872118	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2872118
-contracting	1	I'm afraid of contracting that severe disease.	Tatoeba	12966787	anzart	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12966787
-contracting	2	Is Algeria's economy contracting?	Tatoeba	10132147	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10132147
 counted	1	I've never counted how many books I have.	Tatoeba	13877309	araneo	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13877309
 counted	2	Have you ever counted the petals of a daisy?	Tatoeba	12542567	LucyDee	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12542567
 titled	1	In 1986, Sally Ride published a children's book titled To Space and Back.	Tatoeba	3959064	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/3959064
@@ -19487,8 +19471,6 @@ organisational	1	We need to improve our organisational skills.	authored	-	-	-	-
 organisational	2	The delay was caused by an organisational problem.	authored	-	-	-	-
 reactive	1	We'd much rather be proactive than reactive.	Tatoeba	7117632	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7117632
 reactive	2	Retroactive jealousy is more toxic than reactive jealousy.	Tatoeba	10730346	soliloquist	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10730346
-gamer	1	I'm a casual gamer.	Tatoeba	11190028	ddnktr	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11190028
-gamer	2	I wanna marry a gamer girl.	Tatoeba	5358404	nickyeow	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5358404
 faux	1	Tom made a faux pas.	Tatoeba	6956337	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6956337
 faux	2	He committed a faux pas when he asked whether she was pregnant.	Tatoeba	2944273	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2944273
 sanitary	1	Do you prefer using sanitary napkins or tampons?	Tatoeba	940563	Fingerhut	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/940563
@@ -19573,8 +19555,6 @@ viewsonic	1	We covered viewsonic in class today.	authored: study conversation	-	
 viewsonic	2	I found a useful video about viewsonic.	authored: study conversation	-	-	-	-
 foremost	1	I told it to my mother first and foremost.	Tatoeba	258841	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/258841
 foremost	2	I want cake, first and foremost.	Tatoeba	7888422	Nudl	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7888422
-mal	1	Malé is the capital of the Maldives.	Tatoeba	7907406	MarijnKp	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7907406
-mal	2	The capital of the Maldives is Malé.	Tatoeba	12746569	Adelpa	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12746569
 inaccurate	1	I think that that's inaccurate.	Tatoeba	8366707	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8366707
 inaccurate	2	I believe this is inaccurate.	Tatoeba	4665563	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4665563
 bipolar	1	I don't think that Tom is bipolar.	Tatoeba	7231729	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7231729
@@ -20609,8 +20589,6 @@ olympus	1	Can we talk about the olympus for a minute?	authored: topic conversati
 olympus	2	I still have a question about the olympus.	authored: topic conversation	-	-	-	-
 isle	1	They were marooned on a desert isle.	Tatoeba	610679	darinmex	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/610679
 isle	2	The boxed pasta is in isle 9.	Tatoeba	12849286	Teangloir	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12849286
-burns	1	I really don't want to get any first-degree burns.	Tatoeba	7071548	verymuchso	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7071548
-burns	2	Do you know how to treat first-degree burns?	Tatoeba	7071549	verymuchso	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7071549
 hudson	1	Can we talk about the hudson for a minute?	authored: topic conversation	-	-	-	-
 hudson	2	I still have a question about the hudson.	authored: topic conversation	-	-	-	-
 ali	1	"I keep seeing ""ALI"" in this document."	authored: abbreviation context	-	-	-	-
@@ -24139,8 +24117,6 @@ torque	1	You need a longer handle if you want to get more torque.	Tatoeba	994880
 torque	2	A dynamometer is a device that measures an engine's power and torque.	Tatoeba	11209144	Cangarejo	CC0-1.0	https://tatoeba.org/en/sentences/show/11209144
 prescriptions	1	Antonio found the fake prescriptions in Rima's pockets.	Tatoeba	11775848	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11775848
 prescriptions	2	I need my prescriptions.	Tatoeba	5658186	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5658186
-hsn	1	I asked the doctor about hsn.	authored: clinic conversation	-	-	-	-
-hsn	2	She's seeing a specialist about hsn.	authored: clinic conversation	-	-	-	-
 neglect	1	I'm angry at the neglect of these children.	Tatoeba	59083	Lumi_alt	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/59083
 neglect	2	You can't afford to neglect your health.	Tatoeba	16048	Swift	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/16048
 clutch	1	I broke the clutch pedal.	Tatoeba	12460810	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12460810
@@ -24447,8 +24423,6 @@ overflow	1	This river looks like it's going to overflow.	Tatoeba	8481799	shekitt
 overflow	2	The book's blurbs overflow with superlatives.	Tatoeba	1515063	darinmex	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1515063
 willingness	1	I'm grateful for your willingness to wash the dishes.	Tatoeba	13184771	Nuel	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13184771
 willingness	2	I have the willingness to learn from others.	Tatoeba	12111350	Nuel	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12111350
-xxxx	1	I asked the doctor about xxxx.	authored: clinic conversation	-	-	-	-
-xxxx	2	She's seeing a specialist about xxxx.	authored: clinic conversation	-	-	-	-
 clutter	1	Let's keep the balcony free of clutter and trash.	Tatoeba	11887462	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11887462
 clutter	2	I try not to clutter up my room with junk.	Tatoeba	5282430	mailohilohi	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5282430
 whereby	1	Can we find a system whereby everyone gets a turn?	authored	-	-	-	-
@@ -24675,8 +24649,6 @@ creampie	1	Can we talk about the creampie for a minute?	authored: topic conversa
 creampie	2	I still have a question about the creampie.	authored: topic conversation	-	-	-	-
 printf	1	We covered printf in class today.	authored: study conversation	-	-	-	-
 printf	2	I found a useful video about printf.	authored: study conversation	-	-	-	-
-ole	1	I miss the good ole days when everyone died of infectious disease.	Tatoeba	6467846	Eccles17	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6467846
-ole	2	Ole Einar Bjoerndalen has won 13 Olympic medals.	Tatoeba	3058523	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/3058523
 ibid	1	You'll find that in the same source.	authored: natural alternative	-	-	-	-
 ibid	2	I got both quotes from the same book.	authored: natural alternative	-	-	-	-
 auth	1	"I keep seeing ""AUTH"" in this document."	authored: abbreviation context	-	-	-	-
@@ -25073,8 +25045,6 @@ wiltshire	1	Can we talk about the wiltshire for a minute?	authored: topic conver
 wiltshire	2	I still have a question about the wiltshire.	authored: topic conversation	-	-	-	-
 fyi	1	Can we talk about the fyi for a minute?	authored: topic conversation	-	-	-	-
 fyi	2	I still have a question about the fyi.	authored: topic conversation	-	-	-	-
-apa	1	Can we talk about the apa for a minute?	authored: topic conversation	-	-	-	-
-apa	2	I still have a question about the apa.	authored: topic conversation	-	-	-	-
 secsg	1	"I keep seeing ""SECSG"" in this document."	authored: abbreviation context	-	-	-	-
 secsg	2	"Can you explain what ""SECSG"" means here?"	authored: abbreviation context	-	-	-	-
 dispersion	1	I need one more bucket of white dispersion paint.	Tatoeba	10650930	maaster	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10650930
@@ -25717,8 +25687,6 @@ descriptor	1	The JSON descriptor for this data package contains an error.	Tatoeb
 descriptor	2	We covered descriptor in class today.	authored: study conversation	-	-	-	-
 repeal	1	I think they should repeal that law.	Tatoeba	4499559	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4499559
 repeal	2	We request that they repeal this law.	Tatoeba	4505528	deathpulse42	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4505528
-gimp	1	Enrico was in a gimp suit.	Tatoeba	11695659	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11695659
-gimp	2	Enrico took a picture of himself in a gimp suit.	Tatoeba	11695660	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11695660
 printprinter	1	"I can't find ""printprinter"" in this list."	authored: label reference	-	-	-	-
 printprinter	2	"Could you copy ""printprinter"" exactly as it appears?"	authored: label reference	-	-	-	-
 litre	1	I've drunk a litre of water today.	Tatoeba	13585293	sundown	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13585293
@@ -36687,3 +36655,35 @@ hears	1	He hears everything.	authored	-	-	-	-
 hears	2	She hears from her son every week.	authored	-	-	-	-
 spotting	1	I'm good at spotting mistakes.	authored	-	-	-	-
 spotting	2	She's spotting birds at the lake.	authored	-	-	-	-
+antivirus	1	Is your antivirus up to date?	authored	-	-	-	-
+antivirus	2	The antivirus found a virus.	authored	-	-	-	-
+blocker	1	He takes a beta blocker for his heart.	authored	-	-	-	-
+blocker	2	Use an ad blocker.	authored	-	-	-	-
+contracting	1	She's at risk of contracting the flu.	authored	-	-	-	-
+contracting	2	The muscles are contracting.	authored	-	-	-	-
+ole	1	"The crowd shouted ""Olé!"""	authored	-	-	-	-
+ole	2	Olé! What a goal!	authored	-	-	-	-
+pid	1	She was treated for PID.	authored	-	-	-	-
+pid	2	PID can cause belly pain.	authored	-	-	-	-
+aaa	1	Call AAA if your car breaks down.	authored	-	-	-	-
+aaa	2	AAA batteries are small.	authored	-	-	-	-
+mal	1	A malfunction is when something doesn't work.	authored	-	-	-	-
+mal	2	Malnutrition means not eating well.	authored	-	-	-	-
+apa	1	Use APA style for your paper.	authored	-	-	-	-
+apa	2	The APA published new rules.	authored	-	-	-	-
+freak	1	He's a total neat freak.	authored	-	-	-	-
+freak	2	That was a freak accident.	authored	-	-	-	-
+gamer	1	My brother is a huge gamer.	authored	-	-	-	-
+gamer	2	Gamers love this new console.	authored	-	-	-	-
+gimp	1	Don't call him a gimp, it's rude.	authored	-	-	-	-
+gimp	2	He gimped off the field.	authored	-	-	-	-
+xxxx	1	Enter your PIN as XXXX.	authored	-	-	-	-
+xxxx	2	Call me at 555-XXXX.	authored	-	-	-	-
+afp	1	The AFP test came back normal.	authored	-	-	-	-
+afp	2	AFP reported the story.	authored	-	-	-	-
+fas	1	FAS is caused by drinking while pregnant.	authored	-	-	-	-
+fas	2	Kids with FAS may have learning problems.	authored	-	-	-	-
+hsn	1	My mom buys stuff on HSN.	authored	-	-	-	-
+hsn	2	HSN sells jewelry and kitchen tools.	authored	-	-	-	-
+burns	1	He got burns from the stove.	authored	-	-	-	-
+burns	2	He has long sideburns.	authored	-	-	-	-

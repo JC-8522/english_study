@@ -1475,8 +1475,6 @@ episodes	1	How many episodes have you seen so far?	Tatoeba	8064001	CK	CC-BY-2.0-
 episodes	2	I've seen a few episodes.	Tatoeba	11069339	shekitten	CC0-1.0	https://tatoeba.org/en/sentences/show/11069339
 organ	1	Would you like to be an organ donor?	Tatoeba	12393297	Miktsoanit	CC0-1.0	https://tatoeba.org/en/sentences/show/12393297
 organ	2	Do you know how to play the organ?	Tatoeba	6254081	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6254081
-instrumental	1	I like vocal music better than instrumental music.	Tatoeba	321743	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/321743
-instrumental	2	I like instrumental music.	Tatoeba	321747	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/321747
 audition	1	I've got to be at an audition tomorrow.	Tatoeba	5965359	thomsmells	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5965359
 audition	2	Do you plan to audition for the part?	Tatoeba	8032140	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8032140
 auditions	1	I am here for the drummer auditions.	Tatoeba	7134984	OsoHombre	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7134984
@@ -2673,8 +2671,6 @@ viking	1	Viking helmets with horns aren't in style in Scandinavia anymore.	Tatoe
 viking	2	The lur was a viking instrument.	Tatoeba	8326607	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8326607
 khan	1	We're looking for a khan.	authored: work conversation	-	-	-	-
 khan	2	I need to talk to a khan about this.	authored: work conversation	-	-	-	-
-vans	1	What are all these delivery vans doing here?	Tatoeba	9199758	sundown	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9199758
-vans	2	Tom and Mary spent the night in their vans.	Tatoeba	7471778	CT	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7471778
 pirate	1	I'm going to be a pirate for Halloween.	Tatoeba	12130787	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12130787
 pirate	2	I'm dressing up for Halloween as a pirate.	Tatoeba	12134263	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12134263
 horde	1	I suspect that account belongs to Bora's horde.	Tatoeba	9143461	soliloquist	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9143461
@@ -4885,8 +4881,6 @@ cage	1	Do not tie the horse to the bear's cage.	Tatoeba	14029414	carlosalberto	C
 cage	2	You should free those animals from the cage.	Tatoeba	64819	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/64819
 parcel	1	I'm afraid I have addressed the parcel wrongly.	Tatoeba	267677	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/267677
 parcel	2	I'd like to have this parcel registered.	Tatoeba	58458	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/58458
-vcr	1	We covered vcr in class today.	authored: study conversation	-	-	-	-
-vcr	2	I found a useful video about vcr.	authored: study conversation	-	-	-	-
 duplicate	1	I haven't yet deleted all the duplicate photos.	Tatoeba	5852440	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5852440
 duplicate	2	I don't know how, but they got a duplicate key.	Tatoeba	2913657	astyng	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2913657
 wallet	1	Why isn't there any money in my wallet?	Tatoeba	1103636	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1103636
@@ -6843,8 +6837,6 @@ fridays	1	I finish early on Fridays.	authored	-	-	-	-
 fridays	2	Let's make Fridays our movie night.	authored	-	-	-	-
 expiry	1	Why do medicines have expiry dates?	Tatoeba	9805274	Igider	CC0-1.0	https://tatoeba.org/en/sentences/show/9805274
 expiry	2	The expiry date is printed under the bottle cap.	Tatoeba	10460393	hecko	CC0-1.0	https://tatoeba.org/en/sentences/show/10460393
-woodlands	1	Giraffes prefer the thick woodlands of the savanna.	Tatoeba	8546884	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8546884
-woodlands	2	Plant trees to protect the woodlands of Algeria.	Tatoeba	11074521	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11074521
 thresholds	1	Can we talk about the thresholds for a minute?	authored: topic conversation	-	-	-	-
 thresholds	2	I still have a question about the thresholds.	authored: topic conversation	-	-	-	-
 blanks	1	You must fill the blanks in with a pen.	Tatoeba	33807	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/33807
@@ -7163,8 +7155,6 @@ switchfoot	1	Can we talk about the switchfoot for a minute?	authored: topic conv
 switchfoot	2	I still have a question about the switchfoot.	authored: topic conversation	-	-	-	-
 hms	1	"I keep seeing ""HMS"" in this document."	authored: abbreviation context	-	-	-	-
 hms	2	"Can you explain what ""HMS"" means here?"	authored: abbreviation context	-	-	-	-
-kodak	1	Can we talk about the kodak for a minute?	authored: topic conversation	-	-	-	-
-kodak	2	I still have a question about the kodak.	authored: topic conversation	-	-	-	-
 robotics	1	I joined the robotics club of the university.	Tatoeba	9573936	shekitten	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9573936
 robotics	2	I get to test stuff in the robotics lab.	Tatoeba	10923097	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10923097
 tractors	1	How many tractors did you sell last week?	Tatoeba	1117612	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1117612
@@ -10231,8 +10221,6 @@ jade	1	Jade Rabbit has landed in the Bay of Rainbows.	Tatoeba	2931295	Hybrid	CC-
 jade	2	She believes that jade has medicinal properties.	Tatoeba	4169728	Lepotdeterre	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4169728
 mrna	1	We covered mrna in class today.	authored: study conversation	-	-	-	-
 mrna	2	I found a useful video about mrna.	authored: study conversation	-	-	-	-
-render	1	I cannot render a judgment on that.	Tatoeba	4468002	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4468002
-render	2	Render unto Caesar the things which are Caesar's.	Tatoeba	11939411	Fenrir	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11939411
 hardwood	1	I prefer hardwood floors to carpet.	Tatoeba	253306	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/253306
 hardwood	2	His boots smacked on the hardwood floor.	Tatoeba	11820669	Nuel	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11820669
 asbestos	1	Asbestos are linked to a number of deadly lung diseases.	Tatoeba	12389041	Cangarejo	CC0-1.0	https://tatoeba.org/en/sentences/show/12389041
@@ -12243,8 +12231,6 @@ inferior	1	I don't consider myself inferior to you.	Tatoeba	11453637	Nuel	CC-BY-
 inferior	2	I am inferior to him in mathematics.	Tatoeba	258925	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/258925
 dogg	1	Can we talk about the dogg for a minute?	authored: topic conversation	-	-	-	-
 dogg	2	I still have a question about the dogg.	authored: topic conversation	-	-	-	-
-toon	1	Can we talk about the toon for a minute?	authored: topic conversation	-	-	-	-
-toon	2	I still have a question about the toon.	authored: topic conversation	-	-	-	-
 splendid	1	Can you imagine him driving such a splendid car?	Tatoeba	283171	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/283171
 splendid	2	I've got a splendid idea.	Tatoeba	51861	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/51861
 preface	1	How does the preface run?	Tatoeba	267340	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/267340
@@ -12329,8 +12315,6 @@ diablo	1	Can we talk about the diablo for a minute?	authored: topic conversation
 diablo	2	I still have a question about the diablo.	authored: topic conversation	-	-	-	-
 preliminary	1	The inquiry's preliminary findings have been published.	Tatoeba	10329915	sundown	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10329915
 preliminary	2	A preliminary hearing is scheduled for October 20th.	Tatoeba	4499274	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4499274
-pools	1	I don't like swimming in public swimming pools.	Tatoeba	6657358	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6657358
-pools	2	I don't like to swim in pools.	Tatoeba	502705	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/502705
 stadium	1	Please don't bring alcoholic beverages into the stadium.	Tatoeba	4662821	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4662821
 stadium	2	Have you been down to the Cowboy's stadium yet?	Tatoeba	9065986	ajaystxus	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9065986
 gyms	1	Low-cost gyms don't actually want the body-builder types.	Tatoeba	3864753	Tickler	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/3864753
@@ -12467,8 +12451,6 @@ gameboy	1	Can we talk about the gameboy for a minute?	authored: topic conversati
 gameboy	2	I still have a question about the gameboy.	authored: topic conversation	-	-	-	-
 bowls	1	I'd like mapo tofu, and two bowls of rice.	Tatoeba	1176036	eastasiastudent	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1176036
 bowls	2	How many bowls of rice did you eat?	Tatoeba	1830622	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1830622
-fairs	1	What kind of things does Tom sell at street fairs?	Tatoeba	9823936	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9823936
-fairs	2	Do you like going to fairs?	Tatoeba	10730696	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10730696
 dreamcast	1	Can we talk about the dreamcast for a minute?	authored: topic conversation	-	-	-	-
 dreamcast	2	I still have a question about the dreamcast.	authored: topic conversation	-	-	-	-
 doubles	1	I teamed up with Brendon for the doubles tournament.	Tatoeba	321660	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/321660
@@ -12519,8 +12501,6 @@ mound	1	What is that little mound in the middle of the field?	Tatoeba	4931900	Al
 mound	2	Five pitchers are to take the mound in rotation.	Tatoeba	72499	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/72499
 backgammon	1	I don't really feel like playing backgammon with Tom.	Tatoeba	6230308	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6230308
 backgammon	2	I don't know how to play backgammon.	Tatoeba	6250117	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6250117
-alberto	1	Alberto doesn't walk into people's houses without permission.	Tatoeba	11673436	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11673436
-alberto	2	Alberto still has Isabella's number to this day.	Tatoeba	11673458	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11673458
 everquest	1	Can we talk about the everquest for a minute?	authored: topic conversation	-	-	-	-
 everquest	2	I still have a question about the everquest.	authored: topic conversation	-	-	-	-
 pinball	1	Why is pinball so addictive?	Tatoeba	10899909	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10899909
@@ -13655,8 +13635,6 @@ appraisals	1	Can we talk about the appraisals for a minute?	authored: topic conv
 appraisals	2	I still have a question about the appraisals.	authored: topic conversation	-	-	-	-
 unlocking	1	Do I stop unlocking the door?	Tatoeba	11112648	GiggyMantis	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11112648
 unlocking	2	Self-improvement is the key to unlocking potential.	Tatoeba	12767862	Igider	CC0-1.0	https://tatoeba.org/en/sentences/show/12767862
-staged	1	How many plays have you staged?	Tatoeba	9763483	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9763483
-staged	2	The Olympic Games are staged every four years.	Tatoeba	5423450	Objectivesea	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5423450
 installing	1	We're currently in the process of installing some cameras.	Tatoeba	11599964	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11599964
 installing	2	I've finished installing the towel rack.	Tatoeba	8597299	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8597299
 constructed	1	I wonder when this building was constructed.	Tatoeba	66296	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/66296
@@ -13879,8 +13857,6 @@ kayaking	1	I haven't gone kayaking in a long time.	Tatoeba	10066028	osdedicados	
 kayaking	2	Do you remember the time we went kayaking?	Tatoeba	6708686	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6708686
 rafting	1	We hired a guide for our white-water rafting trip.	Tatoeba	681119	Source_VOA	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/681119
 rafting	2	We went whitewater rafting over the weekend.	Tatoeba	5569937	zzxjoanw	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5569937
-transporting	1	Karl's pickup truck made transporting all that stuff easy.	Tatoeba	11637639	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11637639
-transporting	2	That truck is not transporting what people think.	Tatoeba	4407714	XenoKat	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4407714
 skateboarding	1	Do you know the boy who's skateboarding over there?	Tatoeba	10789886	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10789886
 skateboarding	2	Why is a skateboarding turtle chasing a cat?	Tatoeba	12938490	MarekMazurkiewicz	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12938490
 caa	1	"I keep seeing ""CAA"" in this document."	authored: abbreviation context	-	-	-	-
@@ -15345,8 +15321,6 @@ suffered	1	I've suffered from an inferiority complex for several years.	Tatoeba	
 suffered	2	I've suffered as much as you have.	Tatoeba	7794551	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7794551
 relying	1	I'm relying on you to help us.	Tatoeba	71401	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/71401
 relying	2	I don't like relying on others.	Tatoeba	13722699	Waldelfe	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13722699
-catching	1	I hope that you're not catching a cold.	Tatoeba	7737765	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7737765
-catching	2	I didn't go skiing for fear of catching cold.	Tatoeba	253316	ddnktr	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/253316
 relied	1	I shouldn't have relied on them back then.	Tatoeba	13339329	artemlyubchenko	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13339329
 relied	2	I shouldn't have relied on you.	Tatoeba	10266710	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10266710
 suffers	1	Why are you happy when someone else suffers?	Tatoeba	4761903	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4761903
@@ -15769,8 +15743,6 @@ adjusted	1	I had the brakes of my bicycle adjusted.	Tatoeba	264485	CK	CC-BY-2.0-
 adjusted	2	I guess I'm well adjusted.	Tatoeba	4529927	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4529927
 quit	1	You thought I'd quit doing that, didn't you?	Tatoeba	6237717	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6237717
 quit	2	Why don't we just quit and go home?	Tatoeba	9953750	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/9953750
-highlight	1	I like to highlight important quotes while reading.	Tatoeba	10164890	ddnktr	CC0-1.0	https://tatoeba.org/en/sentences/show/10164890
-highlight	2	We highlight each other's shadow sides.	Tatoeba	13743238	GemMonkey	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13743238
 stayed	1	We stayed at my aunt's during the vacation.	Tatoeba	262956	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/262956
 stayed	2	I stayed at my uncle's during the summer.	Tatoeba	321730	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/321730
 colored	1	I don't like brightly colored clothes.	Tatoeba	10291186	ddnktr	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10291186
@@ -19557,8 +19529,6 @@ yosemite	1	Yosemite National Park is famed for its waterfalls and giant sequoia 
 yosemite	2	Yosemite National Park is located in the western Sierra Nevada of Central California.	Tatoeba	8721463	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8721463
 beatles	1	Can we talk about the beatles for a minute?	authored: topic conversation	-	-	-	-
 beatles	2	I still have a question about the beatles.	authored: topic conversation	-	-	-	-
-mobiles	1	"I keep seeing ""mobiles"" in this document."	authored: abbreviation context	-	-	-	-
-mobiles	2	"Can you explain what ""mobiles"" means here?"	authored: abbreviation context	-	-	-	-
 writings	1	We didn't value the writings of our predecessors.	Tatoeba	12588529	anzart	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12588529
 writings	2	I spotted no mistakes in your writings.	Tatoeba	12910760	LoverofEnglish	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12910760
 pentagon	1	A pentagon is a shape with five sides.	Tatoeba	2619469	orcrist	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2619469
@@ -19589,8 +19559,6 @@ ali	1	"I keep seeing ""ALI"" in this document."	authored: abbreviation context	-
 ali	2	"Can you explain what ""ALI"" means here?"	authored: abbreviation context	-	-	-	-
 watson	1	We covered watson in class today.	authored: study conversation	-	-	-	-
 watson	2	I found a useful video about watson.	authored: study conversation	-	-	-	-
-gibson	1	We covered gibson in class today.	authored: study conversation	-	-	-	-
-gibson	2	I found a useful video about gibson.	authored: study conversation	-	-	-	-
 watts	1	The lamp consumed 480 watts giving an efficiency of about 15 lumens per watt.	Tatoeba	12031239	Cangarejo	CC0-1.0	https://tatoeba.org/en/sentences/show/12031239
 watts	2	All the common electric lamps (less than 70 watts) are made with vacuums inside.	Tatoeba	12117579	Cangarejo	CC0-1.0	https://tatoeba.org/en/sentences/show/12117579
 frederick	1	We're planning a trip to Frederick.	authored: place context	-	-	-	-
@@ -19639,8 +19607,6 @@ nile	1	Can we talk about the nile for a minute?	authored: topic conversation	-	-
 nile	2	I still have a question about the nile.	authored: topic conversation	-	-	-	-
 renault	1	My neighbor drives a Renault.	authored: car context	-	-	-	-
 renault	2	Have you ever driven a Renault?	authored: car context	-	-	-	-
-brady	1	We need to talk about brady before we decide.	authored: work conversation	-	-	-	-
-brady	2	Could you explain how brady works?	authored: work conversation	-	-	-	-
 ark	1	Do you know Noah's ark?	Tatoeba	69799	CM	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/69799
 ark	2	How many animals of each species were there on Moses' ark?	Tatoeba	1386480	sacredceltic	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1386480
 lynx	1	You have the eyes of a lynx.	Tatoeba	6841234	Adelpa	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6841234
@@ -21083,8 +21049,6 @@ replacements	1	You'd better order replacements.	Tatoeba	3446958	CK	CC-BY-2.0-FR	
 replacements	2	She takes hormone replacements.	Tatoeba	8396340	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8396340
 pillar	1	I suspect Kath still has the pillar and stones.	Tatoeba	8764372	2001	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8764372
 pillar	2	I stopped at an advertising pillar and pretended to read a poster.	Tatoeba	12256262	sundown	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12256262
-spiderman	1	Can we talk about the spiderman for a minute?	authored: topic conversation	-	-	-	-
-spiderman	2	I still have a question about the spiderman.	authored: topic conversation	-	-	-	-
 smc	1	"I keep seeing ""SMC"" in this document."	authored: abbreviation context	-	-	-	-
 smc	2	"Can you explain what ""SMC"" means here?"	authored: abbreviation context	-	-	-	-
 excavation	1	I used to own an excavation business, and run backhoes.	Tatoeba	2654832	Joseph	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2654832
@@ -21305,8 +21269,6 @@ cdr	1	"I keep seeing ""CDR"" in this document."	authored: abbreviation context	-
 cdr	2	"Can you explain what ""CDR"" means here?"	authored: abbreviation context	-	-	-	-
 folklore	1	There are speaking animals in all peoples' folklore.	Tatoeba	2889389	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/2889389
 folklore	2	Goblins are a common element of European folklore.	Tatoeba	12763790	rul	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12763790
-accolades	1	Carlos's work has earned him several awards and accolades.	Tatoeba	11743928	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11743928
-accolades	2	His new book received accolades from the magazines.	Tatoeba	1873030	sadhen	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1873030
 rehearsal	1	I can't go to the rehearsal without my music score.	Tatoeba	11484368	carlosalberto	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11484368
 rehearsal	2	We act in our lives without rehearsal and prompter.	Tatoeba	6199674	carlosalberto	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6199674
 echoes	1	Tom's anger still echoes in my head.	Tatoeba	13846622	Ergulis	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13846622
@@ -22263,8 +22225,6 @@ handhelds	1	The shop sells phones and other handhelds.	authored	-	-	-	-
 handhelds	2	These handhelds are lighter than the old ones.	authored	-	-	-	-
 surname	1	What was Mary's surname before she got married?	Tatoeba	8294284	sundown	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/8294284
 surname	2	I don't even know what Tom's surname is.	Tatoeba	7984143	deniko	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/7984143
-whats	1	Whats the name of this style?	Tatoeba	13219477	jiraixu	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13219477
-whats	2	He is pretending that he doesnt know us whats up with him?	Tatoeba	12587323	Massin04	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12587323
 sake	1	Let's not argue for the sake of arguing.	Tatoeba	19989	fishda	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/19989
 sake	2	I won't change not even for your sake.	Tatoeba	11648107	maaster	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11648107
 merit	1	I don't know if that's a great merit.	Tatoeba	1123549	AlanF_US	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/1123549
@@ -24031,8 +23991,6 @@ faint	1	You're not going to faint, are you?	Tatoeba	5384171	Hybrid	CC-BY-2.0-FR	
 faint	2	You look like you're about to faint.	Tatoeba	6008867	Hybrid	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/6008867
 tapestry	1	Together, we can create a beautiful tapestry of experiences.	Tatoeba	13653318	Nuel	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/13653318
 tapestry	2	The tapestry is a little old.	Tatoeba	10616754	traeton	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/10616754
-blows	1	I answered his blows with several of my own.	Tatoeba	260349	patricedenis	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/260349
-blows	2	What made us come to blows?	Tatoeba	5343908	Amittai	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/5343908
 rpc	1	"I keep seeing ""RPC"" in this document."	authored: abbreviation context	-	-	-	-
 rpc	2	"Can you explain what ""RPC"" means here?"	authored: abbreviation context	-	-	-	-
 converse	1	I need someone with whom I can converse.	Tatoeba	4303518	monahxo	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/4303518
@@ -24319,8 +24277,6 @@ containment	1	Dmitri took the zombie to a zombie containment room.	Tatoeba	11802
 containment	2	The doctors reviewed their containment procedures.	Tatoeba	11629315	Amastan	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/11629315
 aliases	1	Tom also goes by the aliases John and Sami.	Tatoeba	12479691	Miktsoanit	CC0-1.0	https://tatoeba.org/en/sentences/show/12479691
 aliases	2	Tom Jackson uses several aliases.	Tatoeba	12076924	CK	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12076924
-ernie	1	Can we talk about the ernie for a minute?	authored: topic conversation	-	-	-	-
-ernie	2	I still have a question about the ernie.	authored: topic conversation	-	-	-	-
 elem	1	Can we talk about the elem for a minute?	authored: topic conversation	-	-	-	-
 elem	2	I still have a question about the elem.	authored: topic conversation	-	-	-	-
 vitality	1	Health and vitality are important for long life.	Tatoeba	681153	Source_VOA	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/681153
@@ -24759,8 +24715,6 @@ imitation	1	What is the difference between imitation and real diamonds?	Tatoeba	
 imitation	2	I don't care for imitation.	Tatoeba	261961	\N	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/261961
 dab	1	Would you like to do a dab?	Tatoeba	10974547	shekitten	CC0-1.0	https://tatoeba.org/en/sentences/show/10974547
 dab	2	I've got the dab pen.	Tatoeba	12328055	Miktsoanit	CC0-1.0	https://tatoeba.org/en/sentences/show/12328055
-westlife	1	I was reading about Westlife last night.	authored: name context	-	-	-	-
-westlife	2	Have you heard of Westlife?	authored: name context	-	-	-	-
 touchdown	1	In American football, a touchdown scores six points.	Tatoeba	326828	mamat	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/326828
 touchdown	2	Tom scored the game-winning touchdown.	Tatoeba	10801719	ddnktr	CC0-1.0	https://tatoeba.org/en/sentences/show/10801719
 adequacy	1	Tom behaves obligingly to prove his adequacy.	Tatoeba	12723089	rul	CC-BY-2.0-FR	https://tatoeba.org/en/sentences/show/12723089
@@ -36687,3 +36641,49 @@ nemo	1	Finding Nemo.	authored	-	-	-	-
 nemo	2	A Nemo toy.	authored	-	-	-	-
 pedro	1	Pedro is from Spain.	authored	-	-	-	-
 pedro	2	Ask Pedro.	authored	-	-	-	-
+spiderman	1	Spider-Man is my favorite hero.	authored	-	-	-	-
+spiderman	2	A Spiderman movie.	authored	-	-	-	-
+staged	1	The play was staged in 2020.	authored	-	-	-	-
+staged	2	The photo looks staged.	authored	-	-	-	-
+transporting	1	Transporting goods.	authored	-	-	-	-
+transporting	2	They're transporting patients.	authored	-	-	-	-
+vcr	1	We had a VCR.	authored	-	-	-	-
+vcr	2	Rewind the VCR tape.	authored	-	-	-	-
+alberto	1	Alberto is Italian.	authored	-	-	-	-
+alberto	2	Ask Alberto.	authored	-	-	-	-
+catching	1	Catching a ball.	authored	-	-	-	-
+catching	2	Yawning is catching.	authored	-	-	-	-
+fairs	1	County fairs.	authored	-	-	-	-
+fairs	2	Job fairs.	authored	-	-	-	-
+pools	1	Hotel pools.	authored	-	-	-	-
+pools	2	Football pools.	authored	-	-	-	-
+brady	1	Tom Brady.	authored	-	-	-	-
+brady	2	The Brady Bunch.	authored	-	-	-	-
+highlight	1	The highlight of the trip.	authored	-	-	-	-
+highlight	2	Highlight the text.	authored	-	-	-	-
+kodak	1	A Kodak camera.	authored	-	-	-	-
+kodak	2	A Kodak moment.	authored	-	-	-	-
+toon	1	A funny toon.	authored	-	-	-	-
+toon	2	Looney Tunes toon.	authored	-	-	-	-
+gibson	1	A Gibson guitar.	authored	-	-	-	-
+gibson	2	He plays a Gibson.	authored	-	-	-	-
+mobiles	1	Turn off your mobiles.	authored	-	-	-	-
+mobiles	2	Baby mobiles.	authored	-	-	-	-
+render	1	Render a 3D image.	authored	-	-	-	-
+render	2	It rendered me speechless.	authored	-	-	-	-
+vans	1	Delivery vans.	authored	-	-	-	-
+vans	2	I wear Vans.	authored	-	-	-	-
+whats	1	Whats up?	authored	-	-	-	-
+whats	2	Whats that?	authored	-	-	-	-
+blows	1	The wind blows.	authored	-	-	-	-
+blows	2	A series of blows.	authored	-	-	-	-
+ernie	1	Bert and Ernie.	authored	-	-	-	-
+ernie	2	Ask Ernie.	authored	-	-	-	-
+instrumental	1	An instrumental song.	authored	-	-	-	-
+instrumental	2	She was instrumental in the deal.	authored	-	-	-	-
+westlife	1	I love Westlife.	authored	-	-	-	-
+westlife	2	A Westlife song.	authored	-	-	-	-
+woodlands	1	Walk in the woodlands.	authored	-	-	-	-
+woodlands	2	Ancient woodlands.	authored	-	-	-	-
+accolades	1	She won many accolades.	authored	-	-	-	-
+accolades	2	Critical accolades.	authored	-	-	-	-

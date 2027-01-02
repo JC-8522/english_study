@@ -174,6 +174,13 @@ def record_words(added_by_file, plan):
             key = normalize(clean(rec["word"]))
             for i, ex in enumerate(rec["_examples"], 1):
                 rows.append([key, str(i), ex, "authored", "-", "-", "-", "-"])
+    defs = {normalize(clean(r["word"])): re.sub(r"[\t\n]", " ", clean(r.get("en")))
+            for p in plan.values() for r in p["words"] if clean(r.get("en"))}
+    if defs:
+        from english_defs import load_defs, save_defs
+        d = load_defs()
+        d.update(defs)
+        save_defs(d)
     if rows:
         path = DATA / "example-attribution.tsv"
         with path.open("a", encoding="utf-8", newline="") as f:

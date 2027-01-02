@@ -5,6 +5,7 @@ Run from the repo root:  python3 tools/build_study_data.py
 Each 分册 becomes a "book"; each numbered entry becomes one word record.
 """
 import csv
+import html
 import json
 import re
 import sys
@@ -74,6 +75,54 @@ def source_books(words):
     return out
 
 
+NOVEL = re.compile(r"^- \*\*(.+?)\*\* — (.*)$")
+
+
+def novel_books(words):
+    """小说笔记: one book per novel and library top-level category; words repeat entries from the main library."""
+    key_idx = {}
+    for i, w in enumerate(words):
+        if len(w) < 8:
+            key_idx.setdefault(normalize(w[0]), i)
+    for i, w in enumerate(words):
+        key_idx.setdefault(normalize(w[0]), i)
+    out = []
+    for p in sorted((LIB / "小说笔记").glob("*.md")):
+        lines = p.read_text(encoding="utf-8").splitlines()
+        title = lines[0].lstrip("# ").strip()
+        group = None
+        for line in lines[1:]:
+            if line.startswith("## "):
+                group = {"t": title + " / " + line[3:].strip(), "f": "__nov_" + p.stem + "_" + line[3:].strip(), "w": [], "src": 1, "ctx": {}}
+                out.append(group)
+                continue
+            m = NOVEL.match(line)
+            if m and group is not None:
+                i = key_idx.get(normalize(m.group(1)))
+                if i is None:
+                    raise SystemExit(f"小说笔记 word not in library: {m.group(1)}")
+                if i not in group["w"]:
+                    group["w"].append(i)
+                    group["ctx"][str(i)] = m.group(2)
+    return [b for b in out if b["w"]]
+
+
+def expression_books(words):
+    """表达: usable expressions, one book per function; each entry is a distinct sentence frame."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from expressions import load
+    out, by = [], {}
+    for it in load():
+        b = by.get(it["title"])
+        if b is None:
+            b = by[it["title"]] = {"t": it["title"] if it["title"].startswith("表达 / ") else "表达 / " + it["title"], "f": "__expr_" + it["title"], "w": [], "src": 1, "expr": 1}
+            out.append(b)
+        zh = it["zh"] + ("｜可替换：" + it["fill"][4:] if it["fill"].startswith("X = ") else "")
+        words.append([it["expr"], "", "", it["note"], "", zh, it["ex"], "s"])
+        b["w"].append(len(words) - 1)
+    return out
+
+
 def main():
     books, words = [], []
     for name in book_order():
@@ -91,9 +140,14 @@ def main():
                     rest, a = rest.split("；也可以说：", 1)
                     alts = [x.strip() for x in a.split(" / ") if x.strip()]
                 notes = ""
-                nm = re.match(r"^(.*)（([^（）]*)）$", rest)
-                if nm:
-                    rest, notes = nm.group(1), nm.group(2)
+                if rest.endswith("）"):
+                    depth = 0
+                    for k in range(len(rest) - 1, -1, -1):
+                        depth += {"）": 1, "（": -1}.get(rest[k], 0)
+                        if depth == 0:
+                            if k > 0:
+                                rest, notes = rest[:k], rest[k + 1:-1]
+                            break
                 words.append([sm.group(1).strip(), "", "", notes, "", rest.strip(), alts, "s"])
                 idx.append(len(words) - 1)
                 continue
@@ -112,9 +166,24 @@ def main():
         if idx:
             books.append({"t": title, "f": name, "w": idx})
     books += source_books(words)
+    books += novel_books(words)
+    books += expression_books(words)
     OUT.parent.mkdir(exist_ok=True)
+    # Some source lines carry HTML entities (e.g. "&lt;美&gt;"); the app shows text, so decode them.
+    def plain(v):
+        return html.unescape(v) if isinstance(v, str) else [plain(x) for x in v] if isinstance(v, list) else v
+    words = [[plain(x) for x in w] for w in words]
+    en = {}
+    defs_path = LIB / "资料" / "english-definitions.tsv"
+    if defs_path.exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from merge_additions import normalize
+        defs = dict(l.split("\t", 1) for l in defs_path.read_text(encoding="utf-8").splitlines()[1:] if "\t" in l)
+        for w in words:
+            if len(w) < 8 and normalize(w[0]) in defs:
+                en[w[0].lower().strip()] = defs[normalize(w[0])].strip()
     data = {"fields": ["word", "ipa", "say", "guide", "stress", "zh", "examples"],
-            "books": books, "words": words}
+            "books": books, "words": words, "en": en}
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"{len(words)} words in {len(books)} books -> {OUT.relative_to(ROOT)}")
 
